@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation &#8212; Quantum Computing &amp; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7f86c08d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notes/12-schrodinger-equation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Lectures 16 and 17: Grover’s Algorithm" href="13-grover.html" />
+    <link rel="prev" title="Lecture 14: Bloch Sphere II" href="11-bloch-sphere-2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Quantum Computing & Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Quantum Computing & Cryptography (MATH44021)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-mathematical-overview.html">Lectures 1 and 2: A mathematical overview of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-quantum-mechanics.html">Lectures 3 and 4: Basic concepts of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-quantum-computing.html">Lectures 5 and 6: Quantum Computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-no-cloning.html">Lecture 7: The No-Cloning Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-teleportation.html">Lecture 8: Teleportation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-superdense-coding.html">Lecture 9: Superdense Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-quantum-cryptography.html">Lecture 10: Quantum Cryptography — setting the scene!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bb84-hack.html">Lecture 11: BB84 Hack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-quantum-algorithms.html">Lecture 12: Quantum Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-bloch-sphere-1.html">Lecture 13: Deriving the Bloch Sphere Representation of a Qubit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bloch-sphere-2.html">Lecture 14: Bloch Sphere II</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-grover.html">Lectures 16 and 17: Grover’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-shor.html">Shor’s Algorithm</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notes/12-schrodinger-equation.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hamiltonians">Hamiltonians</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-rotations-about-the-bloch-sphere">Example: Rotations about the Bloch Sphere</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rotations-about-the-bloch-sphere-example">Rotations about the Bloch Sphere (Example)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-15-evolving-a-quantum-memory-register-schrodingers-equation">
+<h1>Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation<a class="headerlink" href="#lecture-15-evolving-a-quantum-memory-register-schrodingers-equation" title="Link to this heading">#</a></h1>
+<p>How does a qubit / multi-qubit state evolve with time, and how can we control this evolution to enact a purposeful quantum computation? In 1926, Erwin Schrödinger discovered an equation that describes how (any) isolated quantum system evolves in time. Since a quantum memory register is nothing more than an isolated quantum system, it too must be described by Schrödinger’s equation. Regardless of the precise details of the physical system, Schrödinger’s equation <em>always</em> takes the form:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{i\hbar\, \partial\vert \psi(t)\rangle}{\partial t} = H\vert \psi(t)\rangle.
+\]</div>
+<p><span class="math notranslate nohighlight">\(H :=\)</span> time independent Hermitian matrix called the Hamiltonian.</p>
+<p>Schrödinger’s Equation is a linear 1st order deterministic PDE. Linearity means that sums of solutions to the equation are also solutions to the equation.</p>
+<section id="hamiltonians">
+<h2>Hamiltonians<a class="headerlink" href="#hamiltonians" title="Link to this heading">#</a></h2>
+<p>The Hamiltonian, <span class="math notranslate nohighlight">\(H\)</span>, is the observable corresponding to the total energy of the system, and its eigenvalues are the possible values one can obtain when one measures (or observes) the total energy of the system.</p>
+<p>The Hamiltonian <span class="math notranslate nohighlight">\(H\)</span> for a particular quantum physical system is built up from knowledge of the elementary interactions available in the system, and it can be written in terms of operator products using Pauli matrices.</p>
+<p>The fact that <span class="math notranslate nohighlight">\(H\)</span> is the observable for the total energy of the <span class="math notranslate nohighlight">\(n\)</span>-qubit system means that <span class="math notranslate nohighlight">\(H\)</span> is a <span class="math notranslate nohighlight">\(2^n \times 2^n\)</span> dimensional Hermitian matrix:</p>
+<div class="math notranslate nohighlight">
+\[
+H = \sum_i E_i \vert \psi_i\rangle \langle \psi_i\vert
+\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+H = \begin{pmatrix} E_0 &amp; &amp; 0 \\ &amp; E_1 &amp; \\ &amp; &amp; \ddots &amp; \\ 0 &amp; &amp; &amp; E_{2^n - 1} \end{pmatrix}.
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\star\)</span> Solution is a unitary evolution of the initial state.</p>
+<p>Once the Hamiltonian is known the Schrödinger equation can be solved. The simplest case is that of a time-independent Hamiltonian. In this case, the solution to the Schrödinger equation is:</p>
+<div class="math notranslate nohighlight">
+\[
+U(t) = \exp(-iHt/\hbar).
+\]</div>
+<p>That is,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\vert \psi_t\rangle &amp;= U(t)\vert \psi_0\rangle \\
+&amp;= \exp(-iHt/\hbar)\vert \psi_0\rangle.\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(U(t)\)</span> is therefore <em>the matrix exponential</em> of <span class="math notranslate nohighlight">\(-iHt/\hbar\)</span>.</p>
+<p>If <span class="math notranslate nohighlight">\(A\)</span> is any matrix, the matrix exponential is</p>
+<div class="math notranslate nohighlight">
+\[
+e^A = \mathbb{I} + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \frac{A^4}{4!} + \cdots
+\]</div>
+<p>As <span class="math notranslate nohighlight">\(H\)</span> is Hermitian, <span class="math notranslate nohighlight">\(\exp(-iHt/\hbar)\)</span> is unitary.</p>
+<p>What are the quantum gates that rotate a qubit state about the <span class="math notranslate nohighlight">\(x\)</span>-, <span class="math notranslate nohighlight">\(y\)</span>-, or <span class="math notranslate nohighlight">\(z\)</span>-axes? We claim that these gates can be built from Pauli <span class="math notranslate nohighlight">\(X\)</span>, <span class="math notranslate nohighlight">\(Y\)</span>, <span class="math notranslate nohighlight">\(Z\)</span> and <span class="math notranslate nohighlight">\(\mathbb{I}\)</span> matrices. Let us define the following</p>
+<p>unitary matrices</p>
+<div class="math notranslate nohighlight">
+\[
+R_x(\theta),\quad R_y(\theta),\quad R_z(\theta) \quad\text{and}\quad Ph
+\]</div>
+<p>from Hamiltonians chosen to be, respectively, the four Pauli matrices <span class="math notranslate nohighlight">\(X, Y, Z\)</span>, and <span class="math notranslate nohighlight">\(I\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}R_x(\theta) &amp;= \exp(-i\theta X/2) =
+\begin{pmatrix} \cos\tfrac{\theta}{2} &amp; -i\sin\tfrac{\theta}{2} \\ -i\sin\tfrac{\theta}{2} &amp; \cos\tfrac{\theta}{2} \end{pmatrix} \\[10pt]
+R_y(\theta) &amp;= \exp(-i\theta Y/2) =
+\begin{pmatrix} \cos\tfrac{\theta}{2} &amp; -\sin\tfrac{\theta}{2} \\ \sin\tfrac{\theta}{2} &amp; \cos\tfrac{\theta}{2} \end{pmatrix} \\[10pt]
+R_z(\theta) &amp;= \exp(-i\theta Z/2) =
+\begin{pmatrix} e^{-i\theta/2} &amp; 0 \\ 0 &amp; e^{i\theta/2} \end{pmatrix} \\[10pt]
+Ph(\delta) &amp;= e^{i\delta}
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}.\end{aligned}
+\end{split}\]</div>
+<p>How do we compute the <span class="math notranslate nohighlight">\(z\)</span> rotation matrix? That is, determine</p>
+<div class="math notranslate nohighlight">
+\[
+R_z(\theta) = \exp(-i\theta Z/2).
+\]</div>
+<p>Taking a Taylor expansion (the Taylor series):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}R_z(\theta) &amp;= I - i \left(\tfrac{\theta}{2}\right) Z + \frac{1}{2!}\left(-i\tfrac{\theta}{2}Z\right)^2 + \frac{1}{3!}\left(-i\tfrac{\theta}{2}Z\right)^3 + \cdots \\
+&amp;= I - i \left(\tfrac{\theta}{2}\right) Z + \frac{i^2}{2!}\left(\tfrac{\theta}{2}\right)^2 Z^2 + \cdots\end{aligned}
+\end{split}\]</div>
+<p>Noting <span class="math notranslate nohighlight">\(Z^{2n} = I\)</span> and <span class="math notranslate nohighlight">\(Z^{2n+1} = Z\)</span>,</p>
+<p>we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}R_z(\theta) &amp;= I - i\tfrac{\theta}{2}\,Z - \frac{(\theta/2)^2}{2!}\,I + \frac{i(\theta/2)^3}{3!}\,Z + \frac{(\theta/2)^4}{4!}\,I + \cdots \\[6pt]
+&amp;= \left(1 - \frac{(\theta/2)^2}{2!} + \frac{(\theta/2)^4}{4!} + \cdots\right)I_2 - i\left(\frac{(\theta/2)}{1!} - \frac{(\theta/2)^3}{3!} + \frac{(\theta/2)^5}{5!} + \cdots\right)Z \\[6pt]
+&amp;= \cos \left(\tfrac{\theta}{2}\right)I - i\sin \left(\tfrac{\theta}{2}\right)Z\end{aligned}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}&amp;= \begin{pmatrix} \cos\tfrac{\theta}{2} &amp; 0 \\ 0 &amp; \cos\tfrac{\theta}{2} \end{pmatrix}
+- i\begin{pmatrix} \sin\tfrac{\theta}{2} &amp; 0 \\ 0 &amp; -\sin\tfrac{\theta}{2} \end{pmatrix} \\[6pt]
+&amp;= \begin{pmatrix} e^{-i\theta/2} &amp; 0 \\ 0 &amp; e^{i\theta/2} \end{pmatrix}.\end{aligned}
+\end{split}\]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(e^{i\theta/2}\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{i\theta} \end{pmatrix}, \quad\text{as desired.}
+\end{split}\]</div>
+<p><strong>Question:</strong> Implement <span class="math notranslate nohighlight">\(R_z(\theta)\vert \psi\rangle\)</span>.</p>
+<p>The NOT, <span class="math notranslate nohighlight">\(\sqrt{\text{NOT}}\)</span> and Hadamard gates can all be obtained via sequences of rotation gates. For example,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\mathrm{NOT} &amp;\equiv R_x(\pi)\cdot Ph \left(\tfrac{\pi}{2}\right) \\
+&amp;\equiv R_y(\pi)\cdot R_z(\pi)\cdot Ph \left(\tfrac{\pi}{2}\right) \\[4pt]
+\sqrt{\mathrm{NOT}} &amp;\equiv R_x \left(\tfrac{\pi}{2}\right)\cdot Ph \left(\tfrac{\pi}{4}\right) \\[4pt]
+H &amp;\equiv R_x(\pi)\cdot R_y \left(\tfrac{\pi}{2}\right)\cdot Ph \left(\tfrac{\pi}{2}\right).\end{aligned}
+\end{split}\]</div>
+<p><strong>Exercise.</strong> Confirm this is the case.</p>
+</section>
+<section id="example-rotations-about-the-bloch-sphere">
+<h2>Example: Rotations about the Bloch Sphere<a class="headerlink" href="#example-rotations-about-the-bloch-sphere" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+R_z(2\pi)\vert \psi\rangle =
+\begin{pmatrix} e^{-i\pi} &amp; 0 \\ 0 &amp; e^{i\pi} \end{pmatrix}
+\begin{pmatrix} \cos(\theta/2) \\ e^{i\phi}\sin(\theta/2) \end{pmatrix}
+= \begin{pmatrix} -\cos(\theta/2) \\ -e^{i\phi}\sin(\theta/2) \end{pmatrix}
+= -\vert \psi\rangle,
+\end{split}\]</div>
+<p>which has an extra phase of <span class="math notranslate nohighlight">\(-1\)</span>. To restore a state back to its original form we need to rotate it through <span class="math notranslate nohighlight">\(4\pi\)</span> on the Bloch sphere!</p>
+<p><strong>Building quantum gates.</strong></p>
+<p>CNOT from C-Sign (C-<span class="math notranslate nohighlight">\(Z\)</span> also): We can obtain a CNOT gate given the ability to achieve 1-qubit gates and C-Sign:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;0&amp;1 \\ 0&amp;0&amp;1&amp;0 \end{pmatrix}
+\equiv
+\left(\mathbb{I}_2 \otimes R_y \left(\tfrac{\pi}{2}\right)\right)
+\cdot
+\begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;1&amp;0 \\ 0&amp;0&amp;0&amp;-1 \end{pmatrix}
+\cdot
+\left(\mathbb{I}_2 \otimes R_y \left(-\tfrac{\pi}{2}\right)\right)
+\end{split}\]</div>
+</section>
+<section id="rotations-about-the-bloch-sphere-example">
+<h2>Rotations about the Bloch Sphere (Example)<a class="headerlink" href="#rotations-about-the-bloch-sphere-example" title="Link to this heading">#</a></h2>
+<p>Implement a <span class="math notranslate nohighlight">\(\pi/2\)</span>-rotation about the <span class="math notranslate nohighlight">\(z\)</span>-axis for <span class="math notranslate nohighlight">\(\vert \psi(\pi/2,\,\pi/2)\rangle\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\vert \psi(\pi/2,\,\pi/2)\rangle &amp;= \cos\tfrac{\pi}{4}\vert 0\rangle + e^{i\pi/2}\sin\tfrac{\pi}{4}\vert 1\rangle \\
+&amp;= \frac{\vert 0\rangle + i\vert 1\rangle}{\sqrt{2}}\end{aligned}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+R_z \left(\tfrac{\pi}{2}\right) :=
+\begin{pmatrix} e^{-i\pi/4} &amp; 0 \\ 0 &amp; e^{i\pi/4} \end{pmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\therefore\quad R_z \left(\tfrac{\pi}{2}\right)\vert \psi(\pi/2,\,\pi/2)\rangle = \frac{e^{-i\pi/4}}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} \cong \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
+= \frac{\vert 0\rangle - \vert 1\rangle}{\sqrt{2}}.
+\end{split}\]</div>
+<p>Determine the <span class="math notranslate nohighlight">\(\pi\)</span>-rotation operator along <span class="math notranslate nohighlight">\(\mathbf{n}(x,y,z) = \tfrac{1}{\sqrt{2}}X + \tfrac{1}{\sqrt{2}}Z\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{X}{\sqrt{2}} + \frac{Z}{\sqrt{2}} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}R_\mathbf{n}(\pi) &amp;= \cos \left(\tfrac{\pi}{2}\right)I - i\sin \left(\tfrac{\pi}{2}\right)\left(\frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}\right) \\[6pt]
+&amp;= -\frac{i}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} \\[6pt]
+&amp;\quad\text{or}\quad \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} \equiv \text{Hadamard.}\end{aligned}
+\end{split}\]</div>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>Building the rotation gates from the matrix exponential.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">H</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">+</span> <span class="n">Z</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">expm</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">terms</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The matrix exponential, straight from its series."""</span>
+    <span class="n">total</span><span class="p">,</span> <span class="n">term</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">terms</span><span class="p">):</span>
+        <span class="n">term</span> <span class="o">=</span> <span class="n">term</span> <span class="o">@</span> <span class="n">A</span> <span class="o">/</span> <span class="n">k</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">term</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+<span class="n">R</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">P</span><span class="p">,</span> <span class="n">theta</span><span class="p">:</span> <span class="n">expm</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">theta</span> <span class="o">*</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">Ph</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">delta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">delta</span><span class="p">)</span> <span class="o">*</span> <span class="n">I</span>
+<span class="n">pi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ry(pi/2) =</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NOT = Rx(pi) Ph(pi/2):                 "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">R</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">X</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NOT = Ry(pi) Rz(pi) Ph(pi/2):          "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">R</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">X</span><span class="p">))</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">R</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(Rx(pi/2) Ph(pi/4)) squared = NOT:     "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">root</span> <span class="o">@</span> <span class="n">root</span><span class="p">,</span> <span class="n">X</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"H = Rx(pi) Ry(pi/2) Ph(pi/2):          "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">R</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">H</span><span class="p">))</span>
+<span class="n">CNOT</span><span class="p">,</span> <span class="n">CZ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CNOT from C-Sign:                      "</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span> <span class="o">@</span> <span class="n">CZ</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)),</span> <span class="n">CNOT</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ry(pi/2) =
+ [[ 0.7071 -0.7071]
+ [ 0.7071  0.7071]]
+NOT = Rx(pi) Ph(pi/2):                  True
+NOT = Ry(pi) Rz(pi) Ph(pi/2):           True
+(Rx(pi/2) Ph(pi/4)) squared = NOT:      True
+H = Rx(pi) Ry(pi/2) Ph(pi/2):           True
+CNOT from C-Sign:                       True
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notes"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="11-bloch-sphere-2.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 14: Bloch Sphere II</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="13-grover.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lectures 16 and 17: Grover’s Algorithm</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hamiltonians">Hamiltonians</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-rotations-about-the-bloch-sphere">Example: Rotations about the Bloch Sphere</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rotations-about-the-bloch-sphere-example">Rotations about the Bloch Sphere (Example)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,3328 @@
+\documentclass[english, 11pt]{article}
+\usepackage{graphicx}
+\usepackage{sectsty}
+%\setlength{\textheight}{38cm} \setlength{\textwidth}{25cm}
+%\setlength{\topmargin}{1cm} \setlength{\oddsidemargin}{1.2cm}
+%\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\parskip}{0cm} \setlength{\columnsep}{1cm}
+\sectionfont{\normalsize}
+\usepackage{amsmath}\usepackage{arydshln}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+\usepackage{graphicx}
+%\setlength{\parindent}{0pt}
+\usepackage{enumitem}
+%\usepackage{amsmath}
+%\usepackage{amssymb}
+\usepackage{braket}
+%\usepackage{array}
+%\usepackage{booktabs}
+\usepackage{geometry}
+%\geometry{margin=2.5cm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{parskip}
+ 
+
+%\usepackage{qcircuit}
+
+\usepackage{tikz} 
+\usetikzlibrary{quantikz}
+\usetikzlibrary{arrows.meta, positioning}
+ 
+%\usepackage[braket, qm]{qcircuit}
+\renewcommand{\arraystretch}{1.5}
+% Custom commands for Dirac notation
+%\newcommand{\ket}[1]{|#1\rangle}
+%\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\brakett}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expect}[3]{\langle #1 | #2 | #3 \rangle}
+ 
+%\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\hsq}{\tfrac{1}{\sqrt{2}}}
+
+
+%\pagestyle{fancy}
+ \usepackage{lastpage}
+ \usepackage{xcolor}
+ \usepackage{bbold}
+\usepackage{mathtools}
+
+\usepackage{pagecolor}
+ \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+%\pagecolor{black}
+%\color{white}
+
+  \usepackage[bookmarks = true, pdfpagemode = None, pdfstartview = FitH, colorlinks = true, urlcolor = red]{hyperref}
+%\usepackage[braket, qm]{qcircuit}
+\usepackage{amsmath}
+\usepackage{listings}
+\renewcommand{\arraystretch}{1.5}
+
+  \usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=red,
+    linktoc=all,
+}
+ \newcommand{\Z}{\mathbb{Z}}
+  \newcommand{\F}{\mathbb{F}}  \newcommand{\PP}{\mathbb{P}}
+  \newcommand{\Q}{\mathbb{Q}}
+   \newcommand{\R}{\mathbb{R}}
+    \newcommand{\C}{\mathbb{C}}
+\newcommand{\uu}{\tilde{u}}
+ \newcommand{\cell}[1]% #1 = text
+{\makebox[2em]{#1}}
+
+\newcommand{\de}{\noindent \textbf{Definition.}\ }
+\newcommand{\ex}{\noindent \textbf{Example.}\ }
+\newcommand{\half}{\tfrac{1}{\sqrt{2}}}
+ 
+\newcommand{\vv}{\tilde{v}}
+\newcommand{\ww}{\tilde{w}}
+\newcommand{\cc}{\tilde{c}}\newcommand{\zz}{\tilde{z}}
+\newcommand{\bb}{\tilde{b}} \newcommand{\rr}{\tilde{r}}\newcommand{\ee}{\tilde{e}}\newcommand{\sss}{\tilde{s}}
+\newcommand{\0}{\tilde{0}}
+\newcommand{\xx}{\tilde{x}}\newcommand{\yy}{\tilde{y}}
+\newcommand{\aaa}{\tilde{a}}
+\newcommand{\hh}{\tilde{h}}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\usepackage{amsmath,amssymb,latexsym, calc}
+
+\newcommand{\qudit}[1]{\left\vert #1 \right\rangle}
+\newcommand{\rqudit}[1]{\left\langle #1 \right\vert}
+
+\newcommand{\q}[1]{\left\vert #1 \right\rangle}
+\newcommand{\qq}[1]{\left\langle #1 \right\vert}
+%\newcommand{\outerp}[1]{\left\langle #1 \vert #1 \right\rangle}
+
+\newcommand{\inner}[2]{\langle #1\vert #2 \rangle}
+\newcommand{\outerp}[2]{\vert #1 \rangle\langle #2 \vert}
+
+%\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\oxc}[1]{{\mathbb{\tiny#1}}}
+%\newcommand{\F}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+%\newcommand{\R}{\mathbb{R}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\N}{\mathbb{N}}
+%\newcommand{\C}{\mathbb{C}}
+\usepackage{sectsty}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\sectionfont{\fontsize{12}{15}\selectfont}
+
+\usepackage{datetime}
+\newdateformat{monthyeardate}{ \THEYEAR}
+ %\usepackage{pause}
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+
+\newtheorem{conj}{Conjecture}[section]
+
+ 
+
+\begin{document}
+ %\pagenumbering{roman}
+
+\rule{17cm}{0.5pt}
+\begin{center}
+ \textbf{\Huge{{\textsc{MATH44021}}}}{\Huge \par}
+
+{\Large{\textsc{Quantum Computing \& Cryptography}}}\\\vspace{0.1in}
+
+%\textbf{\Huge{{\textsc{PHYS32191}}}}{\Huge \par}
+
+%{\Large{\textsc{Advanced Quantum Mechanics and Quantum Computing}}}\\\vspace{0.1in}
+
+%{\large{{\textsc{(An Introduction to Quantum Computing)}}}}\\ \vspace{0.1in}
+
+  { {\textsc{Dr Colin Wilmott}}} \\   \ { {\textsc{Nottingham Trent University}}
+  } \\  \vskip1em
+
+ 
+  \end{center}
+\rule{17cm}{0.5pt}
+ 
+ 
+ 
+
+
+%\section{\Large  Introduction}
+ 
+\large 
+\noindent \textbf{Overview.} \textit{These lectures are an introduction to and survey of the field of quantum computing. Quantum computing is an exciting field of research whose primary goal is the design and construction of  atomic sized computers that exploit the quantum mechanical laws of the universe. While this sounds quite futuristic, quantum computers are fast becoming a reality. Topics covered include quantum mechanics from a linear algebraic viewpoint, quantum algorithms, quantum cryptography, and  teleportation. These lectures will give you the knowledge to understand: why quantum computers can break certain public key cryptosystems; the engineering challenges in building a physical quantum computing device; and the level of security assured by quantum cryptopgraphic devices. Prior knowledge of quantum mechanics is not assumed.  }\\
+
+
+
+%\noindent \textbf{List of topics.} The following topics or notions
+%from quantum mechanics will be of use when we will discuss quantum computers:\begin{itemize}
+   % \item  Postulates of quantum mechanics;
+   % \item Linear algebra.
+  % \end{itemize}
+
+
+
+%\vskip1em
+%\noindent \textbf{{Assessment.}}
+%PHYS32191: Summer examination comprising one question (from a choice of two). \\
+
+
+
+
+%\noindent \textbf{{Core reading.}}
+  %\%begin{itemize} \item  Introduction to Quantum Information Science by Vlatko Vedral
+  %\item Quantum  Computation  and  Quantum  Information by Michael Nielsen and Isaac Chuang
+%\end{itemize}\pagebreak
+
+\tableofcontents
+
+%\noindent It is fair to say that our age is the age of
+%information. Huge quantities of information and data literally
+%flow around us and are stored in various forms. Information
+%processing gives rise to many mathematical questions. Information
+%may need to be processed because we may need to:
+%\begin{itemize}
+%    \item  store the information;
+%    \item  encrypt the information;
+%    \item  transmit the information.
+%\end{itemize}
+
+\newpage 
+
+\section{\Large Lectures 1 and 2: A mathematical overview of quantum mechanics}
+% \noindent \textbf{Overview.} \textit{In this lecture, we begin to describe a mathematically rigorous setup for quantum computing. We introduce the relevant terminology and
+%define the Hilbert space, and we outline the necessary preliminaries needed for an understanding of the module part.   }\\
+
+  {\Large  Basics of vectors and matrices}
+
+ The set of natural numbers $\{1,2,3,\dots\}$ is denoted by $\N$. The set of integers $$\{\dots,-2,1,0,1,2,\dots\}$$ is denoted by $\Z$. $\Q$ denotes the set of rational numbers. Finally, $\R$ and $\C$ denote the sets of real and complex numbers, respectively. Observe that $\N \subset \Z \subset \Q \subset \R \subset \C$.
+
+ The vector spaces encountered in physics are mostly real and complex. Classical mechanics and electrodynamics are formulated in real vectors spaces, while quantum mechanics (and hence these lectures) is founded on complex vector space. In this lecture, we briefly summarise vector spaces and matrices (linear maps), taking applications to quantum mechanics into account. 
+
+ 
+A \textit{vector space} is a set where the addition of two vectors and multiplication by an element (from e.g.~$\R$ or $\C$), a scalar, are defined. It is assumed that the reader is familiar with the definition of various properties of a vector space. In these lectures, we will be concerned mostly with vector spaces over the complex numbers, that is complex vector spaces, which are denoted $\C^n$. 
+
+\noindent An element of $\C^n$ will be denoted  by $\q{x}$,  instead of the more familiar $\vec{x}$ or $\tilde{x}$, which you may have encountered in other modules. $\q{x} \in \C^n$ is expressed as a column of $n$ complex numbers $x_i$ ($1\leq i \leq n$) as 
+
+$$\qudit{x} := \left(
+                \begin{array}{c}
+                  x_1 \\ 
+                 \mathrel{\makebox[\widthof{=}]{\vdots}} \\
+                  x_n
+                \end{array}
+              \right), \qquad x_i \in \C. 
+$$
+
+The integer $n\in\N$ is called the dimension of the vector space. 
+
+An element $\q{x} \in \C^n$ is also called a \textit{ket vector}, or simply a ket. For $\q{x}, \q{y} \in \C^n$, and $\alpha \in \C$, vector addition and scalar multiplication are defined in the usual way; 
+$$\q{x} = \left(
+                \begin{array}{c}
+                  x_1 \\ 
+                  x_2\\
+                 \vdots \\
+                  x_n
+                \end{array}
+              \right), \ \q{y} = \left(
+                \begin{array}{c}
+                  y_1 \\ 
+                  y_2\\
+                 \vdots \\
+                  y_n
+                \end{array}
+              \right) \Longrightarrow \q{x+y} =  \left(
+                \begin{array}{c}
+                  x_1+y_1 \\ 
+                  x_2+y_2\\
+                 \vdots \\
+                  x_n+y_n
+                \end{array}
+              \right), \ {\textrm{and}} \ \alpha\q{x} = \left(
+                \begin{array}{c}
+                  \alpha x_1 \\ 
+                 \alpha x_2\\
+                 \vdots \\
+                  \alpha x_n
+                \end{array}
+              \right),$$
+              respectively. 
+
+All the components of the zero vector are zero. The reader should verify that these definitions satisfy all the axioms of a vector space. 
+
+ {\Large Linear dependence and independence of vectors.}
+
+Let us consider a set of $k$ kets $\{ \q{x_1}, \cdots,\q{x_k}\}, \q{x_i} \in \C^n$. This set is said to be \textit{linearly dependent} if the equation
+$$\sum_{i=1}^{k}{\alpha_i\q{x_i}} = 0$$
+has a solution $\alpha_1, \cdots,\alpha_k$ at least one of which is non-vanishing. In other words, the vectors $\q{x_i}$ are linearly dependent of one of the vectors can be expressed as a linear combination of the others. 
+
+If, in contrast, the trivial solution $\alpha_i = 0$ ($1\leq i \leq k$) is the only solution of $\sum_{i=1}^{k}{\alpha_i\q{x_i}} = 0$, then the set $\{ \q{x_1}, \cdots,\q{x_k}\}, \q{x_i} \in \C^n$ is said to be \textit{linearly independent}. 
+
+Question: Determine the condition under which the kets $\q{v_1} = \left(
+                \begin{array}{c}
+                  x  \\ 
+                  y\\
+                  3
+                \end{array}
+              \right)$ and $\q{v_2} = \left(
+                \begin{array}{c}
+                 2  \\ 
+                  x-y\\
+                  1
+                \end{array}
+              \right) \in \R^3$ are linearly independent. (Consider the case of linear dependence --- one as a scalar multiple of the other.)
+
+Thm:  If a set of $k$ kets in $\C^n$ is linearly independent, the the number $k$ satisfies $k\leq n$. The set is always linearly dependent if $k>n.$ 
+
+
+Suppose there are $n$ linearly independent kets $\{ \q{x_1}, \cdots,\q{x_k}\}, \q{x_i} \in \C^n$. Then any $\q{x} \in \C^n$ can be expressed uniquely as a linear combination of these $n$ kets; 
+$$\q{x} = \sum_{i=1}^{n}{\alpha_i\q{x_i}}.$$
+
+The set of $n$ linearly independent kets is called a \textit{basis} of $\C^n$. The vector space spanned by the basis $\{\q{x_i}\}$ is often denoted as Span($\{\q{x_i}\}$). 
+
+Question: Show that the set of vectors  $\q{v_1} = \left(
+                \begin{array}{c}
+                  1  \\ 
+                  1\\
+                  1
+                \end{array}
+              \right)$, $\q{v_2} = \left(
+                \begin{array}{c}
+                  1  \\ 
+                  0\\
+                  1
+                \end{array}
+              \right)$, and $\q{v_3} = \left(
+                \begin{array}{c}
+                  1 \\ 
+                  -1\\
+                  -1
+                \end{array}
+              \right)$ is a basis for  $\C^3$. (Consider the matrix determinant.)
+
+ {\Large Dual Vector Spaces.}
+
+A function $f : \C^n \mapsto \C$ is called a \textit{linear function} if it satisfies the linearity condition, $$f(\alpha \q{x} + \beta \q{y}) = \alpha f(\q{x})+\beta f(\q{y})$$
+$\forall \q{x}, \q{y} \in \C^n$ and $\forall \alpha, \beta \in \C$. 
+
+To express $f$ in component form, let us introduce the following. Let us consider a row vector $\qq{y} = (y_1, y_2, \cdots, y_n)$, where $y_i \in \C$. The row vector $\qq{y}$ is called a \textit{bra vector}. Next we define the \textit{inner product} of $\qq{y}$ on $\q{x}$ as  
+$$\inner{y}{x} = \sum_{i=1}^{n}{y_ix_i}.$$
+
+A bra vector with the inner product above induces a linear function
+$$\qq{y}(\q{x}) = \inner{y}{x}.$$
+In fact, to see this is linear, observe that 
+\begin{eqnarray}\qq{y}(\alpha \q{x} + \beta \q{z}) &=& \sum_{i=1}^{n}{y_i(\alpha {x_i} + \beta {z_i})}\nonumber \\
+&=& \alpha \sum_{i=1}^{n}{y_i {x_i}} + \beta \sum_{i=1}^{n}{y_iz_i}\nonumber \\
+&=& \alpha\inner{y}{x} + \beta\inner{y}{z}.
+\end{eqnarray}
+
+The vector space of linear functions (bra vectors) is called the \textit{dual vector space}, or dual space, and is denoted $(\C^n)^\perp)$ (or $(\C^n)^*)$. Thus, we identify the set of all bra vectors with 
+$$(\C^n)^\perp = \{\qq{y} = (y_1,y_2, \cdots,y_n) \ \vert \ y_i \in \C\}.$$
+
+
+An important linear function is the bra function obtained from a ket vector. Given $\q{x} \in \C^n$ we define the bra vector $\qq{x}$ associated to $\q{x}$ by 
+$$\q{x} \in \C^n \mapsto \qq{x} = (x_1^*,x_2^*, \cdots,x_n^*) \in (\C^n)^\perp.$$
+See that $\qq{x}$ is the complex-conjugated transpose of $\q{x}$, typically written $\qq{x} = (\q{x]})^\dagger$.
+
+The \textit{norm} (length) of a vector $\q{x}$ is defined by 
+$$\lVert \q{x} \rVert = \sqrt{\inner{{x}}{{x}}}.$$
+Given $\q{x}, \q{y} \in \C^n$, the inner product of $\q{x}$ and $\q{y}$ is given by 
+$$\inner{x}{y} = \sum_{i=1}^{n}{x_i^*y_i}.$$
+
+\noindent Inspecting this a little more, let us consider an orthonormal basis of  $n$ vectors $\qudit{i}$. Then
+the {{inner product}} of between any two arbitrary vectors $(\qudit{v}, \qudit{w}) \in \C^n$  can be expressed
+\begin{eqnarray} \inner{v}{w} &=& {\left(\sum_{i}{v_i\qudit{i}}\right)^\dagger}{\left(\sum_{j}{w_j\qudit{j}}\right)}  \nonumber\\
+&=& \sum_{ij}^{}{v_i^*w_j\inner{i}{j}}\nonumber\\
+&=& \sum_{ij}^{}{v_i^*w_j\delta_{ij}}\nonumber\\
+&=& \sum_i{v_i^*w_i}\nonumber\\
+&=& (v_1^* \dots v_n^*)\left(
+                         \begin{array}{c}
+                           w_1 \\
+                           \vdots \\
+                           w_n \\
+                         \end{array}
+                       \right).\nonumber\end{eqnarray}
+
+\noindent Example. The inner product of a unit vector is 1. Let $\qudit{\psi} = \sqrt{\frac{2}{3}}\qudit{0}+i\sqrt{\frac{1}{3}}\qudit{1}$. Then $\inner{\psi}{\psi} = 2/3+ 1/3 = 1.$\\
+
+ {\Large Basis, Completeness and Projectors. }
+
+Any set of $n$ linearly independent kets $\{\q{x_i}\} \in \C^n$ is called a basis. An arbitrary ket $\q{x} \in \C^n$ is expressed uniquely as a linear combination of these basis elements, 
+$$\q{x} = \sum_{i=1}^{n}{\alpha_i \q{x_i}}.$$
+The $n$ complex numbers $\alpha_i$ are called the \textit{components} of $\q{x}$ with respect to the basis $\q{x_i}\} \in \C^n$. 
+
+Any basis $\{\q{e_i}\} \in \C^n$  that satisfies 
+ 
+ $$\inner{e_i}{e_j} = \delta_{ij} := \left\{
+  \begin{array}{ll}
+    1, & \hbox{if $e_i = e_j$;} \\
+    0, & \hbox{otherwise.}
+  \end{array}
+\right.$$
+
+  is called an \textit{orthonormal basis}. It turns out that orthonormal bases are convenient for many purposes. For example, let $\q{x} =  \sum_{i=1}^{n}{\beta_i \q{e_i}}$, the inner product of $\q{x}$ and $\qq{e_j}$ yields 
+  $$\inner{e_j}{x} =  \sum_{i=1}^{n}{\beta_i \inner{e_j}{e_i}} =  \sum_{i=1}^{n}{\beta_i \delta_{ji}} = \beta_j.$$
+Therefore, $\beta_j = \inner{e_j}{x}$. Substituting this result in the expansion of $\q{x}$, we obtain
+$$\q{x} =  \sum_{i=1}^{n}{\inner{e_j}{x} \q{e_i}} =  \sum_{i=1}^{n}{\q{e_i}\inner{e_j}{x}} = \left(\sum_{i=1}^{n}{\outerp{e_i}{e_i}}\right)\q{x}.$$
+Since $\q{x}$ is arbitrary, we obtain \textit{the completeness relation}
+$$\sum_{i=1}^{n}{\outerp{e_i}{e_i}} = \I_n,$$
+where $\I_n$ is the $n\times n$ identity matrix. 
+
+The matrix $P_k = \outerp{e_k}{e_k}$ is called a \textit{projector matrix}. The set $\{P_k, 1\leq k \leq n\}$ satisfies the following conditions
+
+\begin{enumerate}
+    \item $P_k^2 = P_k$
+    \item $P_kP_j = 0 \ (k\ne j)$
+    \item $\sum_k{P_k} = \I_n$ (completeness relation)
+\end{enumerate}
+
+Example: Verify that the conditions above hold for the set $$\qudit{e_1} = \frac{1}{\sqrt{2}}\left(
+                \begin{array}{c}
+                  1 \\
+                  1 \\
+                \end{array}
+              \right)\qquad \qudit{e_2} = \frac{1}{\sqrt{2}}\left(
+                \begin{array}{c}
+                 1 \\
+                  -1 \\
+                \end{array}
+              \right).
+$$
+
+
+
+
+ {\Large Linear Operators \& Matrices}
+
+\noindent Any $n\times n$ complex matrix $A$ with entries $A_{ij}$ is a linear operator mapping vectors from the vector space $\C^n$   to the vector space $\C^n$
+
+$$A\left(\sum_{i=1}^{n}{}\alpha_i\qudit{v_i}\right) = \sum_{i=1}^{n}{}\alpha_iA\qudit{v_i}$$
+
+%\noindent Now, what exactly is $A\qudit{v_i}$? We return to material from  linear algebra.  Let $A:  V \rightarrow W$ be a a linear operator and $\{\qudit{v_1}, \dots,\qudit{v_n}\}$ a basis for  $V$ and $\{\qudit{w_1}, \dots,\qudit{w_m}\}$ a basis for $W$, then there exist complex
+%numbers $A_{1i},\dots, A_{ni}$ such that
+%$$A \qudit{v_i} = \sum_{k=1}^{m}{}A_{ki}\qudit{w_k}.$$
+
+%\noindent  An {\bf\textcolor{blue}{orthonormal basis}} is a collection of vectors $\{\qudit{1},\dots,\qudit{n}\}$
+%that have unit norm $\inner{i}{i} = 1$ and are pairwise orthogonal $\inner{i}{j} = \delta_{ij} = 0$ if $i \ne j$.\\
+
+The following matrices are important linear operators in our study. 
+
+
+\noindent The {\bf\textcolor{blue}{outer product}} is a linear operator from $\C^n$ to $\C^n$ given by $\outerp{w}{v}.$
+\noindent What exactly  $\qudit{w}\rqudit{v}$? The outer product is a matrix operator and the following example can be taken as a constructive definition.
+
+\noindent Definition: The outer product $\outerp{w}{v}$ of $\qudit{w}$ and $\qudit{v} \in \C^n$ is
+$$\qudit{w}\rqudit{v} := \left(
+                           \begin{array}{c}
+                             w_1 \\
+                             w_2 \\
+                             w_3 \\
+                             w_4 \\
+                           \end{array}
+                         \right)\left(
+                                  \begin{array}{ccc}
+                                    v_1^* & v_2^* & v_3^* \\
+                                  \end{array}
+                                \right) = \left(
+                                            \begin{array}{ccc}
+                                              w_1v_1^* & w_1v_2^* & w_1v_3^* \\
+                                              w_2v_1^* & w_2v_2^* & w_2v_3^* \\
+                                              w_3v_1^* & w_3v_2^* & w_3v_3^* \\
+                                              w_4v_1^* & w_4v_2^* & w_4v_3^* \\
+                                            \end{array}
+                                          \right).
+$$
+\noindent Example. Determine the outer products $\outerp{e_1}{e_2}$, and $\outerp{e_2}{e_1}$ for  $$\qudit{e_1} = \frac{1}{\sqrt{2}}\left(
+                \begin{array}{c}
+                  1 \\
+                  1 \\
+                \end{array}
+              \right)\qquad \qudit{e_2} = \frac{1}{\sqrt{2}}\left(
+                \begin{array}{c}
+                 1 \\
+                  -1 \\
+                \end{array}
+              \right).
+$$
+
+\noindent Example. The {\bf {identity matrix}} can be written as a sum of outer products. In particular,  
+$$\sum^{n}_{i=1}{\qudit{i}\rqudit{i}} = \mathbb{1}_n,$$
+where $\q{i} \in \C^n$ denotes the $n$-dimensional orthonormal basis vector that has a  1 in position $i$ and 0 elsewhere. 
+
+ 
+
+\noindent Example.  Any vector $\qudit{v}$ can be written using an   outer product representation. Taking the orthonormal basis $\{\q{i} \in \C^n\}$, defined above, we have 
+$$\qudit{v} = \left(\sum_{i}{\qudit{i}\rqudit{i}}\right)\qudit{v} =  \sum_{i}{}\qudit{i} \inner{i}{v} =  \sum_{i}{}\inner{i}{v} \qudit{i} = \sum_{i}{v_i\qudit{i}} $$ where $v_i = \inner{i}{v}.$\\
+
+\noindent Example. $\qudit{v} = \sqrt{2/3}\qudit{0} + i\sqrt{1/3}\qudit{1}$ where $v_0 = \sqrt{2/3}$ and $v_1 = i\sqrt{1/3}.$\\
+
+\noindent Example. Any linear operator $A$ can be written with respect to an orthonormal basis as:
+\begin{eqnarray}A &=& \left(\sum_i{\qudit{i}\rqudit{i}}\right)A\left(\sum_j{\qudit{j}\rqudit{j}}\right) \nonumber\\ &=& \sum_i\sum_j{\qudit{i}\rqudit{i}}A{\qudit{j}\rqudit{j}}\nonumber\\ &=&\sum_{ij}{\qudit{i}\rqudit{j}A_{ij}}\nonumber\end{eqnarray} where $A_{ij} = \rqudit{i}A\qudit{j}$. When viewed as a matrix, $i$ is the column and $j$ is the row.
+
+\noindent Example. $$A=\left(
+                         \begin{array}{cc}
+                           1 & 1+i \\
+                           2 & 3+2i \\
+                         \end{array}
+                       \right) = \outerp{0}{0} + (1+i)\outerp{0}{1} +2\outerp{1}{0} +(3+2i)\outerp{1}{1}.
+$$
+
+
+
+
+\noindent The {\bf\textcolor{blue}{Hermitian conjugate}} (or adjoint) $A^\dagger$ of an operator $A$ is defined as $$\inner{u}{Av} = \inner{A^\dagger u}{v} = \inner{v}{A^\dagger u}^*.$$
+This basically means that the Hermitian conjugate   $A^\dagger$  is the  as complex conjugate transpose of $A$. Note that $\qudit{v}^\dagger = \rqudit{v}$ and $(A\qudit{v})^\dagger = \rqudit{v}A^\dagger$, and $(AB)^\dagger = B^\dagger A^\dagger$. \\
+
+\noindent Example. Determine the Hermitian conjugate of $A = \left(
+                                                   \begin{array}{cc}
+                                                     1 & 1+i \\
+                                                     2 & 3+2i \\
+                                                   \end{array}
+                                                 \right)$. 
+                                                 
+                                                 %$A^\dagger = \left(
+                                                  % \begin{array}{cc}
+                                                   %  1 & 2\\
+                                                   %  1-i & 3-2i \\
+                                                   %\end{array}
+                                                 %\right) $
+
+
+\noindent   An operator $A$ is said to be {\bf\textcolor{blue}{Hermitian}} (or self-adjoint) if $A^\dagger =A$. An important fact of Hermitian operators is that they possess real eigenvalues.\\
+
+\noindent Example. The matrix   given by $$  \left(
+                                                                                              \begin{array}{cc}
+                                                                                                1 & 2+3i \\
+                                                                                                2-3i & 5 \\
+                                                                                              \end{array}
+                                                                                            \right)$$
+is indeed Hermitian.\\
+
+\noindent An operator $U$ is said to be {\bf\textcolor{blue}{unitary}} if $UU^\dagger = \mathbb{1}_n$. Unitary operators preserve the inner product of vectors, which translates as 
+\begin{eqnarray}
+% \nonumber % Remove numbering (before each equation)
+  \inner{u}{v}    
+   &=& \rqudit{u}U^\dagger U\qudit{v}, \nonumber
+\end{eqnarray}
+that is, the inner product between $\q{u}$ and $\q{v}$ is the same as the inner product between $U\q{u}$ and $U\q{v}$.
+
+
+\noindent  A basis for the set of  $2\times 2$ Hermitian   matrices is given in terms of the famous   {\bf\textcolor{blue}{Pauli
+matrices}}. The Pauli matrices are  defined as
+
+$$\sigma_x = \left(
+                \begin{array}{cc}
+                  1 & 0 \\
+                  0 & 1 \\
+                \end{array}
+              \right) \qquad  \sigma_z = \left(
+                \begin{array}{cc}
+                  1 & 0 \\
+                  0 & -1 \\
+                \end{array}
+              \right) \qquad \sigma_y = \left(
+                \begin{array}{cc}
+                  0 & -i \\
+                  i & 0 \\
+                \end{array}
+              \right).
+$$
+\noindent Their,  respective, normalised eigenvectors are \begin{eqnarray}
+\qudit{\nearrow} = \frac{1}{\sqrt{2}}\left(
+                     \begin{array}{c}
+                       1 \\
+                       1 \\
+                     \end{array}
+                   \right) \quad && \quad  \qudit{\searrow} = \frac{1}{\sqrt{2}}\left(
+                     \begin{array}{c}
+                       1 \\
+                       -1 \\
+                     \end{array}
+                   \right)\nonumber\\ \qudit{\uparrow} = \left(
+                     \begin{array}{c}
+                       1 \\
+                       0 \\
+                     \end{array}
+                   \right) \quad && \quad \quad \quad \   \qudit{\downarrow} = \left(
+                     \begin{array}{c}
+                       0 \\
+                       1 \\
+                     \end{array}
+                   \right)\nonumber\\
+                   \nonumber\\
+                   \qudit{\otimes} = \frac{1}{\sqrt{2}}\left(
+                     \begin{array}{c}
+                       1 \\
+                       i \\
+                     \end{array}
+                   \right) \quad && \quad  \qudit{\odot} = \frac{1}{\sqrt{2}}\left(
+                     \begin{array}{c}
+                       1 \\
+                       -i \\
+                     \end{array}
+                   \right).\nonumber
+ \end{eqnarray}
+ 
+ \noindent We care about the Pauli matrices because along with the identity matrix, the set
+  $\{\mathbb{1}, \sigma_x, \sigma_y, \sigma_z\}$ forms an orthonormal basis of the $2\times 2$ Hermitian matrices.  
+\\
+  
+\noindent {\bf\textcolor{blue}{Tensor Product.}} 
+
+The tensor product is a way to join two (or more) vector spaces to form a larger vector space.  It is crucial for understanding the quantum mechanics of composite quantum systems.  Thus, if $\C^m$ and $\C^n$ are two vector spaces,  the tensor product vector space $\C^m\otimes \C^n$ has dimension $mn$. \\
+
+
+%\noindent The elements of $V \otimes W$ are linear combinations of vectors $\qudit{v} \otimes \qudit{w}$ where $\qudit{v}$ is element of $V$ and $\qudit{w}$  is element of $W$.\\
+%\noindent  If $\qudit{i}$ and $\qudit{j}$  are orthonormal bases for $V$ and $W$, respectively, then $\qudit{i}\otimes \qudit{j}$ is an orthonormal basis for $V \otimes W$ and the state of this system is then given by
+%$$\qudit{\psi} = \sum_{ij} \psi_{ij} \qudit{i}\otimes\qudit{j}.$$
+
+\noindent Example. If $\qudit{v} = \left(
+                                        \begin{array}{c}
+                                          v_0 \\
+                                          v_1 \\
+                                        \end{array}
+                                      \right)
+ \in \C^2$ and $\qudit{w} = \left(
+                                        \begin{array}{c}
+                                          w_0 \\
+                                          w_1 \\
+                                        \end{array}
+                                      \right)
+ \in \C^2$, then the tensor product of $\qudit{v}$ and $\qudit{w}$, written $\qudit{v}\otimes\qudit{w} \in \C^2 \otimes \C^2 (\cong \C^4)$,  is defined to be
+ $$\qudit{v}\otimes\qudit{w} = \left(
+                                        \begin{array}{c}
+                                          v_0 \\
+                                          v_1 \\
+                                        \end{array}
+                                      \right) \otimes \left(
+                                        \begin{array}{c}
+                                          w_0 \\
+                                          1_1 \\
+                                        \end{array}
+                                      \right) = \left(
+                                        \begin{array}{c}
+                                          v_0.w_0 \\
+                                          v_0.w_1 \\
+                                          v_1.w_0 \\
+                                          v_1.w_1 \\
+                                        \end{array}
+                                      \right). $$
+
+\noindent Example. Consider the computational basis $\{\qudit{0}, \qudit{1}\}$ of  $\C^2$, where
+
+$$\qudit{0} = \left(
+                                        \begin{array}{c}
+                                          1 \\
+                                          0 \\
+                                        \end{array}
+                                      \right)
+ \in \C^2 \  \textrm{and} \  \qudit{1} = \left(
+                                        \begin{array}{c}
+                                          0 \\
+                                          1 \\
+                                        \end{array}
+                                      \right)
+ \in \C^2. $$ 
+ Write down   a basis for $\C^2 \otimes \C^2$. We do this by taking the tensor product of all combinations of the basis $\{\qudit{0}, \qudit{1}\}$. This is given as
+$$ \qudit{0} \otimes \qudit{0} = \left(
+                                   \begin{array}{c}
+                                     1 \\
+                                     0 \\
+                                     0 \\
+                                     0 \\
+                                   \end{array}
+                                 \right) \qquad
+                                 \qudit{0} \otimes \qudit{1} = \left(
+                                   \begin{array}{c}
+                                     0 \\
+                                     1 \\
+                                     0 \\
+                                     0 \\
+                                   \end{array}
+                                 \right) \qquad\qudit{1} \otimes \qudit{0} = \left(
+                                   \begin{array}{c}
+                                     0 \\
+                                     0 \\
+                                     1 \\
+                                     0 \\
+                                   \end{array}
+                                 \right) \qquad \qudit{1} \otimes \qudit{1} = \left(
+                                   \begin{array}{c}
+                                     0 \\
+                                     0 \\
+                                     0 \\
+                                     1 \\
+                                   \end{array}
+                                 \right).
+$$
+
+
+\noindent The tensor product obeys the following   properties: \\
+
+1. $z(\qudit{v}\otimes \qudit{w}) = z(\qudit{v})\otimes \qudit{w} = \qudit{v}\otimes  (z\qudit{w}) \ (z\in \C)$
+
+2.  $(\qudit{v_1}+ \qudit{v_2})\otimes \qudit{w} = \qudit{v_1}\otimes \qudit{w}+ \qudit{v_2}\otimes \qudit{w}$
+
+3. $\qudit{v}\otimes (\qudit{w_1}+ \qudit{w_2}) = \qudit{v}\otimes \qudit{w_1}+ \qudit{v}\otimes  \qudit{w_2}$ \\
+
+\noindent We denote a vector $\q{v}$ tensored with itself $k$ times as $\qudit{v}^{\otimes k}$.\\
+
+
+\noindent The matrix representation of the tensor product of operators is given as follows. Let $A_{ij}$ be the matrix elements of $A$ and $B_{kl}$ of the operator $B$. Then
+$$A\otimes B = \left(
+                 \begin{array}{cccc}
+                   A_{11}B & A_{12}B & \dots & A_{1n}B \\
+                   A_{21}B & A_{22}B & \dots & A_{2n}B \\
+                   \vdots & \vdots & \dots & \vdots \\
+                   A_{m1}B & A_{m2}B & \dots & A_{mn}B \\
+                 \end{array}
+               \right).
+$$
+
+\noindent Example. $$\left(
+                       \begin{array}{cc}
+                         1 & 2 \\
+                         0 & 4 \\
+                       \end{array}
+                     \right) \otimes \left(
+                       \begin{array}{cc}
+                         2 & 1 \\
+                         3 & i \\
+                       \end{array}
+                     \right) = \left(
+                       \begin{array}{cc}
+                         1\left(
+                       \begin{array}{cc}
+                         2 & 1\\
+                         3& i \\
+                       \end{array}
+                     \right) & 2\left(
+                       \begin{array}{cc}
+                         2 & 1\\
+                         3& i \\
+                       \end{array}
+                     \right) \\
+                         0\left(
+                       \begin{array}{cc}
+                         2 & 1\\
+                         3& i \\
+                       \end{array}
+                     \right) & 4\left(
+                       \begin{array}{cc}
+                         2 & 1\\
+                         3& i \\
+                       \end{array}
+                     \right) \\
+                       \end{array}
+                     \right)= \left(
+                                \begin{array}{cccc}
+                                  2 & 1 & 4 & 2 \\
+                                  3 & i & 6 & 2i \\
+                                  0 & 0 & 8 & 4 \\
+                                  0 & 0 & 12 & 4i \\
+                                \end{array}
+                              \right).
+$$
+
+
+\noindent Finally, we observe that  $$(A\otimes B)(\qudit{v}\otimes \qudit{w}) = A\qudit{v}\otimes B\qudit{w}.$$
+
+
+
+
+
+
+
+
+\newpage
+
+\section{\Large Lectures 3 and 4: Basic concepts of quantum mechanics}
+
+The goal of this lecture is to introduce all the basic elements of quantum mechanics. I am not assuming that you have a prior background in quantum theory, computer science or  information theory. It is however assumed that you are now well familiar with linear algebra and have a good level of mathematical maturity. 
+
+What is quantum mechanics? In brief, quantum mechanics is a mathematical framework to describe the workings of the Universe! Quantum mechanics consists of four \textit{postulates} (or axioms), which lay the ground rules for our description of the world. Quantum mechanics
+is crucial to explain why stars shine, how the Universe formed, and for understanding the stability of matter. The structure of quantum mechanics comprises: linear algebra;     Dirac notation; the 4 postulates.
+ \vskip1em 
+ 
+\fbox{\begin{minipage}{34em}
+\textbf{Postulate 1} \textit{Associate to any quantum system is a complex vector space  called the Hilbert space. The general state of the Hilbert space is a unit vector called a ket.}  
+\end{minipage}}
+\vskip1em 
+Let's explore postulate 1.  We have already considered the complex vector space (or state space) $\C^n$. Now, let's  carefully consider this state space a bit further. Set  $n=2,$ and recall that $\C^2$ is a 2-dimensional complex vector space. We equipped  $\C^2$  with the Hermitian inner product form
+$$\inner{\cdot}{\cdot}: \C^2 \times \C^2 \rightarrow \C.$$
+%that satisfies
+%\begin{enumerate}
+ % \item $\inner{x}{y} = \inner{y}{x}^*$ where $*$ denotes complex conjugation
+  %\item $\inner{x}{\alpha y} = \alpha \inner{x}{y}$ and $\inner{x}{y+z} = \inner{x}{y}+\inner{x}{z}$
+  %\item $\inner{x}{x}\geq 0$,
+%\end{enumerate}
+%for $x,y \in \C^2$ and $\alpha \in \C$. 
+
+The  {\bf {Hilbert space}} $\cal{H}$ is defined as a complex  vector space with inner product. [Technically, a Hilbert space is a complex inner product space that is complete  with respect to the norm induced by the inner product: $\|\q{x}\| = \sqrt{\inner{x}{x}}$, but the notion of complete vector spaces is outside the scope of this module.]The Hilbert space is so named  in honour of David Hilbert, who first studied them.  
+
+The elements of ${\cal{H}} := \C^2$ are 2-dimensional kets called \textit{qubits}. The word qubit is an abbreviation of quantum bit. A qubit is usually denoted by a Greek letter, $$\q{\psi} \in {\cal{H}}.$$
+
+In order to describe $\q{\psi} \in {\cal{H}}$, we need to define a basis for ${\cal{H}} := \C^2$. Of course, there are infinitely many bases that we could take, but it is customary to use the standard (or computational) basis 
+consisting of the following two ket vectors in $\C^2$ called the zero and one qubits, respectively
+$$\qudit{0} = \left(
+                \begin{array}{c}
+                  1 \\
+                  0 \\
+                \end{array}
+              \right)\qquad \qudit{1} = \left(
+                \begin{array}{c}
+                  0 \\
+                  1 \\
+                \end{array}
+              \right).
+$$
+$\{\qudit{0},\qudit{1}\}$ is a basis for $\cal{H}$, and, thus, a general qubit $\q{\psi} \in {\cal{H}}$ can be written in terms of a \textit{superposition} (or linear combination) of these basis kets; 
+   $$\qudit{\psi} = \alpha\qudit{0)+\beta\qudit{1}} $$
+ where $ \alpha, \beta \in \C.$ We also put a technical nicety on $\q{\psi}$ in the form of \textit{the normalisation condition } $\vert\alpha\vert^2 + \vert\beta\vert^2 = 1.$  
+ 
+ %Given an arbitrary $\qudit{\psi}=\left(
+                                %R%   \begin{array}{c}
+                                   %  \alpha \\
+                                  %   \beta \\
+                                 %  \end{array}
+                              %   \right)
+ %\in \cal{H}$, we have it that $\rqudit{\psi} = \left(\alpha^*, \beta^*\right),$
+% the row  vector in the dual space $(\cal{H})^\perp$. Recalling the previous lecture, we have $$\rqudit{\psi} := (\qudit{\psi})^\dag$$ were $\dag$  denotes {{Hermitian conjugation}} (conjugate transpose). 
+
+ With the help of this normalisation restriction, we have a nice visualisation of the state space of a qubit. To see this, we  need to rewrite the state of a qubit (later lectures). In particular, there are  parameters $\theta \in [0, \pi)$ and $\phi \in [0, 2\pi)$ for which  any qubit $\qudit{\psi}$ can be written as   $$\qudit{\psi} = \cos\left(\frac{\theta}{2}\right)\qudit{0} + e^{i\phi}\sin\left(\frac{\theta}{2}\right)\qudit{1}.$$
+ This rewrite allows us to represent a qubit as a point on  the {\bf{Bloch sphere}}    
+
+\begin{picture}(0,220)(0,0)
+\put(0,0){\includegraphics[width=8cm, angle=0]{bloch.png}}
+\end{picture}
+
+\noindent The qubit states are unit vectors on the boundary of this Bloch sphere, where the two orthogonal states $\qudit{0}$ and $\qudit{1}$  are at the poles. This representation is very useful.  However, it can be confusing, since orthogonal vectors are  not orthogonal in the traditional sense. 
+
+ 
+
+
+%\begin{picture}(40,90)(0,0)
+%\put(-10,0){\includegraphics[width=17cm, angle=0]{info2.jpg}}
+%\end{picture}
+
+
+
+ 
+
+ \noindent As mentioned, our preferred orthonormal basis for $\cal{H}$ is given as the usual {{computational basis}} $\{\qudit{0}, \qudit{1}\}$. But as orthornormal bases are not unique and coupled with the fact that it is sometimes handy to have another basis in our toolbox, and so we will sometimes refer to the diagonal basis $\{\qudit{+}, \qudit{-}\}$ where $$\qudit{\pm} := {\frac{1}{\sqrt{2}}}(\qudit{0}\pm\qudit{1}).$$
+
+ \noindent Exc: Show that both bases above are orthogonal and normalised. \\
+
+  \vskip1em 
+ 
+\fbox{\begin{minipage}{34em}
+\textbf{Postulate 2} \textit{The state $\q{\psi_1}$ of a quantum system at some time $t_1$ is related to the state   $\q{\psi_2}$ at time $t_2$ by a unitary martrix $U$; $$\q{\psi_2} = U\q{\psi_1}.$$ }  
+\end{minipage}}
+\vskip1em 
+
+Postulate 2 describes the evolution of a quantum state over time. Let's explore this concept a bit more. The original understanding of time evolution of a quantum state is given to us by the famous Schr\"{o}dinger equation which is a first order partial differential equation of the form
+$$i\hbar \frac{{\textrm{d}} \q{\psi}}{{\textrm{d}}t} = H \q{\psi}. $$
+Here $\hbar$ is Planck's constant, and $H$ us a fixed Hermitian operator known as the Hamiltonian of the system. We have used linear algebra to reformulate the the description of the Schr\"{o}dinger equation into a matrix transformation. Indeed, to reconcile both equations above, we note that $U$ may be obtained from $H$ by writing the solution to the  Schr\"{o}dinger equation as $$U(t_1,t_2) = e^{-iH(t_2-t_1)/\hbar}.$$
+
+Exc: What is the exponential  of a matrix? 
+
+Why is quantum evolution a unitary process? Recall that $\q{\psi}$ is a normalised state. If we are to consifer a evolved state $\q{\psi'}$, then we should expect and demand that   $\q{\psi'}$ is also normalised. From linear algebra we know that the only matrices that preserve normalisation are those matrices that are unitary. We have 
+$$\q{\psi'} = U\q{\psi} \Longleftrightarrow \|\q{\psi'}\| = \|U\q{\psi}\| = \|\q{\psi}\| = 1.$$
+
+ \vskip1em 
+ 
+\fbox{\begin{minipage}{34em}
+\textbf{Postulate 3} \textit{A measurement of a quantum system induces a set of M possible outcomes. A quantum measurement is described by a collection $$\{P_m: m\in M\}$$ of projector matrices, which are linear but not unitary. If the state of the system is $\q{\psi}$ before a measurement, the probability of obtaining outcome $m$ is $$p(m) := \qq{\psi}P_m^\dagger P_m\q{\psi},$$ and the state of the system after measurement is $$\frac{P_m\q{\psi}}{\qq{\psi}P_m^\dagger P_m\q{\psi}}$$ }  
+\end{minipage}}
+\vskip1em 
+
+\section*{Quantum Measurement}
+% ---------------------------------------------------------------
+ 
+We postulated that (closed) quantum systems evolve by unitary matrices. Evolutions which don't interact with us are all very well, but there comes a time when we have to observe (figure out what's happening to our quantum computation and get results) the system. This observation is no longer unitary, and to explain what happens here, we have our third postulate.
+ 
+\section*{Measuring a Qubit}
+ 
+Let $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$. Quantum mechanics \emph{does not} allow us to determine $\alpha$ and $\beta$!! We can, however, determine limited information about $\alpha$ and $\beta$. To do this, we perform a ``measurement in the standard basis''. Measurement \underline{unavoidably destroys} the system and collapses $\ket{\psi}$ to either the state $\ket{0}$ or the state $\ket{1}$.
+
+ 
+A measurement on a quantum system has a set of $M$ outcomes. Quantum measurements are described by a collection $\{P_m : m \in M\}$ of (projective) measurement operators. These are linear (but not unitary) matrices. If the state of the system is $\ket{\psi}$ before the measurement, then the probability of outcome $m$ is
+\[
+    p(m) := \bra{\psi} P_m^\dagger P_m \ket{\psi},
+\]
+and the state of the system after measurement is
+\[
+    \frac{P_m \ket{\psi}}{\sqrt{\bra{\psi} P_m^\dagger P_m \ket{\psi}}}.
+\]
+ 
+The measurement operators $\{P_m\}$ satisfy the \emph{completeness relation}, that is
+\[
+    \sum_{m} P_m^\dagger P_m = I.
+\]
+This guarantees that the sum of the probabilities of all outcomes sums to 1:
+\[
+    \sum_{m} p(m)
+    = \sum_{m} \bra{\psi} P_m^\dagger P_m \ket{\psi}
+    = \bra{\psi} I \ket{\psi}
+    = 1.
+\]
+ 
+\section*{Worked example: Measuring a qubit in the standard basis}
+ 
+Let's look again at measurement for a qubit. Recall the standard basis $\{\ket{0}, \ket{1}\} = \left\{\begin{pmatrix}1\\0\end{pmatrix}, \begin{pmatrix}0\\1\end{pmatrix}\right\}$. Generally, we have
+\[
+    \ket{\psi} = \alpha\ket{0} + \beta\ket{1} \;\in\; \mathcal{H} = \mathbb{C}^2.
+\]
+ 
+A measurement of $\mathcal{H}$ on $\ket{\psi}$ with respect to the basis $\{\ket{0}, \ket{1}\}$ means that we take our measurement operators to be
+\[
+    P_0 = \ket{0}\!\bra{0}
+        = \begin{pmatrix}1 & 0\\0 & 0\end{pmatrix},
+    \qquad
+    P_1 = \ket{1}\!\bra{1}
+        = \begin{pmatrix}0 & 0\\0 & 1\end{pmatrix}.
+\]
+ 
+This gives, for a qubit state $\alpha\ket{0}+\beta\ket{1}$:
+\[
+    p(0) = |\alpha|^2, \qquad p(1) = |\beta|^2.
+\]
+ 
+\textit{Exercise: Let's verify this.}
+ 
+Suppose, for $m = 0$, then the state after measurement is
+\[
+    \frac{P_0\ket{\psi}}{\sqrt{\bra{\psi}P_m^\dagger P_m\ket{\psi}}}.
+\]
+ 
+We compute:
+\[
+    P_0\ket{\psi}
+    = \begin{pmatrix}1&0\\0&0\end{pmatrix}\ket{\psi}
+    = \alpha\ket{0},
+\]
+and
+\begin{align*}
+    \bra{\psi}P_m^\dagger P_m\ket{\psi}
+    &= \bigl(\alpha^*\bra{0}+\beta^*\bra{1}\bigr)
+       \begin{pmatrix}1&0\\0&0\end{pmatrix}
+       \begin{pmatrix}1&0\\0&0\end{pmatrix}
+       \bigl(\alpha\ket{0}+\beta\ket{1}\bigr)\\
+    &= |\alpha|^2 \qquad (\text{since } \alpha^*\alpha = |\alpha|^2).
+\end{align*}
+ 
+So $\sqrt{\bra{\psi}P_m^\dagger P_m\ket{\psi}} = \sqrt{|\alpha|^2}$. Then
+\[
+    \frac{P_0\ket{\psi}}{\sqrt{\bra{\psi}P_m^\dagger P_m\ket{\psi}}}
+    = \frac{\alpha\ket{0}}{\sqrt{|\alpha|^2}}
+    = \frac{\alpha}{|\alpha|}\ket{0}
+    \cong \ket{0}.
+\]
+ 
+\textit{Exercise: Explain the situation for $m = 1$.}
+ 
+% ---------------------------------------------------------------
+%\section*{Composite Quantum Systems}
+% ---------------------------------------------------------------
+ 
+Suppose we are interested in a composite quantum system made up of 2 or more distinct qubit systems. How do we do this?
+
+\fbox{\begin{minipage}{34em}
+\textbf{Postulate 4} \textit{The state space of a composite quantum system is the \emph{tensor product} of the state spaces of the component quantum systems. Moreover, if we have systems numbered 1 to $n$, and system $i$ is prepared in state $\ket{\psi_i}$, then the joint state of the total system is $\ket{\psi_1}\otimes\ket{\psi_2}\otimes\cdots\otimes\ket{\psi_n}$. }  
+\end{minipage}}
+\vskip1em 
+
+ 
+ 
+ 
+\subsection*{Example: Two-Qubit State Space}
+ 
+The two-qubit state space is $\mathbb{C}^2 \otimes \mathbb{C}^2 =: \mathbb{C}^4$. $\mathbb{C}^4$ is again another Hilbert space, but with dimension equal to 4. If $\{\ket{0},\ket{1}\}$ is a basis for $\mathbb{C}^2$, then the computational basis for $\mathbb{C}^4$ is
+\[
+    \bigl\{\ket{0}\otimes\ket{0},\; \ket{0}\otimes\ket{1},\; \ket{1}\otimes\ket{0},\; \ket{1}\otimes\ket{1}\bigr\}.
+\]
+This is also written $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$.
+ 
+So, if
+\[
+    \ket{\psi_\alpha} = \alpha_0\ket{0}+\alpha_1\ket{1}
+    \quad\text{and}\quad
+    \ket{\psi_\beta} = \beta_0\ket{0}+\beta_1\ket{1},
+\]
+then
+\begin{align*}
+    \ket{\psi_\alpha}\otimes\ket{\psi_\beta}
+    &= \alpha_0\beta_0\ket{0}\otimes\ket{0}
+     + \alpha_0\beta_1\ket{0}\otimes\ket{1}\\
+    &\quad + \alpha_1\beta_0\ket{1}\otimes\ket{0}
+     + \alpha_1\beta_1\ket{1}\otimes\ket{1}.
+\end{align*}
+If $\ket{\psi_\alpha}$ and $\ket{\psi_\beta}$ are normalised, then $\ket{\psi_\alpha}\otimes\ket{\psi_\beta}$ is normalised, i.e.,
+\[
+    |\alpha_0\beta_0|^2 + |\alpha_0\beta_1|^2 + |\alpha_1\beta_0|^2 + |\alpha_1\beta_1|^2 = 1.
+\]
+\newpage 
+\section{\Large Lectures 5 and 6:  Quantum Computing}
+ 
+ 
+Now that we have introduced qubits to store information, it is time to consider operations acting on them. These operations are called \textbf{quantum gates} in analogy with those in classical logic circuits. A collection of quantum gates is called a \textbf{quantum circuit}, and it is through a quantum circuit that a quantum algorithm (hence a quantum computation) can be implemented.
+ 
+\begin{defn}[Quantum Computation]
+A quantum computation is a collection of the following three elements:
+\begin{enumerate}
+  \item An input register of qubits.
+  \item A unitary matrix $U$, which is tailored to execute a given quantum algorithm, and
+  \item A quantum measurement to extract the information we need.
+\end{enumerate}
+\end{defn}
+ 
+Let us now turn to discussing each of these three elements in turn.
+ 
+%% ============================================================
+\section*{Quantum Registers \& Entanglement}
+%% ============================================================
+ 
+Let us consider a collection of $n$ qubits. Such a system behaves quite differently from a classical system, and this difference gives a distinguishing aspect to quantum information theory. An $n$-qubit state is often called a \textbf{quantum register} in the context of quantum computing.
+ 
+What does an $n$-qubit look like? Let's build up the picture.
+ 
+\textbf{For $n=1$}, our register consists of a single qubit
+\[
+\ket{\psi_{\mathrm{in}}} = a_1\ket{0} + b_1\ket{1} \in \mathcal{H} = \mathbb{C}^2,
+\]
+where $\{\ket{0}, \ket{1}\}$ is the computational (standard) basis, and $a_1, b_1 \in \mathbb{C}$. Recall also the condition of normalisation which implies $|a_1|^2 + |b_1|^2 = 1$.
+ 
+\textbf{For $n=2$}, our register consists of a pair of qubits $\ket{\psi_1} \in \mathcal{H}$ and $\ket{\psi_2} \in \mathcal{H}$. To construct the 2-qubit register, we take the tensor product of the qubits:
+\[
+\ket{\psi_{\mathrm{in}}} = \underbrace{\ket{\psi_1}}_{\text{System 1}} \otimes \underbrace{\ket{\psi_2}}_{\text{System 2}} \in \mathcal{H} \otimes \mathcal{H} = (\mathbb{C}^2)^{\otimes 2} = \mathbb{C}^4.
+\]
+\begin{align*}
+&= (a_1\ket{0} + b_1\ket{1}) \otimes (a_2\ket{0} + b_2\ket{1}) \\
+&= a_1 a_2\ket{00} + a_1 b_2\ket{01} + b_1 a_2\ket{10} + b_1 b_2\ket{11},
+\end{align*}
+where $a_1 a_2,\, a_1 b_2,\, b_1 a_2,\, b_1 b_2 \in \mathbb{C}$ and
+\[
+|a_1 a_2|^2 + |a_1 b_2|^2 + |b_1 a_2|^2 + |b_1 b_2|^2 = 1 \quad \text{(normalised)}.
+\]
+A 2-qubit system consists of $2^2 = 4$ elements.
+ 
+\textbf{For $n=3$}, our register consists of a triple of qubits. Constructing this, we have
+\[
+\ket{\psi_{\mathrm{in}}} = \underbrace{\ket{\psi_1}}_{\text{System 1}} \otimes \underbrace{\ket{\psi_2}}_{\text{System 2}} \otimes \underbrace{\ket{\psi_3}}_{\text{System 3}} \in \mathcal{H} \otimes \mathcal{H} \otimes \mathcal{H} \cong (\mathbb{C}^2)^{\otimes 3} = \mathbb{C}^8,
+\]
+\begin{align*}
+&= (a_1\ket{0}+b_1\ket{1}) \otimes (a_2\ket{0}+b_2\ket{1}) \otimes (a_3\ket{0}+b_3\ket{1})\\
+&\quad \text{(Compute all the 8 terms)}\\
+&= a_1 a_2 a_3\ket{000} + a_1 a_2 b_3\ket{001}\\
+&\quad + a_1 b_2 a_3\ket{010} + a_1 b_2 b_3\ket{011}\\
+&\quad + b_1 a_2 a_3\ket{100} + b_1 a_2 b_3\ket{101}\\
+&\quad + b_1 b_2 a_3\ket{110} + b_1 b_2 b_3\ket{111}.
+\end{align*}
+All the coefficients $a_1 a_2 a_3,\, a_1 a_2 b_3,\, \ldots \in \mathbb{C}$ and
+\[
+|a_1 a_2 a_3|^2 + |a_1 a_2 b_3|^2 + \cdots + |b_1 b_2 b_3|^2 = 1.
+\]
+(Note that we have all the binary strings from 0--7 contained.)
+ 
+In general, we have it that for an $n$-qubit register
+\begin{align*}
+\ket{\psi_{\mathrm{in}}} &= \ket{\psi_1} \otimes \ket{\psi_2} \otimes \cdots \otimes \ket{\psi_n}
+\in (\mathcal{H})^{\otimes n} = \mathcal{H}^{2^n},\\
+ & = \sum_{\substack{i_j = 0 \\ j=1,\ldots,n}}^{1} a_{i_1 i_2 \cdots i_n}\,\ket{i_1 i_2 \cdots i_n},\\
+&= \sum_{i=0}^{2^n - 1} a_i\,\ket{i}, \qquad \text{where } \sum_{i=0}^{2^n-1}|a_i|^2 = 1,\quad a_i \in \mathbb{C}.
+\end{align*}
+ 
+ 
+%% ============================================================
+\section*{Quantum Entanglement}
+%% ============================================================
+ 
+This is a fundamental weirdness of quantum mechanics and quantum computing that has no equivalence in classical forms of computing. Let's understand how it was first revealed by Einstein (and others) in his famous co-authored EPR paper from 1936.
+ 
+Take $n=2$ and consider the state of 2 qubits with the following form (as we have seen already):
+\[
+\ket{\psi} = \ket{\psi_1} \otimes \ket{\psi_2}
+\]
+\begin{center}
+$\uparrow \qquad\qquad \uparrow$\\
+qubit 1 \qquad qubit 2
+\end{center}
+\begin{align*}
+&= (a_0\ket{0} + a_1\ket{1}) \otimes (b_0\ket{0} + b_1\ket{1})\\
+&= a_0 b_0\ket{00} + a_0 b_1\ket{01} + a_1 b_0\ket{10} + a_1 b_1\ket{11}.
+\end{align*}
+We see that this qubit $\ket{\psi}$ is the tensored product of 2 qubits. As long as $a_i, b_j \in \mathbb{C}$ and $\sum_{i,j}|a_i b_j|^2 = 1$, then this is a valid quantum state in the Hilbert space $\mathcal{H} = (\mathbb{C}^2)^{\otimes 2} = \mathbb{C}^4$ of 2 qubits.
+ 
+The question is ``Is this the only description of a 2-qubit state?'' Does a 2-qubit state need to have 4 basis states to describe it?
+ 
+Einstein \& Co.\ proposed the following state:
+\[
+\ket{\Psi_-} = \frac{1}{\sqrt{2}}\ket{01} - \frac{1}{\sqrt{2}}\ket{10}.
+\]
+ 
+$\ket{\Psi_-}$ is a perfectly valid quantum state as $\tfrac{1}{\sqrt{2}}$ and $-\tfrac{1}{\sqrt{2}}$ are elements of $\mathbb{C}$ and
+\[
+\left|\tfrac{1}{\sqrt{2}}\right|^2 + \left|-\tfrac{1}{\sqrt{2}}\right|^2 = 1.
+\]
+ 
+Notice however that $\ket{\Psi_-}$ only contains 2 of the 4 basis elements listed in $\ket{\psi}$. Einstein then wondered if $\ket{\Psi_-}$ could be decomposed into 2 individual qubits, and he found out that this could not be achieved! Comparing $\ket{\psi}$ with $\ket{\Psi_-}$, we have
+\[
+a_0 b_1 = \tfrac{1}{\sqrt{2}}, \qquad a_1 b_0 = -\tfrac{1}{\sqrt{2}},
+\]
+while $a_0 b_0 = a_1 b_1 = 0$. Let's solve (or try) for $a_0, a_1, b_0$ and $b_1$. Since $a_0 b_0 = 0$, it follows that either $a_0$ or $b_0$ must be 0. Suppose $a_0 = 0$, then $a_0 b_1 = \tfrac{1}{\sqrt{2}}$ is a contradiction. Equally, supposing $b_0 = 0$ is true, then we cannot suppose that $a_1 b_0 = -\tfrac{1}{\sqrt{2}}$, again another contradiction. Hence, we are forced to conclude that $\nexists$ numbers $a_0, a_1, b_0, b_1$ such that
+\[
+(a_0\ket{0} + a_1\ket{1}) \otimes (b_0\ket{0} + b_1\ket{1}) = \frac{1}{\sqrt{2}}\ket{01} - \frac{1}{\sqrt{2}}\ket{10}.
+\]
+ 
+This implies $\ket{\Psi_-}$ cannot be expressed as a tensor product of 2 qubits. This led Einstein to conclude that there exist differences between quantum states. Namely, $\exists$ states $\ket{\psi} = \ket{\psi_1} \otimes \ket{\psi_2}$ which are tensor products of individual states, and $\exists$ states that cannot be written as tensor products of individual states. Einstein called these states which can't be described as tensor products \textbf{entangled states}.
+ 
+\begin{center}
+$\ket{\Psi_-}$ is an \textbf{entangled state}. It is also called an \textbf{EPR state} (and there are 3 other EPR states).
+\end{center}
+ 
+We have just considered the concept of entanglement with 2 qubit systems. Entangled $n$-qubit states are a natural generalisation of this case. In particular, an $n$-qubit state $\ket{\psi} \in \mathcal{H}^{\otimes n} = \mathbb{C}^{2^n}$ is said to be \textbf{entangled} if it cannot be decomposed into a tensor product of $n$ individual qubit systems:
+\[
+\ket{\psi_{\mathrm{entangled}}} \neq \ket{\psi_1} \otimes \ket{\psi_2} \otimes \cdots \otimes \ket{\psi_n}.
+\]
+\begin{center}
+$\underbrace{\hspace{1.5cm}}_{\text{1st system}} \quad \underbrace{\hspace{1.5cm}}_{\text{2nd system}} \quad \cdots \quad \underbrace{\hspace{1.5cm}}_{n\text{th system}}$
+\end{center}
+ 
+%% ============================================================
+\section*{Quantum Circuits}
+%% ============================================================
+ 
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  % Input wires
+  \foreach \y/\label in {4/$\ket{\psi_1}$, 3/$\ket{\psi_2}$, 2/$\ket{\psi_3}$, 1/$\ket{\psi_4}$, 0/$\ket{\psi_n}$} {
+    \draw (0,\y) node[left] {\label} -- (2,\y);
+    \draw (4,\y) -- (6,\y);
+  }
+  % Quantum Circuit box
+  \draw[thick] (2,-0.3) rectangle (4,4.3);
+  \node at (3,2) {$U$};
+  \node[below] at (3,-0.3) {Quantum Circuit};
+  % Measurement boxes
+  \foreach \y in {4,3,2,1,0} {
+    \draw (5.5,\y-0.2) rectangle (6.5,\y+0.2);
+    \node at (6,\y) {$\measuredangle$};
+  }
+  % Labels
+  \node[below] at (1,-1) {$\ket{\psi_{\mathrm{input}}}$};
+  \draw[->] (0.5,-0.7) -- (0.5,-0.2);
+  \node[below] at (4.5,-1) {$\ket{\psi_{\mathrm{output}}}$};
+  \draw[->] (4.5,-0.7) -- (4.5,-0.2);
+  \node[below] at (6,-0.5) {\small measured state (answer)};
+  \draw[->] (6,-0.7) -- (6,-0.2);
+  % Time arrow
+  \draw[->] (1.2,4.8) -- (5,4.8) node[midway, above] {time};
+\end{tikzpicture}
+\caption{The schematic of a simple quantum computation.}
+\end{figure}
+ 
+We now turn to consider quantum circuits. Quantum circuits are simply a collection of quantum gates which are implemented in a particular order to achieve a desired process. Given a process (any type of computation you might wish to evaluate), a big research problem is to write down the exact quantum circuit that will achieve the result.
+ 
+Quantum gates come in two varieties: those that are implemented (act on) on single qubits and those that act on multiple-qubits.
+ 
+%% ============================================================
+\section*{Single Qubit Gates}
+%% ============================================================
+ 
+Examples of quantum gates which transform a one-qubit state are now discussed. Linearity guarantees that the action of a gate is completely specified as soon as its action on the basis $\{\ket{0}, \ket{1}\}$ is given.
+ 
+\begin{example}[The Identity gate $I$]
+Let us consider the gate $I$ whose action on the basis vectors is defined by
+\[
+I : \ket{0} \longrightarrow \ket{0}, \qquad \ket{1} \longrightarrow \ket{1}.
+\]
+The matrix expression of this gate is easily found as
+\begin{align*}
+I &= \ket{0}\bra{0} + \ket{1}\bra{1} \\
+  &= \begin{pmatrix}1&0\\0&0\end{pmatrix} + \begin{pmatrix}0&0\\0&1\end{pmatrix}
+   = \begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\end{align*}
+In circuit notation:
+\[
+\ket{0},\ket{1} \;\longrightarrow\; \boxed{I} \;\longrightarrow\; \ket{0},\ket{1}.
+\]
+\end{example}
+ 
+\begin{example}[The $X$ gate]
+Let's consider a gate $X$ such that
+\[
+X : \ket{0} \longrightarrow \ket{1}, \qquad \ket{1} \longrightarrow \ket{0}.
+\]
+The matrix expression for this gate is
+\begin{align*}
+X &= \ket{1}\bra{0} + \ket{0}\bra{1} \\
+  &= \begin{pmatrix}0&0\\1&0\end{pmatrix} + \begin{pmatrix}0&1\\0&0\end{pmatrix}
+   = \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{align*}
+In circuit notation:
+\[
+\ket{0}\text{ or }\ket{1} \;\longrightarrow\; \boxed{X} \;\longrightarrow\; \ket{1}\text{ or }\ket{0}.
+\]
+\end{example}
+ 
+\begin{example}[The $Z$ gate]
+Let's consider the gate $Z$ such that
+\[
+Z : \ket{0} \longrightarrow \ket{0}, \qquad \ket{1} \longrightarrow -\ket{1}.
+\]
+The matrix representation for $Z$ is
+\begin{align*}
+Z &= \ket{0}\bra{0} - \ket{1}\bra{1} \\
+  &= \begin{pmatrix}1&0\\0&0\end{pmatrix} - \begin{pmatrix}0&0\\0&1\end{pmatrix}
+   = \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{align*}
+\end{example}
+ 
+It is easily verified that $I$, $X$ and $Z$ are unitary transformations. A final single qubit gate that we will consider is the \textbf{Hadamard gate}. The Hadamard gate $H$ is an important unitary transformation gate and is defined by
+\[
+H : \ket{0} \longmapsto \tfrac{1}{\sqrt{2}}(\ket{0} + \ket{1}), \qquad
+    \ket{1} \longmapsto \tfrac{1}{\sqrt{2}}(\ket{0} - \ket{1}).
+\]
+ 
+The Hadamard gate $H$ is used to generate a superposition of $\ket{0}$ and $\ket{1}$. The matrix description of $H$ is
+\begin{align*}
+H &= \tfrac{1}{\sqrt{2}}(\ket{0}+\ket{1})\bra{0} + \tfrac{1}{\sqrt{2}}(\ket{0}-\ket{1})\bra{1} \\
+  &= \frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\end{align*}
+In circuit notation:
+\[
+\begin{array}{l}\ket{0}\\\ket{1}\end{array}
+\;\longrightarrow\; \boxed{H} \;\longrightarrow\;
+\begin{array}{l}\frac{1}{\sqrt{2}}(\ket{0}+\ket{1})\\[4pt] \frac{1}{\sqrt{2}}(\ket{0}-\ket{1})\end{array}
+\]
+ 
+%% ============================================================
+\section*{Multiple-Qubit Gates}
+%% ============================================================
+ 
+\subsection*{Two-Qubit Gates: The CNOT Gate}
+ 
+The CNOT (Controlled-Not) gate is our first two-qubit gate, which plays quite a role in quantum computing. The CNOT gate takes in 2 input qubits and returns 2 output qubits.
+ 
+Let $\{\ket{00}, \ket{01}, \ket{10}, \ket{11}\}$ be the computational basis for a 2-qubit system. Recall
+\[
+\ket{00} = \begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
+\ket{01} = \begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
+\ket{10} = \begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
+\ket{11} = \begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+\]
+ 
+The action of CNOT on the computational basis is (1st, 2nd qubits):
+\[
+\mathrm{CNOT} : \ket{00} \longrightarrow \ket{00}, \quad
+                \ket{01} \longrightarrow \ket{01}, \quad
+                \ket{10} \longrightarrow \ket{11}, \quad
+                \ket{11} \longrightarrow \ket{10}.
+\]
+ 
+In matrix terms, CNOT has the form
+\begin{align*}
+\mathrm{CNOT} &= \ket{00}\bra{00} + \ket{01}\bra{01} + \ket{11}\bra{10} + \ket{10}\bra{11} \\
+&= \begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}.
+\end{align*}
+Verify that CNOT is unitary.
+ 
+Note that CNOT flips the second qubit when the first qubit is $\ket{1}$, while leaving the second qubit unchanged when the first qubit is $\ket{0}$.
+ 
+In terms of circuit diagrams, CNOT has the following representation:
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,1) node[left] {$\ket{a}$} -- (1,1);
+  \draw (0,0) node[left] {$\ket{b}$} -- (1,0);
+  \draw[fill=black] (1,1) circle (2pt);
+  \draw (1,1) -- (1,-.2);
+  \draw (1,0) circle (6pt);
+  \draw (1,0) -- (1,0);
+  \draw (1,1) -- (2.5,1) node[right] {$\ket{a}$};
+  \draw (1,0) -- (2.5,0) node[right] {$\ket{b \oplus a} \pmod{2}$};
+  \node[above] at (1,1.1) {\small control qubit};
+  \node[below] at (1,-0.3) {\small target qubit};
+\end{tikzpicture}
+\end{center}
+ 
+Here the $\bullet$ denotes the control qubit (1st qubit) and $\oplus$ denotes mod 2 addition at the target qubit (2nd qubit): $\ket{b} \to \ket{b \oplus a \pmod{2}}$.
+ 
+\subsection*{The SWAP Gate}
+ 
+The 2-qubit SWAP gate swaps the states of 2 qubits:
+\[
+\mathrm{SWAP} : \ket{\psi_1} \otimes \ket{\psi_2} \longmapsto \ket{\psi_2} \otimes \ket{\psi_1}.
+\]
+ 
+In terms of the basis states for 2-qubits $\{\ket{00}, \ket{01}, \ket{10}, \ket{11}\}$, the matrix form for SWAP is
+\begin{align*}
+\mathrm{SWAP} &= \ket{00}\bra{00} + \ket{01}\bra{10} + \ket{10}\bra{01} + \ket{11}\bra{11} \\
+&= \begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}.
+\end{align*}
+ 
+The SWAP gate is a special gate in that it maps tensor product states to tensor product states. In contrast, most 2-qubit gates map tensor product states to entangled states. The SWAP gate can be composed from 3 two-qubit CNOTs:
+ 
+\begin{center}
+\begin{tikzpicture}
+  \draw (0,1) node[left] {$\ket{\psi_1}$} -- (4.5,1) node[right] {$\ket{\psi_2}$};
+  \draw (0,0) node[left] {$\ket{\psi_2}$} -- (4.5,0) node[right] {$\ket{\psi_1}$};
+  % CNOT 1
+  \draw[fill=black] (1,1) circle (2pt);
+  \draw (1,1) -- (1,-.2); \draw (1,0) circle (6pt);
+  % CNOT 2
+  \draw (2,1) circle (6pt); \draw (2,1.2) -- (2,0);
+  \draw[fill=black] (2,0) circle (2pt);
+  % CNOT 3
+  \draw[fill=black] (3,1) circle (2pt);
+  \draw (3,1) -- (3,-.2); \draw (3,0) circle (6pt);
+\end{tikzpicture}
+\end{center}
+ 
+Verify this!
+
+
+\newpage 
+
+\section{\Large Lecture 7: The No-Cloning Theorem}
+
+We copy classical data almost every day. In fact, this is amongst the most common functions with digital media (of course we should not copy media that are copyright protected). This cannot be done in quantum information theory! We cannot clone an unknown quantum state with unitary operations. \\
+
+\noindent Theorem ({\bf\textcolor{blue}{No-Cloning}}). An unknown quantum system cannot be cloned by unitary transformations.  \\
+
+\noindent Proof. Suppose there exists a unitary transformation $U$ that makes a clone of a quantum system. Namely suppose $U$ acts, for an state $\q{\varphi}$, as
+
+$$U: \q{\varphi 0} \mapsto \q{\varphi\varphi}.$$
+
+\noindent Let $\q{\varphi}$ and $\q{\phi}$ be two states that are linearly independent. Then we should have
+
+$$U\q{\varphi 0} = \q{\varphi\varphi} \qquad {\textrm{and}} \qquad U\q{\phi 0} = \q{\phi\phi} $$
+
+\noindent by definition. Now, let's consider the action of $U$ on the state $\q{\psi} = \frac{1}{\sqrt{2}}(\q{\varphi}+\q{\phi})$ yields
+
+$$U\q{\psi 0} = \frac{1}{\sqrt{2}}(U\q{\varphi0} + U\q{\phi 0}) = \frac{1}{\sqrt{2}}(\q{\varphi \varphi} + \q{\phi \phi}).$$
+
+\noindent If $U$ were a cloning transformation, we must also have
+
+$$U\q{\psi 0}  =  \q{\psi \psi} = \frac{1}{2}(\q{\varphi\varphi}+\q{\varphi\phi}+\q{\phi\varphi}+\q{\phi\phi}),$$
+
+\noindent which contradicts the previous result. Therefore, there does not exist  unitary cloning transformation. \\
+
+\noindent Clearly, there is no way to clone a state by measurement. A measurement is probabilistic and non-unitary, and it gets rid of the component of the state which is in the orthogonal complement of the reserved subspace. \\
+
+\noindent It should be kept in mind that the no-cloning theorem states that we cannot copy an arbitrary state. The loophole is that the theorem does not apply if the states to be cloned are limited to $\q{0}$ and $\q{1}$. Therefore, if the data under consideration are limited within $\q{0}$ and $\q{1}$, we can copy the qubit states even in a quantum computer. This fact is used in construct quantum error correcting codes.
+
+\newpage
+\noindent It is convenient to introduce graphical representations of quantum gates. A one-qubit gate whose unitary matrix representation is $U$  depicted as
+
+ 
+\newpage 
+
+\section{\Large Lecture 8: Teleportation}
+
+ 
+\begin{picture}(0,120)(0,0)
+\put(0,0){\includegraphics[width=18cm, angle=0]{tele full.png}}
+ {Teleportation in circuitry format}
+\end{picture}
+
+
+\noindent The purpose of {\bf\textcolor{blue}{quantum teleportation}} is to transmit an unknown quantum state of a qubit using two classical bits such that the recipient reproduces exactly the same state as the original qubit state. Note that the qubit itself is not transported but the information required to reproduce the quantum state is transmitted. The original state is destroyed such that the quantum teleportation should not be in contradiction with the no-cloning theorem. Quantum teleportation has already been realised under laboratory conditions using photons, coherent light field, NMR, and trapped ions. Figure \ref{tele} shows the schematic diagram of quantum teleportation which is now described in detail.\\
+
+
+\noindent ALICE: Alice has a qubit, whose state she does not know. She wishes to send Bob the quantum state of this qubit. If an unknown qubit cannot be cloned, then how can she possibly do this? \\
+
+
+
+
+ \noindent Let $$\q{\psi} =  \alpha\q{0} + \beta\q{1}$$ be the state of the qubit.  In order to teleport information from Alice to Bob, we first need to generate
+ entanglement between the two parties.  To do this, Alice and Bob are given access to  qubits each in the state $\q{0}.$ Alice then controls $\q{\psi}$ of system 1 and $\q{0}$ of system 2, while Bob controls $\q{0}$ of system 3. \\
+
+
+ \noindent {\bf\textcolor{blue}{Creating entanglement}}. Alice and Bob engage system 2 and 3 to create an entangled state. Alice first applies a Hadamard matrix to her qubit $\q{0}$ and then she applies a CNOT to systems 2 and 3. The state of the  system with the $\q{00}$ input pair  can be written as
+
+ \begin{eqnarray}(H\otimes I)\q{00} &\rightarrow& \frac{1}{\sqrt{2}}(\q{0}+\q{1}) \otimes \q{0}  \nonumber \\
+ &=& \frac{1}{\sqrt{2}}(\q{00}+\q{10}). \nonumber\end{eqnarray}
+
+ \noindent Next we apply a CNOT gate to this two qubit state:
+  \begin{eqnarray}(CNOT)\frac{1}{\sqrt{2}}(\q{00}+\q{10}) &\rightarrow&
+  \frac{1}{\sqrt{2}}(\q{00}+\q{11}). \nonumber\end{eqnarray}
+
+  \noindent Here we have entanglement creation --- a Hadamard matrix followed by a CNOT matrix creates entanglement. The state of the system (up to the dashed vertical line directly below) is \begin{eqnarray}\q{\psi} \otimes \frac{1}{\sqrt{2}}(\q{00}+\q{11}) = \frac{1}{\sqrt{2}}(\q{\psi00}+\q{\psi 11}) \nonumber.\end{eqnarray}
+
+\vskip3em 
+ \begin{picture}(0,120)(0,0)
+\put(0,0){\includegraphics[width=18cm, angle=0]{tele 1.png}}
+\caption{Teleportation: entanglement creation}
+\end{picture}
+
+ \noindent Replacing $\q{\psi} = \alpha\q{0} + \beta\q{1}$ and writing out fully the state of the system, we have \begin{eqnarray} \frac{1}{\sqrt{2}}(\q{\psi00}+\q{\psi 11}) &=& \frac{1}{\sqrt{2}}\left[(\alpha \q{0} + \beta\q{1})\q{00}+(\alpha\q{0} + \beta\q{1})\q{11}\right] \nonumber\\
+ &=&  \frac{1}{\sqrt{2}}\left[(\alpha \q{000} + \beta\q{100})+(\alpha\q{011} + \beta\q{111})\right] \nonumber\\
+ &=&  \frac{1}{\sqrt{2}}\left[\alpha \q{000} + \beta\q{100} + \alpha\q{011} + \beta\q{111}\right] \nonumber\end{eqnarray}
+
+
+
+
+
+ \noindent Next, we take the state of the system as given by $\frac{1}{\sqrt{2}}\left[\alpha \q{000} + \beta\q{100} + \alpha\q{011} + \beta\q{111}\right] $, and apply a CNOT to systems 1 and 2. This yields
+  \begin{eqnarray}(CNOT \otimes 1)\frac{1}{\sqrt{2}}\left[\alpha \q{000} + \beta\q{100} + \alpha\q{011} + \beta\q{111}\right] &=& \frac{1}{\sqrt{2}}\left[\alpha \q{000} + \beta\q{110} + \alpha\q{011} + \beta\q{101}\right] \nonumber.\end{eqnarray}
+
+\vskip3em 
+ \begin{picture}(0,120)(0,0)
+\put(0,0){\includegraphics[width=18cm, angle=0]{tele 2.png}}
+ \end{picture}
+
+\noindent The next quantum operation involves Alice applying a Hadamard matrix to the state of her first qubit. This is a tricky step as it requires careful consideration and good concentration levels to ensure the operation is implemented correctly. We will now go through this process. Using that \begin{eqnarray}U_{H} &:=&  \q{0} \mapsto \frac{1}{\sqrt{2}}(\q{0}+\q{1})\nonumber\\
+&&\q{1} \mapsto \frac{1}{\sqrt{2}}(\q{0}-\q{1}),\nonumber \end{eqnarray}
+\noindent we implement  $U_H$ on  the state of the first system. This yields
+ \hskip-2em\begin{eqnarray} && {(H\otimes I \otimes I) \frac{1}{\sqrt{2}}\left[\alpha \q{000} + \beta\q{110} + \alpha\q{011} + \beta\q{101}\right] = \nonumber}\\
+ && \hskip-3em\frac{1}{\sqrt{2}}\left[\alpha \left(\frac{1}{\sqrt{2}}(\q{0}+\q{1})\right)\q{00} + \beta \left(\frac{1}{\sqrt{2}}(\q{0}-\q{1})\right) \q{10}   + \alpha \left(\frac{1}{\sqrt{2}}(\q{0}+\q{1})\right)\q{11} + \beta \left(\frac{1}{\sqrt{2}}(\q{0}-\q{1})\right) \q{01}\right] \nonumber \\
+ && \quad = \quad \frac{1}{{2}}\left[\alpha  (\q{000}+\q{100})   + \beta  (\q{010}-\q{110})     + \alpha   (\q{011}+\q{111})   + \beta(\q{001}-\q{101})   \right] \nonumber \\
+ && \quad = \quad \frac{1}{{2}}\left[\alpha  \q{000}+\alpha \q{100}   + \beta  \q{010}-\beta\q{110}     + \alpha  \q{011}+\alpha\q{111})   + \beta\q{001}-\beta\q{101})   \right] \nonumber \\
+ && \quad = \quad \frac{1}{{2}}\left[\q{00} \otimes (\alpha\q{0}+\beta \q{1}) + \q{01}\otimes (\alpha \q{1}   +\beta\q{0})     + \q{10}\otimes (\alpha  \q{0}-\beta \q{1})  + \q{11}\otimes (\alpha\q{1} - \beta\q{0})  \right] \nonumber
+  \end{eqnarray}
+
+ \vskip3em 
+ \begin{picture}(0,120)(0,0)
+\put(0,0){\includegraphics[width=18cm, angle=0]{tele 3.png}}
+ 
+\end{picture}
+
+\noindent So, here we are: Pre-measurement, the state of the quantum system (up to pre-factor 1/2) is given by
+\begin{eqnarray}  &&\q{00} \otimes (\alpha\q{0}+\beta \q{1}) + \nonumber\\
+&&\q{01}\otimes (\alpha \q{1}   +\beta\q{0})     + \nonumber\\ &&\q{10}\otimes (\alpha  \q{0}-\beta \q{1})  + \nonumber\\ && \q{11}\otimes (\alpha\q{1} - \beta\q{0}) \nonumber  \end{eqnarray}
+
+
+\noindent If Alice measures the two qubits, she will obtain one of the states $\q{00},\q{01},
+\q{10}$ or $\q{11}$ with probability $1/4$. Bob's qubit (which is a qubit from the entangled Bell state) collapses to $$\alpha \q{0}   +\beta\q{1}, \alpha \q{1}   +\beta\q{0}, \alpha \q{0}   -\beta\q{1}, \ {\textrm{or}} \ \alpha \q{1}   -\beta\q{0},$$
+respectively, depending on the result of Alices's measurement. Alice then sends Bob her results of the measurement using two classical bits. \\
+
+\noindent Notice that Alice has totally destroyed the initial qubit $\q{\psi}$ upon her measurement. This makes quantum teleportation consistent with the no-cloning theorem. \\
+
+\noindent BOB:  After receiving two classical bits, Bob knows that state of the qubit, now in his possession!
+
+$$\begin{array}{ccc}
+  \textrm{Received bits}   & \textrm{Bob's state} & \textrm{Decoding} \\
+  00 & \alpha \q{0}   +\beta\q{1} & I \\
+  01 &  \alpha \q{1}   +\beta\q{0} & X \\
+  10 & \alpha \q{0}   -\beta\q{1} & Z \\
+  11 & \alpha \q{1}   +\beta\q{0} & XZ
+\end{array}$$
+
+\noindent Bob reconstructs the initial state $\q{\psi}$ by applying the decoding process shown above. Suppose Alice sends Bob the classical bits $10$, for example. Then Bob applies $Z$ to his states to reconstruct $\q{\psi}$ as follows:
+$$Z: (\alpha \q{0}   -\beta\q{1})\mapsto \alpha \q{0}   +\beta\q{1} = \q{\psi}.$$
+
+\noindent Example. Consider the states $$\q{\psi} = \frac{1}{\sqrt{2}}\q{00} + \sqrt{\frac{2}{3}}\q{11}$$
+and $\q{\phi} = \q{11}.$ Find $p := \vert\inner{\phi}{\psi}\vert^2$, the probability of finding $\q{\psi}$ in the state $\q{\phi}.$
+
+\newpage
+
+\section{\Large{Lecture 9: Superdense Coding}}
+ 
+ 
+Superdense coding, or dense quantum coding, is a quantum communication protocol which surprisingly enables us to communicate two classical bits with only one qubit! (Remember if we measure a qubit, we either get a 0 or 1 — that's one piece of information from a qubit, so how is it that we can now extract two pieces of information?)
+ 
+\medskip
+ 
+The key to this protocol is that it uses one quantum bit together with a shared entangled EPR state to encode and transmit two classical bits. Since EPR states can be prepared and distributed ahead of time, only one qubit needs to be physically transmitted to communicate two bits of information.
+ 
+\medskip
+ 
+Entanglement is the keyword here and in teleportation. Suppose Alice and Bob share the EPR state
+\[
+    \ket{\Phi^+} = \frac{1}{\sqrt{2}}\bigl(\ket{00} + \ket{11}\bigr)
+\]
+in advance. Alice has the first qubit and Bob has the second qubit.
+ 
+ 
+ 
+\textbf{Step 1.}
+Alice wants to send Bob a binary number $x \in \{00, 01, 10, 11\}$. She picks one of $\{I, X, Z, Y\}$ according to the $x$ she has chosen, and applies the transformation to her qubit (the 1\textsuperscript{st} qubit). This results in:
+ 
+\medskip
+ 
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$x$ & $U$ & $U\ket{\Phi^+}$ \\
+\midrule
+$00$ & $I \otimes I$ & $\dfrac{1}{\sqrt{2}}\bigl(\ket{00}+\ket{11}\bigr)$ \\[8pt]
+$01$ & $X \otimes I$ & $\dfrac{1}{\sqrt{2}}\bigl(\ket{10}+\ket{01}\bigr)$ \\[8pt]
+$10$ & $Z \otimes I$ & $\dfrac{1}{\sqrt{2}}\bigl(\ket{00}-\ket{11}\bigr)$ \\[8pt]
+$11$ & $Y \otimes I$ & $\dfrac{1}{\sqrt{2}}\bigl(\ket{01}-\ket{10}\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\medskip
+ 
+\textbf{Step 2.} Alice sends her half of the EPR pair to Bob.
+ 
+\medskip
+ 
+\textbf{Step 3.} Bob performs a CNOT followed by a Hadamard on the 1\textsuperscript{st} qubit, i.e.
+\[
+    (H \otimes I)\,\mathrm{CNOT},
+\]
+which has the matrix representation
+\[
+    B = \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+        1 & 0 & 0 & 1 \\
+        0 & 1 & 1 & 0 \\
+        1 & 0 & 0 & -1 \\
+        0 & 1 & -1 & 0
+    \end{pmatrix}.
+\]
+ 
+\newpage
+ 
+ 
+It is easy to check that
+\begin{align*}
+    B \cdot \dfrac{1}{\sqrt{2}}\bigl(\ket{00}+\ket{11}\bigr) &= \ket{00} \\[6pt]
+    B \cdot \dfrac{1}{\sqrt{2}}\bigl(\ket{10}+\ket{01}\bigr) &= \ket{01} \\[6pt]
+    B \cdot \dfrac{1}{\sqrt{2}}\bigl(\ket{00}-\ket{11}\bigr) &= \ket{10} \\[6pt]
+    B \cdot \dfrac{1}{\sqrt{2}}\bigl(\ket{01}-\ket{10}\bigr) &= \ket{11}
+\end{align*}
+ 
+\textbf{Step 4.} Bob measures the two qubits (in the computational basis) obtaining with unit probability the two desired classical bits.
+ 
+\bigskip
+ 
+\begin{center}
+\begin{tikzpicture}
+    % Wire labels
+    \node[left] at (0, 1.2) {Alice/Bob};
+    \node[left] at (0, 0)   {Bob};
+ 
+    % Top wire
+    \draw (0.5, 1.2) -- (1.0, 1.2);
+    % H gate (initialisation)
+    \draw (1.0, 0.9) rectangle (1.6, 1.5); \node at (1.3, 1.2) {$H$};
+    \draw (1.6, 1.2) -- (2.2, 1.2);
+ 
+    % CNOT control on top wire (initialisation)
+    \filldraw (2.2, 1.2) circle (2pt);
+    \draw (2.2, 1.2) -- (2.2, 0);
+    % CNOT target on bottom wire
+    \draw (2.2, 0) circle (5pt); \draw (2.17, 0) -- (2.23, 0); \draw (2.2, -0.2) -- (2.2, 0.05);
+ 
+    % EPR label
+    \node at (2.7, 0.55) {$\ket{\Phi^+}$};
+   % \node[below] at (2.2, -0.3) {\small Initialisation};
+ 
+    % Top wire continues
+    \draw (2.2, 1.2) -- (2.8, 1.2);
+    % U gate
+    \draw (2.8, 0.9) rectangle (3.4, 1.5); \node at (3.1, 1.2) {$U$};
+    \draw (3.4, 1.2) -- (4.0, 1.2);
+    % Bottom wire continues
+    \draw (2.7, 0) -- (4.0, 0);
+   % \node[below] at (3.1, -0.3) {\small Step 1/2};
+ 
+    % B box label
+    \node at (4.7, 1.7) {$B$};
+ 
+    % CNOT at step 3 (top control)
+    \filldraw (4.0, 1.2) circle (2pt);
+    \draw (4.0, 1.2) -- (4.0, -.2);
+    \draw (4.0, 0) circle (5pt);
+ 
+    % H gate (step 3)
+    \draw (4.3, 0.9) rectangle (4.9, 1.5); \node at (4.6, 1.2) {$H$};
+    \draw (.5, 0) -- (5.4, 0);
+    %\node[below] at (4.5, -0.3) {\small Step 3};
+ 
+    % Measurement boxes
+    \draw (5.4, 0.9) rectangle (6.0, 1.5); \node at (5.7, 1.2) {$M$};
+    \draw (5.4, -0.3) rectangle (6.0, 0.3); \node at (5.7, 0) {$M$};
+    \draw[->] (6.0, 1.2) -- (6.5, 1.2);
+ \draw[->] (4.9, 1.2) -- (5.4, 1.2);
+\draw[->] (3.9, 1.2) -- (4.3, 1.2);
+    
+    \draw[->] (6.0, 0) -- (6.5, 0);
+    \node[right] at (6.5, 0.6) {Measurement};
+\end{tikzpicture}
+\end{center}
+ 
+\medskip
+\begin{center}
+    {The quantum circuit implementing the dense coding protocol.}
+\end{center}
+
+\newpage 
+ \section{\Large Lecture 10:  Quantum Cryptography --- setting the scene!}
+ 
+ 
+A decade before Peter Shor's discovery that quantum computation posed a threat to the security of RSA encryption, it was pointed out that qubits offered a quite different and demonstrably secure basis for the exchange of secret messages.
+ 
+Of all the various possible applications of quantum mechanics, quantum cryptography arguably holds the most promise for becoming a practical mainstream technology. There are several reasons for this:
+\begin{enumerate}
+  \item It works qubit by qubit;
+  \item The only relevant gates are 1-qubit gates, and;
+  \item In actual realisations, the physical qubits are extremely simple. Each qubit is a photon of light. The state of the qubit is the polarisation of the photon. That is,
+\end{enumerate}
+ 
+\begin{center}
+\begin{tabular}{llll}
+Rectilinear & $\ket{0}_R$ & $:=$ & $0^\circ$ \\
+basis       & $\ket{1}_R$ & $:=$ & $90^\circ$ \\[4pt]
+Diagonal & $\tfrac{1}{\sqrt{2}}(\ket{0}+\ket{1})$ & $:=$ & $45^\circ \;\cong\; \ket{0}_D$ \\
+basis    & $\tfrac{1}{\sqrt{2}}(\ket{0}-\ket{1})$ & $:=$ & $135^\circ \;\cong\; \ket{1}_D$
+\end{tabular}
+\end{center}
+ 
+--- and once a photon is prepared in its initial polarisation, it does not need to be manipulated any further. Photons can effectively be shielded from outside (environment) interactions by sending them through optical fibres, where they can travel in a polarisation-preserving manner at the speed of light.
+ 
+%% ============================================================
+\section*{Why/How is Quantum Cryptography Useful?}
+%% ============================================================
+ 
+The usefulness of easily transportable qubits for secret communication stems from one important cryptographic fact:
+ 
+\begin{quote}
+Alice \& Bob can have an unbreakable code if they share identical random bits, called a \textbf{one-time secret key}. If they both have such identical strings, then Alice can take her message (in bit form) and add it to her secret key (bitwise addition). \underline{Nobody} can reconstruct the message string without knowing the secret key, so only Bob can decode the message.
+\end{quote}
+ 
+\textbf{The problem with one-time secret keys!}
+ 
+They can be used only once. Why? (Let's consider this as a seminar question.) The problem of exchanging random strings (i.e.\ one-time secret keys) in a secure way might appear to be identical to the original problem of exchanging meaningful messages in a secure way. But at this point, quantum mechanics comes to the rescue and provides {an entirely secure means for exchanging identical sequences of random bits}!!
+ 
+Pause to savour this situation. \underline{Nobody} yet has figured out how to exploit quantum mechanics to provide a secure means to directly exchange meaningful messages. The secure exchange is possible only because the bit sequences (in the secret key) are random. On the face of it one would think nothing could be more useless than such a transmission of noise (that is what randomness means). What is bizarre is that human ingenuity has succeeded in inventing a context in which to hide information from a third party actually provides a purpose for such an otherwise useless exchange of randomness.
+ 
+%% ============================================================
+\section*{Implementation of the One-Time-Pad Protocol}
+%% ============================================================
+ 
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Original message   & 0 & 1 & 1 & 0 & 1 & 1 \\
+Secret key $\oplus$& 1 & 1 & 1 & 0 & 1 & 0 \\
+\midrule
+Encrypted message  & 1 & 0 & 0 & 0 & 0 & 1 \\
+\midrule
+\multicolumn{7}{c}{Public Channel Transmission } \\
+\midrule
+Received message   & 1 & 0 & 0 & 0 & 0 & 1 \\
+Secret key $\oplus$& 1 & 1 & 1 & 0 & 1 & 0 \\
+\midrule
+Decrypted message  & 0 & 1 & 1 & 0 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+%% ============================================================
+\section*{Quantum Key Exchange: The BB84 Protocol}
+%% ============================================================
+ 
+While discussing the one-time-pad, we pointed out that the problem of securely transmitting the key is a serious one. During the 1980s, two authors (Brassard and Bennett) came up with a clever idea that exploits quantum mechanics. The idea formed the basis for the first quantum key exchange / quantum key distribution protocol (others are B92 and E91). In this protocol, Alice will employ two different orthogonal bases:
+\[
+\text{Rectilinear} \ (R) = \{0^\circ = \ket{0}_R,\; 90^\circ = \ket{1}_R\},
+\]
+\[
+\text{Diagonal} \   (D) = \{45^\circ = \ket{0}_D,\; 135^\circ = \ket{1}_D\}.
+\]
+ 
+If Alice wants to work in the Diagonal (D) basis and wants to send $\ket{1}$, she will send the polarisation $\nwarrow$ corresponding to $\ket{1}_D$. Similarly, if Alice sends the $\uparrow$ polarisation (i.e.\ $\ket{1}_R$) and Bob measures in the Rectilinear basis, he should always record $\ket{1}_R$.
+ 
+What happens if Alice sends a $\nearrow$ polarisation and Bob measures in the R basis? Then Bob's result will be a superposition of states and he will get $\uparrow$ or $\searrow$ as the outcome with 50\% probability.
+ 
+\textbf{Results/Possibilities.} We have 2 cases in general to consider.
+ 
+\begin{itemize}
+  \item \underline{Case 1}: Alice's preparation basis is the same as Bob's measurement basis. Their qubits will be the same.
+  \item \underline{Case 2}: Alice's preparation basis differs from Bob's measurement basis. There is a 50\% probability their qubits will be different.
+\end{itemize}
+ 
+\textbf{Example Case 1.} Alice encodes 0 via the R basis to output $\ket{0}_R$. She sends this prepared qubit to Bob, who measures in the R basis. Here Bob's two projectors are
+\[
+P_{\ket{0}_R} \equiv \ket{0}_R\bra{0}_R = \begin{pmatrix}1&0\\0&0\end{pmatrix}
+\]
+and
+\[
+P_{\ket{1}_R} \equiv \ket{1}_R\bra{1}_R = \begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\quad \text{(Recall sum goes to } I_2\text{.)}
+\]
+ 
+We find: Bob's measurement outputs $\ket{0}_R$ 100\% of the time because
+\[
+\left(\ket{0}_R\bra{0}_R\right)\ket{0}_R
+= \begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+= \begin{pmatrix}1\\0\end{pmatrix} = \ket{0}_R \quad \text{prob here is 100\%},
+\]
+whereas
+\[
+\left(\ket{1}_R\bra{1}_R\right)\ket{0}_R
+= \begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+= \begin{pmatrix}0\\0\end{pmatrix} \quad \text{i.e.\ nothing happens or is recorded.}
+\]
+$\therefore$ Alice and Bob will have the same qubit, i.e.\ $\ket{0}$.
+ 
+\textbf{Example Case 2.} Alice encodes 0 via the R basis to output $\ket{0}_R$. She sends $\ket{0}_R$ to Bob, who measures using the D basis. Here Bob's projectors are
+\[
+P_{\ket{0}_D} \equiv \ket{0}_D\bra{0}_D = \frac{1}{2}\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\]
+\[
+P_{\ket{1}_D} \equiv \ket{1}_D\bra{1}_D = \frac{1}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\quad \text{Again } P_{\ket{0}_D} + P_{\ket{1}_D} = I_2.
+\]
+So,
+\[
+\left(\ket{0}_D\bra{0}_D\right)\ket{0}_R
+= \frac{1}{2}\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+= \frac{1}{2}\begin{pmatrix}1\\1\end{pmatrix}
+= \frac{1}{\sqrt{2}}\left(\frac{1}{\sqrt{2}}(\ket{0}+\ket{1})\right)
+= \frac{1}{\sqrt{2}}\ket{0}_D. \quad \leftarrow 50\%\text{ prob}
+\]
+or
+\[
+\left(\ket{1}_D\bra{1}_D\right)\ket{0}_R
+= \frac{1}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+= \frac{1}{2}\begin{pmatrix}1\\-1\end{pmatrix}
+= \frac{1}{\sqrt{2}}\left(\frac{1}{\sqrt{2}}(\ket{0}-\ket{1})\right)
+= \frac{1}{\sqrt{2}}\ket{1}_D. \quad \leftarrow 50\%\text{ prob}
+\]
+In this example, Bob outputs $\ket{0}_D$ or $\ket{1}_D$ with 50\% probability.
+ 
+Armed with this knowledge and the inherent indeterminacy of the two bases, Alice and Bob are ready to start communicating. Here are the steps.
+ \newpage 
+\subsection*{BB84 Protocol}
+ 
+\textbf{Step 1.} Alice flips a coin $n$ times to determine which classical bits to send. She then flips the coin another $n$ times to determine in which of the two bases to send those bits. She encodes and sends the result ($n = 10$):
+ 
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Bit number          & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Alice's bit         & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 0 \\
+Alice's preparation & R & R & D & R & R & R & D & R & D & D \\
+Alice sends         & $\ket{0}_R$ & $\ket{1}_R$ & $\ket{1}_D$ & $\ket{0}_R$ & $\ket{1}_R$ & $\ket{1}_R$ & $\ket{1}_D$ & $\ket{0}_R$ & $\ket{1}_D$ & $\ket{0}_D$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\textbf{Step 2.} As the sequence of qubits reaches Bob, he does not know which basis Alice used to send them, so to determine the basis by which to measure them he also flips a coin $n$ times. He then goes on to measure the qubits in those random bases. In our example, we might have something like this:
+ 
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Bit number          & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Bob's measurement basis & D & R & D & D & R & D & R & R & D & D \\
+Bob's result        & $\ket{0}_D$ & $\ket{1}_R$ & $\ket{1}_D$ & $\ket{1}_D$ & $\ket{1}_R$ & $\ket{0}_D$ & $\ket{1}_R$ & $\ket{0}_R$ & $\ket{1}_D$ & $\ket{0}_D$ \\
+Bob's bits          & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+(For about half the time, Bob's basis will be the same as Alice's, in which case his result after measuring the qubit will be identical to Alice's original bit. The other half of the time, Bob's basis will differ from Alice's. In that case, the result of Bob's measurement will agree with Alice's original bit about 50\% of the time.)
+ 
+\textbf{Step 3.} Bob and Alice publicly compare which basis they used for each instance.
+ 
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Bit number       & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Alice's basis    & R & R & D & R & R & R & D & R & D & D \\
+Alice sends      & $\ket{0}$ & $\ket{1}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{1}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{0}$ \\
+Bob's basis      & D & R & D & D & R & D & R & R & D & D \\
+Bob's result     & $\ket{0}$ & $\ket{1}$ & $\ket{1}$ & $\ket{1}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{0}$ \\
+\midrule
+Agreement        &   & \checkmark & \checkmark &   & \checkmark &   &   & \checkmark & \checkmark & \checkmark \\
+Shared secret key&   & 1 & 1 &   & 1 &   &   & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+Bob tells Alice the basis he used to measure. Alice replies by telling him when he used the same as she did. Where they disagree, they ignore this bit. If no eavesdropper was listening in, the secret key (sub-sequence) should, on average, be $n/2$.
+ 
+\textbf{Step 4.} Alice and Bob compare half the bits (for checking). Bob randomly chooses half of the $n/2$ bits and publicly compares them with Alice. If they disagree by more than a tiny percentage, they know Eve was listening. In that case, they start again. Otherwise, they eliminate the revealed test subsequence, and what is unrevealed is the secret private key.
+ 
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Bit number        & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Alice's basis     & R & R & D & R & R & R & D & R & D & D \\
+Alice sends       & $\ket{0}$ & $\ket{1}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{1}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{0}$ \\
+Bob's basis       & D & R & D & D & R & D & R & R & D & D \\
+Bob's result      & $\ket{0}$ & $\ket{1}$ & $\ket{1}$ & $\ket{1}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{0}$ & $\ket{1}$ & $\ket{0}$ \\
+Step 4 $\to$      &  & $*$ & & & $*$ & & & & & $*$ \\
+Agreement         &   & \checkmark & \checkmark &   & \checkmark &   &   & \checkmark & \checkmark & \checkmark \\
+Key               &   & 1 & 1 &   & 1 &   &   & 0 & 1 & 0 \\
+\midrule
+Unrevealed        &   & 1 &   &   &   &   &   & 0 &   & 0 \\
+Secret Key        & & & & & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+In BB84, step 3 has eliminated half of the original bits. So, if we begin with $n$ qubits, only $n/2$ qubits will be available after step 3. Furthermore, Alice and Bob publicly display half of the resulting qubits for checking in step 4. This leaves $n/4$ of the original bits.
+\newpage 
+
+\section{\Large {Lecture 11: BB84 Hack}}
+ 
+  \vskip6em 
+ \begin{picture}(0,100)(0,0)
+\put(0,0){\includegraphics[width=13cm, angle=0]{bb84 hack.png}}
+ 
+\end{picture}
+\bigskip
+ 
+Recall, Alice and Bob are connected by two public channels: a quantum channel and a classical channel. The quantum channel allows Alice to send a sequence of single qubits to Bob (encoded in the polarisation states of individual photons). Both channels can be observed by an eavesdropper Eve.
+ 
+\medskip
+ 
+Recall further, to begin the process of establishing a secret private key, Alice generates a random sequence of classical bit values. Alice then randomly encodes each bit of this sequence in the polarisation of a photon by randomly choosing for each bit one of two agreed-upon bases (the Rectilinear and Diagonal bases). Alice sends the sequence of photons to Bob through the quantum channel. Bob measures the state of each photon he receives by randomly picking either basis.
+ 
+\medskip
+ 
+Over the classical channel, Alice and Bob check that Bob received a photon for every one Alice had sent. Then they tell each other the bases they used for encoding and decoding (measurement) each qubit. When the choice of bases agree, Bob's measured bit value agrees with the bit value of Alice. When they chose different bases, the chance that Bob's bit matches Alice's is only 50\%. Alice and Bob discard all the bits on which their choice of bases differed. An average of 50\% of all bits transmitted remain. Next Alice and Bob compare about half the remaining bits to check that no eavesdropping has occurred. These bits will also be discarded, and the remaining bits ($\frac{1}{4}$ of the original string) will be used as a secret key.
+ 
+\subsubsection*{Example}
+ 
+\begin{center}
+\begin{tabular}{l *{12}{c}}
+\toprule
+Alice's bits  & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 0 $\cdots$ \\
+Alice's basis & R & D & R & D & D & R & D & R & D & D & R & R $\cdots$ \\
+Bob's basis   & R & D & D & R & D & D & R & D & R & D & D & R $\cdots$ \\
+Bob's bits    & 0 & 1 & ? & ? & 1 & ? & ? & ? & ? & 0 & ? & 0 $\cdots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\medskip
+ 
+\noindent $? = 0$ or $1$ with 50\%. Alice and Bob will use a subset of $0\ 1\ 1\ 0\ 0\ \cdots$ to check security and generate a secret key.
+ 
+\newpage
+ 
+We describe one sort of attack that Eve can make and how aspects of BB84 can guard against it.
+ 
+\medskip
+ 
+To gain information, Eve must intercept the photons transmitted by Alice through the quantum channel. Since Alice has not yet told Bob her sequence of bases, Eve does not know in which basis to measure each bit. If she randomly measures the bits, she will measure using the wrong basis half of the time. When she uses the wrong basis to measure, the measurement changes the polarisation of the photon before it is re-sent to Bob. This change in polarisation means that even if Bob measures in the same basis as Alice used to encode, he will get the correct bit value only half the time.
+ 
+\medskip
+ 
+Overall, for each of the qubits Alice and Bob retain, if the qubit was measured by Eve before she sent it to Bob, there will be a 25\% chance Bob measures a different bit value than the one Alice sent. Thus, this attack on the quantum channel is bound to introduce a high error rate that Alice and Bob can detect by comparing a sufficient number of bits over the classical channel. So, not only is it likely that 25\% of Eve's version of the key is incorrect, but the fact that someone is eavesdropping can be detected by Alice and Bob.
+ 
+\subsubsection*{Example}
+ 
+Suppose Eve eavesdrops on Alice's and Bob's communication. She might find the following.
+ 
+\begin{center}
+\begin{tabular}{l *{12}{c}}
+\toprule
+Alice's bits  & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 0 $\cdots$ \\
+Alice's basis & R & D & R & D & D & R & D & R & D & D & R & R $\cdots$ \\
+Eve's basis   & R & D & R & D & R & D & R & D & R & D & R & D $\cdots$ \\
+Eve's bits    & 0 & 1 & 0 & 0 & ? & ? & ? & ? & ? & 0 & 1 & ? $\cdots$ \\
+Bob's basis   & R & D & D & R & D & D & R & D & R & D & D & R $\cdots$ \\
+Bob's bit     & 0 & 1 & ? & ? & ? & ? & ? & ? & ? & 0 & ? & ? $\cdots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\medskip
+ 
+\noindent\textbf{NB} The 5\textsuperscript{th} and 12\textsuperscript{th} bits that Bob obtains may not be the correct ones, even though he and Alice employ the same basis. Should they look and inspect these bits, they would realise an eavesdropper was lurking.
+
+\newpage 
+\section{\Large Lecture 12: Quantum Algorithms}
+ 
+ 
+What is a quantum algorithm? A quantum algorithm is a procedure uniquely represented by a quantum circuit, i.e., a sequence of gates on a qubit register.
+ 
+\medskip
+ 
+Given an input $x$, a typical quantum computer computes $f(x)$ in such a way as
+\[
+    U_f : \ket{x}\ket{0} \longmapsto \ket{x}\ket{f(x)},
+\]
+where $U_f$ is a unitary matrix that implements the function $f$. Suppose $U_f$ acts on the input which is a superposition of many states. Since $U_f$ is a linear operator, it acts simultaneously on all the vectors that constitute the superposition. Thus, the output is also a superposition of all the results:
+\[
+    U_f : \sum_{x} \ket{x}\ket{0} \longmapsto \sum_{x} \ket{x}\ket{f(x)}.
+\]
+ 
+When the input is a superposition of $n$ states, $U_f$ computes $n$ values $f(x_k)$ ($1 \leq k \leq n$) simultaneously. This feature is called \emph{quantum parallelism} and gives a quantum computer an enormous power. A quantum computer is advantageous compared to a classical computer in that it makes use of this quantum parallelism and entanglement.
+ 
+ 
+ 
+A unitary transformation acts on a superposition of all possible states in most quantum algorithms. This superposition is produced/constructed/prepared through the use of individual Hadamards on qubits.
+ 
+\medskip
+ 
+For example, (and recalling an earlier lecture) for $n = 2$ qubits:
+\begin{align*}
+H\ket{0} \otimes H\ket{0} &= \frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr) \\
+&= \half\bigl(\ket{00} + \ket{01} + \ket{10} + \ket{11}\bigr)
+\end{align*}
+(This superposition represents all binary strings of length 2.)
+\[
+    = \half \sum_{x=0}^{3} \ket{x}
+\]
+ 
+For $n = 3$ qubits:
+\begin{align*}
+H\ket{0} \otimes H\ket{0} \otimes H\ket{0}
+&= \frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr) \\
+&= \left(\frac{1}{\sqrt{2}}\right)^3 \bigl(\ket{000}+\ket{001}+\ket{010}+\ket{011} \\
+&\qquad\qquad +\ket{100}+\ket{101}+\ket{110}+\ket{111}\bigr) \quad \text{(binary expansions of } 0\ldots7\text{)} \\
+&= \left(\frac{1}{\sqrt{2}}\right)^3 \sum_{x=0}^{7} \ket{x}.
+\end{align*}
+ 
+$H^{\otimes n}$ on an $n$-qubit state $\ket{00\cdots0}$:
+\begin{align*}
+&= H\ket{0} \otimes H\ket{0} \otimes \cdots \otimes H\ket{0} \\
+&= \left(\frac{1}{\sqrt{2}}\right)^n \sum_{x=0}^{2^n - 1} \ket{x}.
+\end{align*}
+ 
+Note this state is a superposition of $2^n$ states, which makes quantum computation exponentially faster than anything classical in a certain kind of computation.
+ 
+\medskip
+ 
+The linearity of $U_f$ leads to
+\begin{align*}
+U_f\!\left(\left(\frac{1}{\sqrt{2}}\right)^n \sum_{x=0}^{2^n-1} \ket{x}\ket{0}\right)
+&= \frac{1}{\sqrt{2}^n} \sum_{x=0}^{2^n-1} U_f\ket{x}\ket{0} \\
+&= \frac{1}{\sqrt{2}^n} \sum_{x=0}^{2^n-1} \ket{x}\ket{f(x)},
+\end{align*}
+where the first register is the input and the second register is the function value.
+ 
+\bigskip
+ 
+\subsection*{The Deutsch Algorithm}
+ 
+The Deutsch algorithm is one of the first quantum algorithms which showed quantum algorithms may be more efficient than their classical counterparts.
+ 
+\medskip
+ 
+Let $f: \{0,1\} \to \{0,1\}$ be a binary function. The first thing to note is that there are at most 4 possibilities for $f$, namely:
+ 
+\begin{center}
+\begin{tabular}{c||cccc}
+\toprule
+$x$ & $f_1(x)$ & $f_2(x)$ & $f_3(x)$ & $f_4(x)$ \\
+\midrule
+0 & 0 & 0 & 1 & 1 \\
+1 & 0 & 1 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+ 
+ 
+$f_1(x)$ and $f_4(x)$ are called \underline{constant} functions, while $f_2(x)$ and $f_3(x)$ are called \underline{balanced} functions.
+ 
+\medskip
+ 
+If we only have classical resources, we need to evaluate $f$ twice in order to determine whether or not we have a constant function or balanced function. On the other hand, Deutsch's algorithm answers this problem with only one evaluation. How is this possible? Does this show that quantum resources are more powerful than classical resources? The trick is to apply the Hadamard matrix to the initial state $\ket{0}\ket{1}$ and then use the function
+\[
+    \ket{x}\ket{y} \xrightarrow{U_f} \ket{x}\ket{y \oplus f(x)}
+    \quad \text{(where $\oplus$ is addition mod 2)}
+\]
+with a Hadamard followed on the 1\textsuperscript{st} system. In circuit form, this is:
+ 
+\medskip
+ 
+\begin{center}
+\begin{tikzpicture}
+    \node at (0, 0.6) {System 1: $\ket{0}$};
+    \node at (0, 0) {System 2: $\ket{1}$};
+    \draw[->] (1.5, 0.6) -- (2.0, 0.6);
+    \draw[->] (1.5, 0) -- (2.0, 0);
+    % H gate system 1
+    \draw (2.0,0.3) rectangle (2.6, 0.9); \node at (2.3,0.6) {$H$};
+    % H gate system 2
+    \draw (2.0,-0.3) rectangle (2.6, 0.3); \node at (2.3,0) {$H$};
+    \draw[->] (2.6,0.6) -- (3.1,0.6);
+    \draw[->] (2.6,0) -- (3.1,0);
+    % Uf box spanning both
+    \draw (3.1,-0.3) rectangle (3.9,0.9); \node at (3.5,0.3) {$U_f$};
+    \draw[->] (3.9,0.6) -- (4.4,0.6);
+     
+    % H gate system 1 (final)
+    \draw (4.4,0.3) rectangle (5.0,0.9); \node at (4.7,0.6) {$H$};
+    % M gate (measurement)
+    \draw (5.3,0.3) rectangle (5.9,0.9); \node at (5.6,0.6) {$M$};
+    \draw[->] (5,0.6) -- (5.3,0.6);
+    \draw[->] (5.9,0.6) -- (6.5,0.6);
+    \draw[->] (3.9,0) -- (7.5,0);
+    \node at (7.3,0.6) {output};
+\end{tikzpicture}
+\end{center}
+ 
+\medskip
+ 
+\textbf{Step 1.} Initial State $\ket{0} \otimes \ket{1}$.
+ 
+\medskip
+ 
+\textbf{Step 2.} Apply $H \otimes H$ to $\ket{0} \otimes \ket{1}$.
+\begin{align*}H \otimes H\bigl(\ket{0} \otimes \ket{1}\bigr) = H\ket{0} \otimes H\ket{1}
+&= \frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\ket{0}-\ket{1}\bigr) \\
+&= \half\bigl(\ket{00} - \ket{01} + \ket{10} - \ket{11}\bigr)
+\end{align*}
+ 
+\textbf{Step 3.} Apply $U_f$:
+\begin{align*}
+\half \Bigl\{&\ket{0, 0 \oplus f(0)} - \ket{0, 1 \oplus f(0)} \\
+&+ \ket{1, 0 \oplus f(1)} - \ket{1, 1 \oplus f(1)}\Bigr\}
+\end{align*}
+ 
+The ingenious step made by Deutsch was to see that this could be written as
+\[
+    \left(\frac{(-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1}}{\sqrt{2}}\right)
+    \left(\frac{\ket{0} - \ket{1}}{\sqrt{2}}\right).
+\]
+ 
+Let's consider this carefully.
+ 
+\medskip
+ 
+\begin{enumerate}
+    \item $f_1(0) = 0$, $f_1(1) = 0$.
+    \[
+        \half\bigl(\ket{0,0}-\ket{0,1}+\ket{1,0}-\ket{1,1}\bigr)
+        = \left(\frac{\ket{0}+\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+    \]
+ 
+    \item $f_2(0) = 0$, $f_2(1) = 1$.
+    \[
+        \half\bigl(\ket{0,0}-\ket{0,1}+\ket{1,1}-\ket{1,0}\bigr)
+        = \left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+    \]
+\end{enumerate}
+ 
+ 
+ 
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item $f_3(0) = 1$, $f_3(1) = 0$.
+    \[
+        \half\bigl(\ket{0,1}-\ket{0,0}+\ket{1,0}-\ket{1,1}\bigr)
+        = \left(\frac{-\ket{0}+\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+    \]
+ 
+    \item $f_4(0) = 1$, $f_4(1) = 1$.
+    \[
+        \half\bigl(\ket{0,1}-\ket{0,0}+\ket{1,1}-\ket{1,0}\bigr)
+        = \left(\frac{-\ket{0}-\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+    \]
+\end{enumerate}
+ 
+Returning, we write
+\begin{align*}
+&\left(\frac{(-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right) \\[6pt]
+&= (-1)^{f(0)} \left(\frac{\ket{0} + (-1)^{f(0)\oplus f(1)}\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right).
+\end{align*}
+ 
+(Somehow!) Deutsch has encoded $f(x)$ into the phase of the first qubit, so that the first qubit ends in the superposition $(\ket{0} \pm \ket{1})/\sqrt{2}$. The relative phase $(f(0) \oplus f(1))$ contributes to this superposition. The relative phase can be measured. Either $f(0) \oplus f(1)$ equals $0$ (\underline{constant}) or $1$ (\underline{balanced}).
+ 
+\medskip
+ 
+If $f(0) \oplus f(1) = 0$ then the state is
+\[
+    \left(\frac{\ket{0}+\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+\]
+ 
+ 
+ 
+and applying the final Hadamard:
+ 
+\textbf{Step 4.} $H \otimes I \left(\dfrac{\ket{0}+\ket{1}}{\sqrt{2}}\right)\!\left(\dfrac{\ket{0}-\ket{1}}{\sqrt{2}}\right)$
+ 
+yields
+\[
+    \left(\frac{(\ket{0}+\ket{1})+(\ket{0}-\ket{1})}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+    = \frac{2}{\sqrt{2}}\,\ket{0}\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right).
+\]
+ 
+\underline{Result:} System 1 is in $\ket{0}$ state if $f(x)$ is a constant function. A measurement on System 1 yields the value 0.
+ 
+\medskip
+ 
+If $f(0) \oplus f(1) = 1$ then the system is
+\[
+    \left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)\!\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right)
+\]
+and applying $H \otimes I$ to this yields
+\[
+    \cong \ket{1}\left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right).
+\]
+ 
+\underline{Result:} System 1 is in $\ket{1}$ state if $f(x)$ is the balanced function. A measurement on System 1 yields the value 1
+
+\newpage 
+
+
+
+
+\newpage 
+\section{\Large Lecture 13: Deriving the Bloch Sphere Representation of a Qubit}
+ 
+Let $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$ be our qubit state, and write $\alpha, \beta$ in exponential form. We have
+\[
+    \alpha = r_0 e^{i\delta_0} \qquad \beta = r_1 e^{i\delta_1}.
+\]
+Substituting this into the expression for $\ket{\psi}$:
+\begin{align*}
+    \ket{\psi} &= r_0 e^{i\delta_0}\ket{0} + r_1 e^{i\delta_1}\ket{1} \\
+               &= r_0\ket{0} + r_1 e^{i(\delta_1 - \delta_0)}\ket{1} \\
+               &= r_0\ket{0} + e^{i\phi} r_1\ket{1}
+               \quad \text{where } \phi = \delta_1 - \delta_0,\ r_0 \in \mathbb{R} \\
+               &\bigl(= r_0\ket{0} + (a + ib)\ket{1}\bigr)
+               \quad \text{and } \|\ket{\psi}\| = 1.
+\end{align*}
+Thus, $|r_0|^2 + \|r_1 e^{i\phi}\|^2 = 1 \implies |r_0|^2 + |a+ib|^2 = 1   \implies r_0^2 + a^2 + b^2 = 1,$
+ 
+which (in rectangular form) is a unit circle. Mapping $a, b, r_0$ to $x, y, z$ respectively means we can write the polar form of $\ket{\psi}$ using 
+\begin{align*}
+    x &= \cos\phi\,\sin\theta \\
+    y &= \sin\phi\,\sin\theta \\
+    z &= \cos\theta.
+\end{align*}
+ 
+Substituting back into our equation,
+\begin{align*}
+    \ket{\psi} &= \cos\theta\,\ket{0} + (\cos\phi\sin\theta + i\sin\phi\sin\theta)\ket{1} \\
+               &= \cos\theta\,\ket{0} + (\cos\phi + i\sin\phi)\sin\theta\,\ket{1} \\
+               &= \cos\theta\,\ket{0} + e^{i\phi}\sin\theta\,\ket{1}
+               \quad \ldots \text{ by Euler's formula.}
+\end{align*}
+This is the Bloch sphere representation.
+ 
+\medskip
+ 
+But, if we now consider slicing the sphere (equatorially, say) and further consider opposed points $\ket{\psi_u}$, $\ket{\psi_\ell}$ in the upper, lower hemisphere respectively, we have
+ 
+ 
+ 
+\[
+    \ket{\psi_u(\theta,\phi)} = \cos\theta\,\ket{0} + e^{i\phi}\sin\theta\,\ket{1}
+\]
+and
+\[
+    \ket{\psi_\ell(\pi-\theta,\,\pi+\phi)} = \cos(\pi-\theta)\,\ket{0} + e^{i(\pi+\phi)}\sin(\pi-\theta)\,\ket{1}.
+\]
+ 
+Using the trig identities
+\begin{align*}
+    \cos(x \pm y) &= \cos x \cos y \mp \sin x \sin y \\
+    \sin(x \pm y) &= \sin x \cos y \pm \sin y \cos x
+\end{align*}
+we have
+\begin{align*}
+    \ket{\psi_\ell(\pi-\theta,\,\pi+\phi)}
+    &= -\cos\theta\,\ket{0} + e^{i\phi}\,e^{i\pi}\sin\theta\,\ket{1} \\
+    &= -\cos\theta\,\ket{0} - e^{i\phi}\sin\theta\,\ket{1} \\
+    &= -\bigl(\cos\theta\,\ket{0} + e^{i\phi}\sin\theta\,\ket{1}\bigr).
+\end{align*}
+\[
+    \therefore\quad \ket{\psi_\ell(\pi-\theta,\,\pi+\phi)} = -\ket{\psi_u(\theta,\phi)}
+\]
+ 
+We see that the points on the surface of the lower hemisphere differ from points on the upper hemisphere by a factor of $-1$. Thus, we need only consider points on the upper hemisphere, allowing us to rewrite our Bloch sphere as
+\[
+    \ket{\psi} = \cos\!\left(\frac{\theta}{2}\right)\ket{0} + e^{i\phi}\sin\!\left(\frac{\theta}{2}\right)\ket{1}
+\]
+\[
+    0 \leq \theta \leq \pi, \qquad 0 \leq \phi \leq 2\pi.
+\]
+ 
+ 
+% Bloch sphere diagram
+\begin{center}
+\begin{tikzpicture}[scale=3,
+    axis/.style={-{Stealth}, thick},
+    statevec/.style={-{Stealth}, very thick, red},
+    dashed line/.style={dashed, thick}]
+ 
+    % Draw sphere outline
+    \draw[thick] (0,0) circle (1);
+    % Equator (ellipse)
+    \draw[thick] (0,0) ellipse (1 and 0.35);
+    % Vertical meridian (dashed back half)
+    \draw[dashed line] (0,1) arc[start angle=90, end angle=270, x radius=0.4, y radius=1];
+    % Vertical meridian (solid front half)
+    \draw[thick] (0,1) arc[start angle=90, end angle=-90, x radius=0.4, y radius=1];
+ 
+    % Axes
+    \draw[axis] (0,0) -- (0, 1.3) node[above] {$z$};
+    \draw[axis] (0,0) -- (1.3, 0) node[right] {$y$};
+    \draw[axis] (0,0) -- (-0.7,-0.5) node[below left] {$x$};
+ 
+    % State vector |Psi>
+    \draw[statevec] (0,0) -- (0.55, 0.55) node[right] {$\ket{\Psi}$};
+ 
+    % Dashed projection lines (red)
+    \draw[dashed, red, thick] (0.55, 0.55) -- (0.55, 0.18);
+    \draw[dashed, red, thick] (0.55, 0.18) -- (0, 0.18);
+    \draw[dashed, red, thick] (0.55, 0.18) -- (0.85, -0.05);
+ 
+    % Theta arc
+    \draw[red, thick] (0,0.25) arc[start angle=90, end angle=45, radius=0.25]
+        node[midway, above right] {$\theta$};
+ 
+    % Phi arc
+    \draw[red, thick] (0.15, 0) arc[start angle=0, end angle=30, radius=0.15]
+        node[midway, right] {$\varphi$};
+ 
+    % Labeled states (blue dots)
+    \filldraw[blue] (0, 1)    circle (0.5pt) node[right] {$\ket{0}$};
+    \filldraw[blue] (0, -1)   circle (0.5pt) node[below] {$\ket{1}$};
+    \filldraw[blue] (-1, 0)   circle (0.5pt) node[left]  {$\ket{-i}$};
+    \filldraw[blue] (1, 0)    circle (0.5pt) node[right] {$\ket{+i}$};
+    \filldraw[blue] (-0.4,-0.2) circle (0.5pt) node[left] {$\ket{+}$};
+    \filldraw[blue] (0.15, 0.35) circle (0.5pt) node[left] {$\ket{-}$};
+ 
+\end{tikzpicture}
+\end{center}
+
+\newpage 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\Large  Lecture 14: Bloch Sphere II}
+\[
+|\psi\rangle = \cos(\theta/2)\,|0\rangle + e^{i\phi}\sin(\theta/2)\,|1\rangle \quad := |\psi(\theta,\phi)\rangle
+\]
+\[
+0 \leq \theta \leq \pi \quad \text{and} \quad 0 \leq \phi \leq 2\pi
+\]
+\[
+|\psi(0,0)\rangle = |0\rangle \quad |\psi(\pi/2,0)\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}
+\]
+\[
+|\psi(\pi,0)\rangle = |1\rangle
+\]
+\begin{center}
+\includegraphics[width=0.4\textwidth]{Bloch.png}
+\end{center}
+\subsection*{Antipodal qubits}
+\[
+|\psi_u(\theta,\phi)\rangle := \cos(\theta/2)\,|0\rangle + e^{i\phi}\sin(\theta/2)\,|1\rangle
+\]
+Last week, we derived $|\psi_{\ell}(\theta,\phi)\rangle$, the antipodal qubit to $|\psi_u\rangle$
+\[
+|\psi_{\ell}(\theta,\phi)\rangle = \cos\left(\frac{\pi - \theta}{2}\right)|0\rangle + e^{i\phi}\sin\left(\frac{\pi - \theta}{2}\right)|1\rangle
+\]
+We can show that antipodal qubits are orthogonal, and we can achieve this by taking the inner product between $|\psi_u\rangle$ and $|\psi_{\ell}\rangle$.
+ 
+Thus,
+\[
+\begin{aligned}
+\langle \psi_u | \psi_{\ell} \rangle &= \cos(\theta/2)\cos\left(\frac{\pi - \theta}{2}\right)\langle 0|0\rangle 
+  + e^{-i\phi} e^{i(\pi+\phi)} \sin(\theta/2)\sin\left(\frac{\pi - \theta}{2}\right) \langle 1|1\rangle \\
+&= \cos(\theta/2)\cos\left(\frac{\pi - \theta}{2}\right) - \sin(\theta/2)\sin\left(\frac{\pi - \theta}{2}\right)
+\end{aligned}
+\]
+\textbf{NB:} Unsing $\cos(x+y)$, this becomes 
+\[
+\begin{aligned}
+& \cos\left(\theta/2 + \frac{\pi - \theta}{2}\right) \\
+&= \cos(\pi/2) \\
+&= 0 \quad \text{as required}.
+\end{aligned}
+\]
+
+Next, we derive the Cartesian form of $|\psi(\theta,\phi)\rangle$ and we will use this form to express $|\psi\rangle\langle\psi|$ in terms of the Pauli matrices. This result illustrates that the space of qubits is spanned by the set of $2\times 2$ Pauli matrices; $X, Y, Z$ and $I$.
+\[
+|\psi\rangle = \cos(\theta/2)|0\rangle + e^{i\phi}\sin(\theta/2)|1\rangle
+\]
+Converting standard spherical polar coordinates to Cartesian is achieved by
+\[
+\begin{aligned}
+x &= \cos\phi\sin\theta \\
+y &= \sin\phi\sin\theta \\
+z &= \cos\theta
+\end{aligned}
+\]
+Using $\cos^2(\theta/2) = \frac{1 + \cos\theta}{2}$, we have
+\[
+\cos^2(\theta/2) = \frac{1 + z}{2} \quad \text{and} \quad \cos(\theta/2) = \sqrt{\frac{1 + z}{2}}
+\]
+ 
+Also, using $\sin(\theta) = 2\cos(\theta/2)\sin(\theta/2)$ we have
+\[
+\begin{aligned}
+e^{i\phi}\sin(\theta/2) &= (\cos\phi + i\sin\phi)\frac{\sin\theta}{2\cos(\theta/2)} \\
+&= \frac{\cos\phi\sin\theta + i\sin\phi\sin\theta}{2\cos(\theta/2)} \\
+&= \frac{x + i y}{2\sqrt{\frac{1+z}{2}}} \\
+&= \frac{x + i y}{\sqrt{2(1+z)}}.
+\end{aligned}
+\]
+Given that 
+\[
+\begin{aligned}
+|\psi\rangle := \cos(\theta/2)|0\rangle + e^{i\phi}\sin(\theta/2)|1\rangle,
+\end{aligned}\]
+we have
+\[\begin{aligned}|\psi\rangle &= \sqrt{\frac{1+z}{2}}|0\rangle + \frac{x + i y}{\sqrt{2(1+z)}}|1\rangle \\
+&= \begin{pmatrix} \sqrt{\frac{1+z}{2}} \\ \frac{x + i y}{\sqrt{2(1+z)}} \end{pmatrix}
+\end{aligned}
+\]
+ 
+
+Writing $\outerp{\psi}{\psi}$ in Cartesian form, we have
+\[
+\outerp{\psi}{\psi} = \begin{pmatrix}
+\frac{1+z}{2} & \frac{\sqrt{1+z}\,(x - i y)}{\sqrt{4(1+z)}} \\
+\frac{(x+i y)\sqrt{1+z}}{\sqrt{4(1+z)}} & \frac{x^2 + y^2}{2(1+z)}
+\end{pmatrix}
+\]
+\[
+= \frac{1}{2} \begin{pmatrix}
+1+z & x - i y \\
+ x + i y & \frac{x^2 + y^2}{1+z}
+\end{pmatrix}
+\]
+
+Now, since $x^2 + y^2 + z^2 = 1$
+\[
+\Rightarrow x^2 + y^2 = 1 - z^2 = (1 - z)(1 + z)
+\]
+\[
+\therefore \frac{x^2 + y^2}{1+z} = (1 - z)
+\]
+\[
+\therefore \frac{1}{2} \begin{pmatrix}
+1+z & x - i y \\
+ x + i y & 1 - z
+\end{pmatrix}
+\]
+\[
+\outerp{\psi}{\psi} = \frac{1}{2} \Bigg[ \begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix} + x \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} + y \begin{pmatrix}0 & -i \\ i & 0\end{pmatrix} + z \begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix} \Bigg]
+\]
+
+as required.
+\newpage 
+
+\section{{\Large Lecture 15: Evolving a Quantum Memory Register --- Schr\"{o}dinger's Equation}} 
+ 
+ 
+How does a qubit / multi-qubit state evolve with time, and how can we control this evolution to enact a purposeful quantum computation? In 1929, Erwin Schr\"{o}dinger discovered an equation that describes how (any) isolated quantum system evolves in time. Since a quantum memory register is nothing more than an isolated quantum system, it too must be described by Schr\"{o}dinger's equation. Regardless of the precise details of the physical system, Schr\"{o}dinger's equation \underline{always} takes the form:
+\[
+    \frac{i\hbar\, \partial\ket{\psi(t)}}{\partial t} = H\ket{\psi(t)}.
+\]
+ 
+$H :=$ time independent Hermitian matrix called the Hamiltonian.
+ 
+ 
+ 
+Schr\"{o}dinger's Equation is a linear 1\textsuperscript{st} order deterministic PDE. Linearity means that sums of solutions to the equation are also solutions to the equation.
+ 
+\subsection*{Hamiltonians}
+ 
+The Hamiltonian, $H$, is the observable corresponding to the total energy of the system, and its eigenvalues are the possible values one can obtain when one measures (or observes) the total energy of the system.
+ 
+\medskip
+ 
+The Hamiltonian $H$ for a particular quantum physical system is built up from knowledge of the elementary interactions available in the system, and it can be written in terms of operator products using Pauli matrices.
+ 
+ 
+The fact that $H$ is the observable for the total energy of the $n$-qubit system means that $H$ is a $2^n \times 2^n$ dimensional Hermitian matrix:
+\[
+      H = \sum_i E_i \ket{\psi_i}\!\bra{\psi_i}
+\]
+\[
+    H = \begin{pmatrix} E_0 & & 0 \\ & E_1 & \\ & & \ddots & \\ 0 & & & E_{2^n - 1} \end{pmatrix}.
+\]
+ 
+$\star$ Solution is a unitary evolution of the initial state.
+ 
+\medskip
+ 
+Once the Hamiltonian is known the Schr\"{o}dinger equation can be solved. The simplest case is that of a time-independent Hamiltonian. In this case, the solution to the Schr\"{o}dinger equation is:
+ 
+ 
+\[
+    U(t) = \exp(-iHt/\hbar).
+\]
+That is,
+\begin{align*}
+    \ket{\psi_t} &= U(t)\ket{\psi_0} \\
+                 &= \exp(-iHt/\hbar)\ket{\psi_0}.
+\end{align*}
+ 
+$U(t)$ is therefore \underline{the matrix exponential} of $-iHt/\hbar$.
+ 
+\medskip
+ 
+If $A$ is any matrix, the matrix exponential is
+\[
+    e^A = \mathbb{I} + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \frac{A^4}{4!} + \cdots
+\]
+ 
+As $H$ is Hermitian, $\exp(-iHt/\hbar)$ is unitary.
+ 
+ 
+ 
+What are the quantum gates that rotate a qubit state about the $x$-, $y$-, or $z$-axes? We claim that these gates can be built from Pauli $X$, $Y$, $Z$ and $\mathbb{I}$ matrices. Let us define the following
+ 
+ 
+ 
+unitary matrices
+\[
+    R_x(\theta),\quad R_y(\theta),\quad R_z(\theta) \quad\text{and}\quad Ph
+\]
+from Hamiltonians chosen to be, respectively, the four Pauli matrices $X, Y, Z$, and $I$.
+ 
+\begin{align*}
+R_x(\theta) &= \exp(-i\theta X/2) =
+\begin{pmatrix} \cos\tfrac{\theta}{2} & -i\sin\tfrac{\theta}{2} \\ -i\sin\tfrac{\theta}{2} & \cos\tfrac{\theta}{2} \end{pmatrix} \\[10pt]
+R_y(\theta) &= \exp(-i\theta Y/2) =
+\begin{pmatrix} \cos\tfrac{\theta}{2} & -\sin\tfrac{\theta}{2} \\ -\sin\tfrac{\theta}{2} & \cos\tfrac{\theta}{2} \end{pmatrix} \\[10pt]
+R_z(\theta) &= \exp(-i\theta Z/2) =
+\begin{pmatrix} e^{-i\theta/2} & 0 \\ 0 & e^{i\theta/2} \end{pmatrix} \\[10pt]
+Ph(\delta) &= e^{i\delta}
+\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+\end{align*}
+ 
+Compute the $z$ rotation matrix? That is, determine
+\[
+    R_z(\theta) = \exp(-i\theta Z/2).
+\]
+ 
+Taking a Taylor expansion (the Taylor series):
+\begin{align*}
+R_z(\theta) &= I - i\!\left(\tfrac{\theta}{2}\right)\!Z + \left(-i\tfrac{\theta}{2}Z\right)^2 + \left(-i\tfrac{\theta}{2}Z\right)^3 + \cdots \\
+            &= I - i\!\left(\tfrac{\theta}{2}\right)\!Z + i^2\!\left(\tfrac{\theta}{2}\right)^2 Z^2 + \cdots
+\end{align*}
+Noting $Z^{2n} = I$ and $Z^{2n+1} = Z$,
+ 
+ 
+we have
+\begin{align*}
+R_z(\theta) &= I - i\tfrac{\theta}{2}\,I - \frac{(\theta/2)^2}{2!}\,I + \frac{i(\theta/2)^3}{3!}\,Z + \frac{(\theta/2)^4}{4!}\,I + \cdots \\[6pt]
+&= \left(I - \frac{(\theta/2)^2}{2!} + \frac{(\theta/2)^4}{4!} + \cdots\right)I_2  - i\left(\frac{(\theta/2)}{1!} - \frac{(\theta/2)^3}{3!} + \frac{(\theta/2)^5}{5!} + \cdots\right)Z \\[6pt]
+&= \cos\!\left(\tfrac{\theta}{2}\right)I - i\sin\!\left(\tfrac{\theta}{2}\right)Z \end{align*}\begin{align*}
+&= \begin{pmatrix} \cos\tfrac{\theta}{2} & 0 \\ 0 & \cos\tfrac{\theta}{2} \end{pmatrix}
+- i\begin{pmatrix} \sin\tfrac{\theta}{2} & 0 \\ 0 & -\sin\tfrac{\theta}{2} \end{pmatrix} \\[6pt]
+&= \begin{pmatrix} e^{-i\theta/2} & 0 \\ 0 & e^{i\theta/2} \end{pmatrix}.
+\end{align*}
+
+Multiplying by $e^{i\theta/2}$, we have 
+\[
+ \begin{pmatrix} 1 & 0 \\ 0 & e^{i\theta} \end{pmatrix}, \quad\text{as desired.}
+\]
+ 
+\textbf{Question:} Implement $R_z(\theta)\ket{\psi}$.
+ 
+ 
+ 
+The NOT, $\sqrt{\text{NOT}}$ and Hadamard gates can all be obtained via sequences of rotation gates. For example, 
+\begin{align*}
+\mathrm{NOT} &\equiv R_x(\pi)\cdot Ph\!\left(\tfrac{\pi}{2}\right) \\
+             &\equiv R_y(\pi)\cdot R_z(\pi)\cdot Ph\!\left(\tfrac{\pi}{2}\right) \\[4pt]
+\sqrt{\mathrm{NOT}} &\equiv R_x\!\left(\tfrac{\pi}{2}\right)\cdot Ph\!\left(\tfrac{\pi}{4}\right) \\[4pt]
+H &\equiv R_x\!\left(\tfrac{\pi}{2}\right)\cdot R_y\!\left(\tfrac{\pi}{2}\right)\cdot Ph\!\left(\tfrac{\pi}{2}\right).
+\end{align*}
+Exercise: Confirm this is the case. 
+ 
+ 
+ 
+\subsection*{Example: Rotations about the Bloch Sphere}
+ 
+\[
+R_z(2\pi)\ket{\psi} =
+\begin{pmatrix} e^{-i\pi} & 0 \\ 0 & e^{i\pi} \end{pmatrix}
+\begin{pmatrix} \cos(\theta/2) \\ e^{i\phi}\sin(\theta/2) \end{pmatrix}
+= \begin{pmatrix} -\cos(\theta/2) \\ -e^{i\phi}\sin(\theta/2) \end{pmatrix}
+= -\ket{\psi},
+\]
+ 
+which has an extra phase of $-1$. To restore a state back to its original form we need to rotate it through $\underline{4\pi}$ on the Bloch sphere!
+ 
+\medskip
+ 
+\textbf{Building quantum gates.}
+ 
+CNOT from C-Sign (C-$Z$ also): We can obtain a CNOT gate given the ability to achieve 1-qubit gates and C-Sign:
+ 
+\[
+\begin{pmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&0&1 \\ 0&0&1&0 \end{pmatrix}
+\equiv
+\left(\mathbb{I}_2 \otimes R_y\!\left(\tfrac{\pi}{2}\right)\right)
+\cdot
+\begin{pmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&1&0 \\ 0&0&0&-1 \end{pmatrix}
+\cdot
+\left(\mathbb{I}_2 \otimes R_y\!\left(-\tfrac{\pi}{2}\right)\right)
+\]
+ 
+
+ 
+See 1--2-qubit gates pdf pp.\ 16--37.
+ 
+ 
+ 
+\subsection*{Rotations about the Bloch Sphere (Example)}
+ 
+Implement a $\pi/2$-rotation about the $z$-axis for $\ket{\psi(\pi/2,\,\pi/2)}$.
+ 
+\begin{align*}
+\ket{\psi(\pi/2,\,\pi/2)} &= \cos\tfrac{\pi}{4}\ket{0} + e^{i\pi/4}\sin\tfrac{\pi}{4}\ket{1} \\
+&= \frac{\ket{0} + i\ket{1}}{\sqrt{2}}
+\end{align*}
+ 
+\[
+R_z\!\left(\tfrac{\pi}{2}\right) :=
+\begin{pmatrix} e^{-i\pi/4} & 0 \\ 0 & e^{i\pi/4} \end{pmatrix}
+\]
+ 
+\[
+\therefore\quad R_z\!\left(\tfrac{\pi}{2}\right)\ket{\psi(\pi/2,\,\pi/2)}
+= \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
+= \frac{\ket{0} - \ket{1}}{\sqrt{2}}.
+\]
+ 
+\medskip
+ 
+Determine the $\pi$-rotation operator along $\mathbf{n}(x,y,z) = \tfrac{1}{\sqrt{2}}X + \tfrac{1}{\sqrt{2}}Z$.
+ 
+\[
+\frac{X}{\sqrt{2}} + \frac{Z}{\sqrt{2}} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+\]
+ 
+\begin{align*}
+R_\mathbf{n}(\pi) &= \cos\!\left(\tfrac{\pi}{2}\right) - i\sin\!\left(\tfrac{\pi}{2}\right)\left(\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\right) \\[6pt]
+&= -\frac{i}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \\[6pt]
+&\quad\text{or}\quad \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \equiv \text{Hadamard.}
+\end{align*}
+
+\newpage
+
+\section{\Large Lecture 16 and 17:  Grover's Algorithm}
+ 
+ 
+Suppose we are asked to find a name in an unordered list of names. Assuming that we have 100 names on the list, it may take 100 ``queries'' or operations to find the name. On average, however, it takes 50 queries. Thus, searching for an item in any unordered list of $N$ items in this manner is on average on the order of $N/2$ or $\mathcal{O}(N/2)$. A quantum algorithm known as Grover's Algorithm speeds up such a search requiring only $\mathcal{O}(\sqrt{N})$ queries. This algorithm relies on \underline{quantum parallelism}.
+ 
+\subsection*{Background 1. Grover's Oracle}
+ 
+Assume we have an unordered database with $N = 2^n$ items. Further, we have an ``all knowing'' function, the Oracle, which recognises the solution --- the element we are searching for. Let this function be defined as
+\[
+    f(x) = \begin{cases} 1 & : \text{if the item of interest is } x_0 \\ 0 & : \text{otherwise.} \end{cases}
+\]
+ 
+We can build a unitary operator $\mathcal{O}_{f(x)}$ such that
+\[
+    \mathcal{O}_{f(x)}\bigl(\ket{x} \otimes \ket{y}\bigr) = \ket{x} \otimes \ket{y \oplus f(x)}.
+\]
+ 
+ 
+The state $\ket{x}$ represents the index. Let $\ket{x_0}$ be the index of interest. The state $\ket{y}$ is known as the Oracle qubit. The Oracle qubit is flipped if $f(x)=1$.
+ 
+ 
+ 
+The Oracle qubit has the form $\ket{y} = \dfrac{\ket{0}-\ket{1}}{\sqrt{2}}$. Hence
+\begin{align*}
+    \mathcal{O}_{f(x)}\bigl(\ket{x}\ket{y}\bigr)
+    &= \mathcal{O}_{f(x)}\!\left(\frac{\ket{x}\ket{0} - \ket{x}\ket{1}}{\sqrt{2}}\right) \\[6pt]
+    &= \frac{\ket{x}\ket{0 \oplus f(x)} - \ket{x}\ket{1 \oplus f(x)}}{\sqrt{2}} \\[6pt]
+    &= \frac{\ket{x}\ket{f(x)} - \ket{x}\ket{1 \oplus f(x)}}{\sqrt{2}}.
+\end{align*}
+ 
+Now, if $\ket{x} \neq \ket{x_0}$, then $f(x) = 0$, and so
+\begin{align*}
+    \mathcal{O}_{f(x)}\bigl(\ket{x}\ket{y}\bigr)
+    &= \frac{\ket{x}\ket{0} - \ket{x}\ket{1}}{\sqrt{2}} \\[4pt]
+    &= \ket{x} \otimes \frac{\ket{0}-\ket{1}}{\sqrt{2}} \\[4pt]
+    &= \ket{x}\ket{y}.
+\end{align*}
+ 
+If, instead, $\ket{x} = \ket{x_0}$, then $f(x)=1$, and so
+\begin{align*}
+    \mathcal{O}_{f(x)}\bigl(\ket{x}\ket{y}\bigr)
+    &= \frac{\ket{x_0}\ket{1} - \ket{x_0}\ket{0}}{\sqrt{2}} \\[4pt]
+    &= -\ket{x_0} \otimes \left(\frac{\ket{0}-\ket{1}}{\sqrt{2}}\right) \\[4pt]
+    &= -\ket{x_0}\ket{y}.
+\end{align*}
+ 
+In both cases, we recover the Oracle qubit $\ket{y}$, and the Oracle marks the solution with a phase change.
+ 
+ 
+ 
+ 
+The Oracle $\mathcal{O}_{f(x)}$ is a unitary operation whose matrix form is
+\[
+    \mathcal{O}_{f(x)} := I - 2\ketbra{x_0}{x_0}
+\]
+where $\ket{x_0}$ is the marked item that we are searching for.
+ 
+\medskip
+ 
+\textbf{Question:} Justify that $\mathcal{O}_{f(x)}$ has the matrix form as defined above.
+ 
+\medskip
+ 
+Let $\ket{\psi}$ represent a superposition of $N = 2^n$ basis states that are used to represent all the indices:
+\[
+    \ket{\psi} = \frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n - 1}\ket{x} = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\ket{x}.
+\]
+ 
+More generally, we have it that
+\[
+    \mathcal{O}_{f(x)}\bigl(\ket{\psi}\ket{y}\bigr) = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}(-1)^{f(x)}\ket{x}\ket{y}.
+\]
+ 
+For example if $N=4$, the Oracle works on the superposition
+\[
+    \mathcal{O}_{f(x)}\bigl(\ket{\psi}\ket{y}\bigr) = \tfrac{1}{2}\bigl[(-1)^{f(0)}\ket{0} + (-1)^{f(1)}\ket{1} + \cdots + (-1)^{f(3)}\ket{3}\bigr]\otimes\ket{y}.
+\]
+ }
+ 
+ 
+ 
+\subsubsection*{$\mathcal{O}_{f(x)}$ Oracle Visualisation}
+ 
+\[
+    \ket{\psi} = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\ket{x}
+    \quad\xrightarrow{\mathcal{O}_{f(x)}}\quad
+    \mathcal{O}_{f(x)}\ket{\psi} = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}(-1)^{f(x)}\ket{x}
+\]
+ 
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % Left plot (uniform superposition)
+    \draw[->] (-0.3,0) -- (5.5,0) node[right] {};
+    \draw[->] (0,-0.3) -- (0,2.0);
+    \node[left] at (0,1.4) {$\tfrac{1}{\sqrt{N}}$};
+    \foreach \x in {0.5,1.0,1.5,2.0,2.5,3.0,4.5} {
+        \draw[thick] (\x,0) -- (\x,1.4);
+        \filldraw (\x,1.4) circle (2pt);
+    }
+    \node at (3.5,0.7) {$\cdots$};
+    \node[below] at (2.5,-0.2) {Basis states $\ket{x}$};
+ 
+    % Arrow
+    \draw[->, thick] (5.8,0.8) -- (7.2,0.8) node[midway, above] {};
+    \node at (6.5,1.1) {};
+ 
+    % Right plot (Oracle flips one amplitude)
+    \begin{scope}[xshift=7.5cm]
+        \draw[->] (-0.3,0) -- (5.5,0) node[right] {};
+        \draw[->] (0,-1.8) -- (0,2.0);
+        \node[left] at (0,1.4) {$\tfrac{1}{\sqrt{N}}$};
+        \node[left] at (0,-1.4) {$-\tfrac{1}{\sqrt{N}}$};
+        % Most amplitudes up
+        \foreach \x in {0.5,1.0,1.5,2.5,3.0,4.5} {
+            \draw[thick] (\x,0) -- (\x,1.4);
+            \filldraw (\x,1.4) circle (2pt);
+        }
+        \node at (3.75,0.7) {$\cdots$};
+        % Marked state flipped down
+        \draw[thick] (2.0,0) -- (2.0,-1.4);
+        \filldraw (2.0,-1.4) circle (2pt);
+        \node[right] at (2.0,-1.4) {\small $\leftarrow \ket{x_0}$ basis state};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+ 
+\subsection*{Amplitude Amplification}
+ 
+The next step in Grover's Algorithm is called ``inversion about the mean'', which transforms the amplitude of each state so that it is far away from the average. This process is represented by the unitary transformation $D$ called the ``diffusion transform''.
+ 
+\[
+    D := 2\ketbra{\psi}{\psi} - I \qquad \text{where } \ket{\psi} = \frac{1}{\sqrt{N}}\sum_{i=0}^{N-1}\ket{i}.
+\]
+ 
+\[
+= \frac{1}{N}\begin{pmatrix} 2 & 2 & \cdots & 2 \\ 2 & 2 & \ddots & 2 \\ \vdots & & \ddots & \vdots \\ 2 & 2 & \cdots & 2 \end{pmatrix} - I
+\]
+ 
+\[
+= \begin{pmatrix} 2/N - 1 & 2/N & \cdots & 2/N \\ 2/N & 2/N-1 & & 2/N \\ \vdots & & \ddots & \vdots \\ 2/N & \cdots & & 2/N \quad 2/N-1 \end{pmatrix}
+\]
+ 
+ 
+ 
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    % Left plot: oracle output with one flipped state
+    \node[above] at (2.5, 2.1) {\small average$/\sqrt{N}$};
+    \draw[->] (-0.3,0) -- (5.5,0);
+    \draw[->] (0,-1.8) -- (0,2.2);
+    \draw[dashed] (-0.2,1.2) -- (5.2,1.2) node[right] {};
+    \foreach \x in {0.4,0.8,1.2,1.6,2.0,2.4,2.8,3.2,3.6,4.0} {
+        \draw[thick] (\x,0) -- (\x,1.4);
+        \filldraw (\x,1.4) circle (1.5pt);
+    }
+    \draw[thick] (4.5, 0) -- (4.5,-1.4);
+    \filldraw (4.5,-1.4) circle (1.5pt);
+    \node[left] at (0,-1.4) {$-\tfrac{1}{\sqrt{N}}$};
+    \node[left] at (-0.5, 0) {$\mathcal{O}\rightarrow$};
+ 
+    % Arrow
+    \draw[->, thick] (5.8,0.3) -- (7.2,0.3);
+    \node[above] at (6.5,0.4) {$D$};
+    \node[below=0.8cm] at (6.5,0.0) {\small Inversion about};
+    \node[below=1.3cm] at (6.5,0.0) {\small the mean};
+    \node[below=1.8cm] at (6.5,0.0) {\small ``amplitude amplification''};
+ 
+    % Right plot: after diffusion
+    \begin{scope}[xshift=7.5cm]
+        \draw[->] (-0.3,0) -- (5.5,0);
+        \draw[->] (0,-0.5) -- (0,2.8);
+        \node[right] at (5.0,2.2) {$\tfrac{3}{\sqrt{N}}$};
+        \foreach \x in {0.4,0.8,1.2,1.6,2.0,2.4,2.8,3.2,3.6,4.0} {
+            \draw[thick] (\x,0) -- (\x,1.1);
+            \filldraw (\x,1.1) circle (1.5pt);
+        }
+        \draw[thick] (4.5,0) -- (4.5,2.5);
+        \filldraw (4.5,2.5) circle (1.5pt);
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+ 
+We can write the Grover operator $G$ as
+\[
+    \bigl(2\ketbra{\psi}{\psi} - I\bigr)\mathcal{O}_{f(x)}.
+\]
+ 
+\subsubsection*{Example: $N=4$, 2 qubit case}
+ 
+We have a list of 4 items to search through to find a particular marked item, the solution to some problem. This list can be mapped to the basis states of 2 qubits, $\{\ket{00}, \ket{01}, \ket{10}, \ket{11}\}$.
+ 
+\medskip
+ 
+Suppose that for some problem, the solution is recorded against $\ket{10}$. We want to show how Grover's Algorithm can be used to find this element.
+ 
+\begin{enumerate}
+    \item \textbf{Initial state} $\ket{0}^{\otimes 2} = \ket{0}\otimes\ket{0}$.
+ 
+    \item \textbf{Prepare a superposition of all possible basis states}, i.e.,
+    \[
+        \ket{\psi} = H^{\otimes 2}\bigl(\ket{0}^{\otimes 2}\bigr) = \tfrac{1}{2}\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr).
+    \]
+    \underline{NB} $\ket{10}$ is the state we are searching.
+ 
+    \item \textbf{Oracle.} $\ket{x_0} = \ket{10}$. Thus,
+    \[
+        \mathcal{O}_{f(x)} = I - 2\ketbra{x_0}{x_0} =
+        \begin{pmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&-1&0 \\ 0&0&0&1 \end{pmatrix}
+    \]
+\end{enumerate}
+ 
+ 
+ 
+\[
+    \mathcal{O}_{f(x)}\ket{\psi} =
+    \begin{pmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&-1&0 \\ 0&0&0&1 \end{pmatrix}
+    \cdot \frac{1}{2}\begin{pmatrix}1\\1\\1\\1\end{pmatrix}
+    = \frac{1}{2}\begin{pmatrix}1\\1\\-1\\1\end{pmatrix}
+\]
+ 
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{Apply $D$.}
+    \[
+        D \cdot \mathcal{O}_{f(x)}\ket{\psi} =
+        \begin{pmatrix}
+            -\tfrac{1}{2} & \tfrac{1}{2} & \tfrac{1}{2} & \tfrac{1}{2} \\
+            \tfrac{1}{2} & -\tfrac{1}{2} & \tfrac{1}{2} & \tfrac{1}{2} \\
+            \tfrac{1}{2} & \tfrac{1}{2} & -\tfrac{1}{2} & \tfrac{1}{2} \\
+            \tfrac{1}{2} & \tfrac{1}{2} & \tfrac{1}{2} & -\tfrac{1}{2}
+        \end{pmatrix}
+        \cdot \frac{1}{2}\begin{pmatrix}1\\1\\-1\\1\end{pmatrix}
+        = \frac{1}{4}\begin{pmatrix}0\\0\\4\\0\end{pmatrix}
+        = \begin{pmatrix}0\\0\\1\\0\end{pmatrix}
+    \]
+ 
+    \item \textbf{Measurement} of the state $D\cdot\mathcal{O}_{f(x)}\ket{\psi}$, i.e., $\ket{10}$ yields $10$ (in the computational basis), and so we have found the marked item!
+\end{enumerate}
+ 
+ 
+ 
+\subsection*{How and Why Does Grover's Algorithm Work?}
+ 
+Let $\ket{\mathcal{E}}$ be a linear combination of all states except for the marked state $\ket{x_0}$:
+\[
+    \ket{\mathcal{E}} = \frac{\sqrt{N}}{\sqrt{N-1}}\ket{\psi} - \frac{1}{\sqrt{N-1}}\ket{x_0} \tag{$*$}
+\]
+ 
+Writing $\ket{\psi}$ in terms of $\ket{\mathcal{E}}$:
+\[
+    \ket{\psi} = \frac{\sqrt{N-1}}{\sqrt{N}}\ket{\mathcal{E}} + \frac{1}{\sqrt{N}}\ket{x_0}. \tag{$\#$}
+\]
+ 
+The Oracle is a reflection about $\ket{\mathcal{E}}$ and
+\begin{align*}
+    \ket{\psi_1} = \mathcal{O}_{f(x)}\ket{\psi}
+    &= \frac{\sqrt{N-1}}{\sqrt{N}}\ket{\mathcal{E}} - \frac{1}{\sqrt{N}}\ket{x_0} \\[4pt]
+    &= \ket{\psi} - \frac{2}{\sqrt{N}}\ket{x_0} \quad \text{by } (*).
+\end{align*}
+ 
+Next we apply the diffusion operator to $\ket{\psi_1}$:
+\begin{align*}
+    \ket{\psi_2} = D\ket{\psi_1}
+    &= \bigl(2\ketbra{\psi}{\psi} - I\bigr)\ket{\psi_1} \\
+    &= 2\ket{\psi}\inner{\psi}{\psi} - \frac{4}{\sqrt{N}}\ket{\psi}\inner{\psi}{\psi_0} - \ket{\psi} + \frac{2}{\sqrt{N}}\ket{x_0} \\
+    &= \left(1 - \frac{4}{N}\right)\ket{\psi} + \frac{2}{\sqrt{N}}\ket{x_0} \\[6pt]
+    &= \left(1-\frac{4}{N}\right)\!\left(\frac{\sqrt{N-1}}{\sqrt{N}}\ket{\mathcal{E}} + \frac{1}{\sqrt{N}}\ket{x_0}\right) + \frac{2}{\sqrt{N}}\ket{x_0} \quad \text{by } (\#) \\[4pt]
+    &= \frac{(N-4)\sqrt{N-1}}{N\sqrt{N}}\,\ket{\mathcal{E}} + \frac{3N-4}{N\sqrt{N}}\,\ket{x_0}.
+\end{align*}
+ 
+ 
+ 
+At this point, we have the following:
+ 
+\medskip
+ 
+If $N=4$, i.e.\ $n=2$:
+\[
+    \ket{\psi_2} = \ket{x_0} \implies \text{we need just 1 iteration of Grover to obtain the solution.}
+\]
+ 
+If $N=8$, i.e.\ $n=3$:
+\[
+    \ket{\psi_2} = \frac{\sqrt{7}}{4\sqrt{2}}\,\ket{\mathcal{E}} + \frac{5}{4\sqrt{2}}\,\ket{x_0}
+    \implies \text{probability of obtaining } x_0 \text{ on measurement is } \left\|\frac{5}{4\sqrt{2}}\right\|^2 = 78\%.
+\]
+ 
+\textbf{Question:} How many iterations will yield $x_0$ with high probability?
+ 
+\medskip
+ 
+Let's consider this question.
+\begin{align*}
+    \inner{x_0}{\mathcal{E}}
+    &= \bra{x_0}\!\left(\frac{\sqrt{N}}{\sqrt{N-1}}\ket{\psi} - \frac{1}{\sqrt{N-1}}\ket{x_0}\right) \\
+    &= \frac{\sqrt{N}}{\sqrt{N-1}}\inner{x_0}{\psi} - \frac{1}{\sqrt{N-1}}\inner{x_0}{x_0} \\
+    &= \frac{1}{\sqrt{N-1}} - \frac{1}{\sqrt{N-1}} \\
+    &= 0,
+\end{align*}
+i.e.\ $\ket{x_0}$ and $\ket{\mathcal{E}}$ are orthogonal.
+ 
+ 
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+    \draw[->] (0,0) -- (0,1.3) node[above] {$\ket{x_0}$};
+    \draw[->] (0,0) -- (1.3,0) node[right] {$\ket{\mathcal{E}}$};
+    \draw[->, thick] (0,0) -- (1.1,0.3) node[right] {$\ket{\psi} = \sin\theta\,\ket{x_0}+ \cos\theta\,\ket{\mathcal{E}}$};
+    \draw (0.4,0) arc[start angle=0, end angle=15, radius=0.4] node[midway, right] {$\theta$};
+\end{tikzpicture}
+\end{center}
+ 
+Let's write the diffusion operator $2\ketbra{\psi}{\psi} - I$ in terms of cosine and sine:
+\begin{align*}
+    2\ketbra{\psi}{\psi} - I
+    &= \begin{pmatrix} 2\sin^2 \theta & 2\cos\theta\sin\theta \\ 2\cos\theta\sin\theta & 2\cos^2\theta \end{pmatrix}
+    - \begin{pmatrix}1&0\\0&1\end{pmatrix}
+\end{align*}
+ 
+Using $\sin 2\theta = 2\sin\theta\cos\theta$, $\sin^2\theta = \tfrac{1}{2}(1-\cos\theta)$ and $\cos^2 2\theta = \tfrac{1}{2}(1+\cos\theta)$, we have
+\[
+    2\ketbra{\psi}{\psi} - I =
+    \begin{pmatrix} -\cos 2\theta & \sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{pmatrix}.
+\]
+ 
+Thus, the Grover iteration $D\cdot\mathcal{O}_{f(x)} = \begin{pmatrix} -\cos 2\theta & \sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}$
+ 
+\medskip
+ 
+\underline{NB} 2 Reflections yield $\Longrightarrow$ a Rotation!
+\[
+    = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ -\sin 2\theta & \cos 2\theta \end{pmatrix}
+\]
+ 
+Applying, we have the Grover iteration to $\ket{\psi}$:
+\begin{align*}
+    D\cdot\mathcal{O}_{f(x)}\ket{\psi}
+    &= \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ -\sin 2\theta & \cos 2\theta \end{pmatrix}
+       \begin{pmatrix} \sin\theta \\ \cos\theta \end{pmatrix} \\[6pt]
+    &= \begin{pmatrix} \sin 3\theta \\ \cos 3\theta \end{pmatrix}
+    = \sin 3\theta\,\ket{x_0} + \cos 3\theta\,\ket{\mathcal{E}}.
+\end{align*}
+ 
+ 
+ 
+To predict the effect after $k$ iterations of Grover, we have
+\begin{align*}
+    G^k = \bigl(D\cdot\mathcal{O}_{f(x)}\bigr)^k
+    &= \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ -\sin 2\theta & \cos 2\theta \end{pmatrix}^k \\[6pt]
+    &= \begin{pmatrix} \cos 2k\theta & \sin 2k\theta \\ -\sin 2k\theta & \cos 2k\theta \end{pmatrix}
+\end{align*}
+ 
+and so
+\begin{align*}
+    G^k\ket{\psi}
+    &= G^k\bigl(\sin\theta\,\ket{x_0} + \cos\theta\,\ket{\mathcal{E}}\bigr) \\
+    &= \sin(2k+1)\theta\,\ket{x_0} + \cos(2k+1)\theta\,\ket{\mathcal{E}}.
+\end{align*}
+ 
+We want to find the smallest $k$ such that
+\[
+    \sin(2k+1)\theta \approx 1
+    \implies (2k+1)\theta \approx \frac{\pi}{2}.
+\]
+ 
+Using $\Theta = 1/\sqrt{N}$ as given, we have
+\begin{align*}
+    2k+1 &\approx \frac{\pi}{2\theta} \\
+    \implies k &\approx \left(\frac{\pi}{2\theta} - 1\right)\bigg/2 \\
+               &\approx \frac{\pi}{4\theta} - \frac{1}{2} \\
+               &\approx \frac{\pi}{4}\sqrt{N} - \frac{1}{2}.
+\end{align*}
+ 
+Thus $k \approx \mathcal{O}\!\left(\tfrac{\pi}{4}\sqrt{N}\right)$ trials/queries are needed to give a good probability of success.
+ 
+ 
+ 
+\subsection*{Grover Circuit}
+ 
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Wire positions
+    \def\wa{3.0}
+    \def\wb{2.2}
+    \def\wc{1.4}
+    \def\wd{0.0}  % last wire (CNOT target)
+ 
+    % Input wires + H gates
+    \foreach \y in {\wa, \wb, \wc} {
+        \draw (0,\y) -- (0.8,\y);
+        \draw (0.8,\y-0.3) rectangle (1.4,\y+0.3); \node at (.9,\y) {$H$};
+        \draw (1.4,\y) -- (2.2,\y);
+    }
+    \draw (0,\wd) -- (0.8,\wd);
+    \draw (0.8,\wd-0.3) rectangle (1.4,\wd+0.3); \node at (.9,\wd) {$H$};
+    \draw (1.4,\wd) -- (2.2,\wd);
+    \node[below] at (0.2, \wd-0.4) {};
+ 
+    % Oracle box
+    \draw (2.2,-0.5) rectangle (3.6, 3.5);
+    \node at (2.3, 1.7) {Oracle};
+ 
+    % After oracle
+    \foreach \y in {\wa, \wb, \wc, \wd} {
+        \draw (3.6,\y) -- (4.2,\y);
+    }
+ 
+    % X gates (first layer)
+    \foreach \y in {\wa, \wb, \wc, \wd} {
+        \draw (4.2,\y-0.3) rectangle (4.8,\y+0.3); \node at (4.3,\y) {$X$};
+        \draw (4.8,\y) -- (5.4,\y);
+    }
+ 
+    % Multi-controlled gate (dots on top 3 wires, CNOT target on bottom)
+    \foreach \y in {\wa, \wb, \wc} {
+        \filldraw (5.4,\y) circle (3pt);
+    }
+    \draw[thick] (5.4,\wd) circle (6pt);
+    \draw (5.4,\wd-0.2) -- (5.4,\wd+3.06);
+    \draw (5.4-0.06,\wd) -- (5.4+0.06,\wd);
+    \draw[thick] (5.4,\wd+0.06) -- (5.4,\wc);
+    \node at (5.7,.71) {$\vdots$};
+ 
+    % After controlled gate
+    \foreach \y in {\wa, \wb, \wc, \wd} {
+        \draw (5,\y) -- (6.1,\y);
+    }
+ 
+    % X gates (second layer)
+    \foreach \y in {\wa, \wb, \wc, \wd} {
+        \draw (6.1,\y-0.3) rectangle (6.7,\y+0.3); \node at (6.2,\y) {$X$};
+        \draw (6.7,\y) -- (7.3,\y);
+    }
+ 
+    % H gates (final)
+    \foreach \y in {\wa, \wb, \wc, \wd} {
+        \draw (7.3,\y-0.3) rectangle (7.9,\y+0.3); \node at (7.4,\y) {$H$};
+        \draw (7.9,\y) -- (8.5,\y);
+    }
+ 
+    % Dots between wires
+    \node at (0.5, 0.7) {$\vdots$};
+    \node at (3.0, 0.7) {};
+    \node at (6.4, 0.7) {$\vdots$};
+    \node at (7.6, 0.7) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+ 
+\textbf{Grover (Single Iteration):}
+\begin{itemize}
+        \item $2n$ Hadamards
+    \item 1 Oracle query
+    \item $C^{(n-1)}X$ gate that has complexity $\mathcal{O}(n^2)$
+\end{itemize}
+ 
+Overall complexity is then
+\[
+    \mathcal{O}\!\left(\sqrt{N} \cdot n^2\right) = \mathcal{O}\!\left(\sqrt{N} \cdot 2\log N\right) = \mathcal{O}\!\left(\sqrt{N}\log N\right).
+\]
+ \noindent\hspace{4cm}$\swarrow$\hspace{1.5cm}$\searrow$
+ 
+\noindent\hspace{2cm}\# of iterations \hspace{1.2cm}   cost per iteration
+ 
+\newpage
+\newpage 
+
+\section{\Large Shor's Algorithm}
+
+\subsection*{RSA Encryption}
+RSA (Rivest Shamir Adleman) is a classical data encryption method whose security is based on classical computing's inability to find the prime factors of very large numbers. RSA forms the basis for privacy in global financial systems, amongst others. To illustrate the scale of the prime factoring problem, in 2009, 12 researchers using 100s of classical computers required 2 years to factor a 768-bit number. Cracking RSA 2048 ($\approx$ 617 decimal digits) would require a compute time that is longer than the age of our universe.  
+
+The best classical algorithm for factoring is the general number field sieve algorithm, which still, however, scales exponentially in size. Shor's algorithm (Professor Peter Shor (1994)) is a quantum algorithm that finds the prime factors of a number in polynomial time. It is believed that there is no classical polynomial time algorithm for factoring.   
+
+Shor's algorithm is actually based on a classical algorithm by Arthur Miller from 1978. What Shor did was to take Miller's algorithm and put it into a quantum mechanical context. Miller's algorithm works as follows. To factor a number $N$ that has the form $N=p.q$,  where  $p,q$ are prime:  
+\begin{enumerate}
+    \item Choose a random number $a$.
+    \item Calculate $a^x \mod{N}$ for $x=0,1,2,\cdots.$
+    \item Determine the periodicity, $r$, of  $a^x \mod{N}$.
+    \item If $r$ is odd, start over. Otherwise, $r$ is even, and we have $$p = \gcd{(a^{r/2}-1, N)} \qquad   \textrm{while} \qquad q = \gcd{(a^{r/2}+1, N)}.$$  
+\end{enumerate}
+
+There are efficient algorithms for computing the $\gcd$. Therefore, the factoring problem reduces to efficiently finding the period of the function in question. But, what does this actually mean? Consider a   function $f$ with values such that 
+$$f(x)=f(x+r)=f(x+2r)=\cdots=f(x+kr),$$
+where $k$ is an integer. The function is said to have period $r$ because the function values repeats after a period of time. Classically, finding $r$ is very difficult. In fact, for period $r$, it takes $O(\sqrt{r})$ attempts to find two values of $x$ such that $f(x)$ repeats. %For this reason, the problem is known as the \textit{birthday problem} or the \textit{birthday paradox}. 
+To see the scale of the problem, $r$ might be a 617-digit number used for RSA encryption, that is $r \approx  10^{617}$. We would then have to test on average $\sqrt{r} \approx 10^{309}$ inputs to a function  to find its period $r$. 
+
+Example: Take  the function $f(x) = a^x \mod N$. To
+determine $r$, we find the period of this
+function
+\begin{center}
+\setlength{\tabcolsep}{0.18cm}
+%\newcolumntype{g}{>{\columncolor{Gray!50!white}}c}
+%\newcolumntype{y}{>{\columncolor{yellow!50!white}}c}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    $x$ &1&2&3&$\dots$&$r$&$r+1$&$r+2$\\
+    \hline
+    $f(x)$ &$a$&$a^2$&$a^3$&\dots&1&$a$&$a^2$\\
+    \hline
+    \end{tabular}.
+\end{center}
+%The QFT applied to $f(x)$ will have peaks at
+%$r$, $2r$, $3r$, etc.
+For $f(x) = 2^x \mod 9$, we have 
+\begin{center}
+\setlength{\tabcolsep}{0.18cm}
+%\newcolumntype{g}{>{\columncolor{Gray!50!white}}c}
+%\newcolumntype{y}{>{\columncolor{yellow!50!white}}c}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    $x$ &1&2&3&4&5&6&7&8&9\\
+    \hline
+    $2^x$ &2&4&8&16&32&64&128&256&512\\
+    \hline
+    $2^x \mod  9$ &2&4&8&7&5&1&2&4&8\\
+    \hline
+    \end{tabular}
+\end{center}
+The period is $r=6$.  For $f(x) = 3^x \mod 10$, we have 
+\begin{center}
+\setlength{\tabcolsep}{0.18cm}
+%\newcolumntype{g}{>{\columncolor{Gray!50!white}}c}
+%\newcolumntype{y}{>{\columncolor{yellow!50!white}}c}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    $x$ &1&2&3&4&5&6&7\\
+    \hline
+    $3^x$ &3&9&27&81&243&729&2187\\
+    \hline
+    $3^x \mod  10$ &3&9&7&1&3&9&7\\
+    \hline
+    \end{tabular}
+\end{center}
+The period is $r=4$.
+
+
+
+
+
+
+
+Shor's algorithm is based on the fact that a quantum computer can find the period of a function more efficiently than a classical computer by using quantum parallelism. To do this, Shor's algorithm engages the quantum Fourier transform (QFT)  
+  to find the
+periodicity of a particular integer function. The resulting  
+periodicity is then used (in a classical
+algorithm) to find a factor for $N$. In that
+sense, the factoring process is a hybrid of
+classical and quantum operations. The
+quantum part of the algorithm (period
+finding) is where the improvement is made
+(as we shall see later, from exponential to polynomial time).  
+
+\subsection*{\Large Discrete Fourier Transform}
+
+The discrete Fourier transform (DFT) is a version of the Fourier transform and works for discrete data $x_j$: 
+
+$$DFT: \qquad y_k = \frac{1}{\sqrt{N}}\sum_{j=0}^{N-1}{x_je^{2\pi ijk/N}},$$ 
+where $k = 0,\cdots,N-1$.  $\omega = e^{2\pi i/N} = \cos (2\pi/N) + i\sin (2\pi/N)$. $\omega$ is called
+an $N$th.\ root of unity, since $\omega^N = 1$.
+
+Examples. For $x_0 = 1$ and $x_1 = 3$, and $N = 2$, we have 
+$$y_0 = \frac{1}{\sqrt{2}}\sum_{j=0}^{N-1}{x_je^{2\pi ij.0/2}} = \frac{1}{\sqrt{2}}(1+3) = \frac{4}{\sqrt{2}}.$$
+$$y_1 = \frac{1}{\sqrt{2}}\sum_{j=0}^{N-1}{x_je^{2\pi ij.1/2}} = \frac{1}{\sqrt{2}}(1+3e^{\pi i}) = \frac{-2}{\sqrt{2}}.$$
+Thus, the DFT is easy to calculate.
+
+\subsection*{Quantum   Fourier Transform (QFT)}
+
+In the QFT, we do a DFT on the amplitudes of a quantum state. 
+$$\q{\psi} = \sum_{j=0}^{N-1}{\alpha_j\q{j}} = \left(
+                \begin{array}{c}
+                  \alpha_0 \\
+                   \alpha_1 \\
+                   \vdots\\
+                    \alpha_{N-1}
+                \end{array}
+              \right) \longmapsto \sum_{j=0}^{N-1}{\beta_k\q{k}} = \left(
+                \begin{array}{c}
+                  \beta_0 \\
+                   \beta_1 \\
+                   \vdots\\
+                    \beta_{N-1}
+                \end{array}
+              \right) = \q{\psi'}$$
+
+where $$\beta_k = \frac{1}{\sqrt{N}}\sum_{j=0}^{N-1}{\alpha_je^{2\pi ijk/N}}.$$
+
+Example. Let $\q{\psi} = \alpha_0\q{0}+\alpha_1\q{1}+\alpha_2\q{2}+\alpha_3\q{3}$ (and thus $N=4$). For $k=0,\cdots,3$, 
+\noindent $$\beta_k = \frac{1}{2}\sum_{j=0}^{3}{\alpha_je^{2\pi ijk/4}},$$
+which yields 
+$$\beta_0 = \frac{1}{2}(\alpha_0 +\alpha_1 +\alpha_2 +\alpha_3)$$
+$$\beta_1 = \frac{1}{2}\sum_{j=0}^{3}{\alpha_je^{\pi ij.1/2}} =  \frac{1}{2}(\alpha_0 +\alpha_1e^{\pi i/2} +\alpha_2e^{\pi i} +\alpha_3e^{3\pi i/2})=\frac{1}{2}(\alpha_0 +\alpha_1 i -\alpha_2 -\alpha_3 i)$$
+$$\beta_2 = \frac{1}{2}\sum_{j=0}^{3}{\alpha_je^{\pi ij}} =  \frac{1}{2}(\alpha_0 +\alpha_1e^{\pi i} +\alpha_2e^{\pi i} +\alpha_3e^{3\pi i})=\frac{1}{2}(\alpha_0 -\alpha_1  +\alpha_2 -\alpha_3)$$
+$$\beta_3 = \frac{1}{2}\sum_{j=0}^{3}{\alpha_je^{3\pi ij/2}} =  \frac{1}{2}(\alpha_0 +\alpha_1e^{3\pi i/2} +\alpha_2e^{3\pi i} +\alpha_3e^{9\pi i/2})=\frac{1}{2}(\alpha_0 -\alpha_1 i -\alpha_2 +\alpha_3 i).$$
+
+We can summarise this calculation in matrix form; for $N$=4, the QFT is
+$$ QFT = \frac{1}{\sqrt{4}}\left(
+                            \begin{array}{cccc}
+                              1 & 1 & 1 & 1 \\
+                              1 & i & -1 & -i \\
+                              1& -1 & 1 & -1 \\
+                              1 & -i & -1 & i\\
+                            \end{array}
+                          \right).\
+$$
+
+
+Generalising the process, the QFT on $n$-qubits ($N=2^n$) is
+$\frac{1}{\sqrt{N}}
+\sum_{j,k = 0}^{N-1}\omega^{jk}
+\q{j}\qq{k}$, which in matrix form is 
+$$QFT = \frac{1}{\sqrt{N}}\left(
+                            \begin{array}{cccccc}
+                              1 & 1 & 1 & 1& \cdots & 1  \\
+                              1 & \omega & \omega^2 & \omega^3&\cdots & \omega^{N-1}  \\
+                                1 & \omega^2 & \omega^4 & \omega^6&\cdots & \omega^{2(N-1)}  \\
+                              \vdots&   &  &   &   &   \\
+                              1 & \omega^{N-1} & \omega^{2(N-1)} & \omega^{3(N-1)}&\cdots & \omega^{(N-1))(N-1)} \\
+                            \end{array}
+                          \right),$$
+                          where $\omega = e^{2\pi i /N}.$
+                          
+                          
+                          For $N=2$, the QFT is the Hadamard matrix.  
+ 
+\begin{equation}\label{four1}
+QFT_3 =
+\frac{1}{\sqrt{3}}
+\begin{pmatrix}
+1 & 1 & 1\\
+1 & \omega & \omega^2\\
+1 & \omega^2 & \omega
+\end{pmatrix}
+\qquad
+QFT_4 =
+\frac{1}{2}
+\begin{pmatrix}
+ 1 & 1 & 1 & 1 \\
+                              1 & i & -1 & -i \\
+                              1& -1 & 1 & -1 \\
+                              1 & -i & -1 & i\\
+\end{pmatrix}
+\end{equation}
+In the case of $N=4$, we used  $\omega = e^{2\pi i /4} = i$, $\omega^2 = e^{2.2\pi i /4} = -1$, $\omega^3 = e^{2.3\pi i /4} = -i$ and $\omega^4 = e^{4.2\pi i /4} = 1.$
+$QFT$ has the following properties:
+\begin{itemize}
+\item It is Hermitian 
+\item
+The magnitude of each complex number in the matrix is identical (and equal to
+$1/\sqrt{N}$).
+\item
+The columns form an orthonormal set of vectors (as do the rows).
+\end{itemize}
+\newpage
+\subsection*{\Large Shor's Algorithm for factoring composite integers.}
+Shor's algorithm use the QFT to factor $N.$
+
+\begin{enumerate}
+    %  \item Pick a number $q$ such that 
+    % $$N^2 \leq q < 2N^2.$$
+    \item Pick a random integer $a$ that is coprime to $N$.
+    \item Initialise a pair of quantum registers to: 
+    $$\q{\psi_0} = \q{0}\q{1}.$$
+    \item Apply a Hadamard gate to each qubit in the first register, that is:
+    \begin{eqnarray}
+      \q{\psi_1} &=& H^{\otimes n}\q{0}\otimes \I\q{1} \nonumber\\
+      &=& \frac{1}{\sqrt{N}} \sum^{N-1}_{j=0}{\q{j}\q{1}}. 
+    \end{eqnarray}
+\item Apply $U_a : \q{j}\q{1} \mapsto \q{j}\q{a^j \mod{N}} $
+\begin{eqnarray}
+      \q{\psi_2} &=& U_a \q{\psi_1} \nonumber\\
+      &=& \frac{1}{\sqrt{N}} \sum^{N-1}_{j=0}{\q{j}\q{a^j \mod{N}}}. 
+    \end{eqnarray}
+    \item Measure the second register, which projects itself into  a particular integer value, for example, $\q{a^{j_0} \mod{N}}$. This then projects the first register into a superposition of those values of $\q{j}$ such that  
+    $$\q{a^j \mod{N}} = \q{a^{j_0} \mod{N}}.$$
+    The values for $j$ for which this happens are separated by an integer value of the period $r$, and these values take the value $\q{j_0 +kr}$.
+    $$\q{\psi_3} = \frac{1}{\sqrt{N/r}} \sum^{N/r-1}_{k=0}{\q{j_0 +kr}}\q{a^{j_0} \mod{N}}.$$
+    \item Apply $DFT^{-1}$ to the first register.  Recall the action of the QFT : 
+    $$\q{j_0 +kr} \xRightarrow{{DFT^{-1}}}  \frac{1}{\sqrt{N}}\sum_{l=0}^{N-1}{e^{-2\pi i l (j_0+kr)/N}\q{l}}. $$
+    \begin{eqnarray}
+        \q{\psi_4} &=& (DFT^{-1} \otimes \I)\q{\psi_3} \nonumber\\ 
+        &=& \frac{1}{\sqrt{N/r}}\left(\sum_{k=0}^{N/r-1}{}\left(\frac{1}{\sqrt{N}}\sum_{l=0}^{N-1}{e^{-2\pi i l (j_0+kr)/N}\q{l}}\right)\right)\q{a^{j_0} \mod{N}} \nonumber\\
+         &=& \frac{1}{\sqrt{r}}\left(\sum_{l=0}^{N-1}{}\left(\frac{1}{{N/r}}\sum_{k=0}^{N/r-1}{e^{-2\pi i l k/N/r}}\right)e^{-2\pi i l j_0/N}\q{l}\right)\q{a^{j_0} \mod{N}}. \nonumber 
+    \end{eqnarray}
+Now, $$\frac{1}{{N/r}}\sum_{k=0}^{N/r-1}{e^{-2\pi i l k/N/r}} = \left\{
+  \begin{array}{ll}
+    1, & \hbox{when $l = l'N/r$;} \\
+   0, & \hbox{otherwise.}
+  \end{array}
+\right.$$
+   Using this, we have $$\q{\psi_4} = \frac{1}{\sqrt{r}}\sum_{l'=0}^{r-1}{}e^{-2\pi i l' j_0}\q{\frac{l'N}{r}} \q{a^{j_0} \mod{N}}.$$
+   \item Measure the first register. This samples the $QFT^{-1}$ held in the first register so that we obtain the result $$\frac{l'N}{r} $$
+   for some $l' = 0,\cdots,r-1.$ Since $\frac{l'N}{r} = C$ is an integer and $N$ is known, we write $C/N$ in lowest terms which yields $l'/r$ from which we obtain $r$.
+   \item Compute $\gcd{(a^{r/2} \pm 1, N)}$ for the factors of $N.$
+   \end{enumerate}
+
+Example. Factoring 15. 
+
+Let $N = 15$ and let $a=13$. The second register holds the values of $a^j\mod 15$ which generates the sequence $1,13,4,7,1,\cdots$. We have 
+
+\begin{picture}(0,120)(0,0)
+\put(0,-80){\includegraphics[width=13cm, angle=0]{capture1.png}}
+\end{picture}\\ 
+ \vskip8em
+
+
+\begin{picture}(0,120)(0,0)
+\put(0,-120){\includegraphics[width=13cm, angle=0]{capture2.png}}
+\end{picture}
+\vskip8em
+
+\begin{picture}(0,120)(0,0)
+\put(0,-120){\includegraphics[width=13cm, angle=0]{capture2.png}}
+\end{picture}
+\\\\\vskip8em
+\begin{picture}(0,120)(0,0)
+\put(0,-120){\includegraphics[width=13cm, angle=0]{capture3.png}}
+\end{picture}\vskip8em
+
+\begin{picture}(0,120)(0,0)
+\put(0,-120){\includegraphics[width=13cm, angle=0]{capture4.png}}
+\end{picture}\\\\\vskip8em
+
+\begin{picture}(0,120)(0,0)
+\put(0,-120){\includegraphics[width=13cm, angle=0]{capture5.png}}
+\end{picture}\vskip8em
+
+\begin{picture}(0,120)(0,0)
+\put(0,-120){\includegraphics[width=13cm, angle=0]{capture6.png}}
+\end{picture}\vskip8em 
+
+
+%Samples of the inverse quantum Fourier transform yield $128,64,0,192,\cdots.$ These numbers can then be used to produce the value of $r$. 
+
+\begin{picture}(0,120)(0,0)
+\put(0,-80){\includegraphics[width=13cm, angle=0]{capture7.png}}
+\end{picture}
+\vskip8em 
+
+ \subsection*{\Large The QFT Circuit}
+   The circuit make regular use of controlled rotations; in particular, the Controlled-$R_k$ where 
+   $$R_k := \left(
+                            \begin{array}{cc}
+                              1 & 0   \\
+                              0 & e^{2\pi i /2^k}   \\
+                                                          \end{array}
+                          \right).\ $$
+The   Controlled-$R_k$ is then given as $$ \left(
+                            \begin{array}{cccc}
+                              1 & 0 & 0& 0 \\
+                              0 & 1 & 0 & 0 \\
+                              0& 0& 1 &0\\
+                              0 &0& 0 &  e^{2\pi i /2^k}   \\
+                                                 \\
+                            \end{array}
+                          \right) =   \begin{picture}(0,20)(0,0)
+\put(20,-20){\includegraphics[width=2cm, angle=0]{QFT R_k.PNG}}
+\end{picture}
+$$  
+
+
+We can implement this controlled rotation with 4 gates, using
+\begin{equation*}
+F_4\ket{\alpha\beta}
+=
+(SWAP)(I\otimes H)(CP_{\pi/2}(2,1))(H\otimes I)
+\ket{\alpha\beta}
+\end{equation*}
+where $SWAP$ swaps the two qubits, while
+$CP_\phi(j,k)$ is a CONTROL-phase gate,
+with control $j$ and target $k$ and
+phase $e^{i\phi}$.
+
+ 
+
+The two-qubit QFT is 
+
+\begin{picture}(0,120)(0,0)
+\put(-20,10){\includegraphics[width=10cm, angle=0]{QFT 2qubit R_k.PNG}}
+\end{picture}
+  
+ and the multiple-qubit $QFT$ is 
+ 
+\begin{picture}(0,220)(0,0)
+\put(-20,10){\includegraphics[width=20cm, angle=0]{QFTn.PNG}}
+\end{picture}
+
+\subsection*{QFT complexity}
+The classical DFT requires $O(N^2)$, or $O(2^{2n})$, bitwise operations, which is exponential in $n$. The requirement for a QFT implementation can be determined be counting the number of gates in the circuit description: \\
+
+1st row: 1 Hadamard gate and $n-1$ rotation gates $\longmapsto n$ gates
+
+2nd row: 1 Hadamard gate and $n-2$ rotation gates $\longmapsto n-1$ gates
+
+$\vdots$
+
+$n$th row: 1 Hadamard gate   $\longmapsto  1$ gate \\
+
+
+\noindent Therefore, the gate count is $\sum^{k=1}_{n}{k} = \frac{n(n+1)}{2} \equiv O(n^2).$ Since $O(n^2)$ is polynomial in $n$, it follows that the QFT is exponentially faster that the DFT. 
+
+ 
+\newpage  
+
+
+
+\end{document}

@@ -1,0 +1,6 @@
+jupyter-book<2
+nbconvert>=7
+ipykernel
+numpy
+matplotlib
+jupyterlab

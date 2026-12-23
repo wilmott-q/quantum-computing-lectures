@@ -1,0 +1,36 @@
+/* Colours and sizes for the slides: change these to restyle every deck. */
+:root { --accent: #1f5f99; --ink: #2b303a; --paper: #fbfaf7; --size: 30px; }
+html, body, body.jp-Notebook { background: var(--paper); margin: 0; padding: 0; height: 100%; overflow: hidden; }
+main { height: 100%; }
+.reveal { font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides section { box-sizing: border-box !important; padding: 16px 50px !important; font-size: var(--size); line-height: 1.45; }
+.reveal .jp-Cell, .reveal .jp-Cell-inputWrapper, .reveal .jp-Cell-outputWrapper { padding: 0; margin: 0; overflow: visible; }
+.reveal .jp-InputPrompt, .reveal .jp-OutputPrompt, .reveal .jp-Collapser, .reveal .anchor-link { display: none; }
+.reveal .jp-RenderedHTMLCommon { font: inherit; color: inherit; padding: 0; max-width: none; }
+.reveal .jp-RenderedHTMLCommon :is(p, ul, ol) { margin: 0 0 .7em; }
+.reveal .jp-RenderedHTMLCommon li { margin-bottom: .45em; }
+.reveal .jp-RenderedHTMLCommon h1 { font-size: 64px; color: var(--accent); margin: 180px 0 .3em; text-align: center; font-weight: 600; }
+.reveal .jp-RenderedHTMLCommon h1 ~ p { text-align: center; }
+.reveal .byline { color: #636a76; }
+.reveal .jp-RenderedHTMLCommon h2 { font-size: 44px; color: var(--accent); margin: 0 0 .6em; font-weight: 600; }
+.reveal .box { background: #fff; border: 1px solid #d9dde3; border-radius: 8px; padding: 22px 28px 10px; margin-bottom: 26px; }
+.reveal .box.thm { background: #eef4fa; border-color: #c3d6e8; }
+.reveal .jp-InputArea-editor { background: #f2f3f5; border: 0; border-radius: 6px; padding: 8px 14px; }
+.reveal .highlight { margin: 0; }
+.reveal .highlight pre, .reveal .jp-RenderedText pre { font-size: 19.5px; line-height: 1.35; margin: 0; }
+.reveal .jp-RenderedText { padding: 14px; }
+.reveal .jp-RenderedImage { text-align: center; }
+.reveal .jp-RenderedImage img { width: auto; max-width: 100%; max-height: 430px; height: auto; background: none !important; }
+.reveal .slide-number { background: none; color: #636a76; font-size: 16px; left: 14px; right: auto; }
+.reveal .controls, .reveal .progress { color: var(--accent); }
+.highlight .k, .highlight .kn, .highlight .ow { color: #7a3e9d; }
+.highlight :is(.s1, .s2, .sa, .sd, .si, .se) { color: #2f6f3e; }
+.highlight :is(.mi, .mf) { color: #a04a12; }
+.highlight :is(.nf, .nb) { color: var(--accent); }
+.highlight :is(.c1) { color: #636a76; }
+.reveal img.figure { display: block; margin: 12px auto !important; max-width: 100%; height: auto; background: none; mix-blend-mode: multiply; }
+.reveal .jp-RenderedHTMLCommon table { font-size: 25px; margin: 10px auto 18px; border-collapse: collapse; }
+.reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
+.reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
+.reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }

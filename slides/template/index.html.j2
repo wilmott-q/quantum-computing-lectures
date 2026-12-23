@@ -1,0 +1,29 @@
+{%- extends 'reveal/index.html.j2' -%}
+{# Everything is written into the page, so each deck is one file that works offline. #}
+{%- block header -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ nb.metadata.get('title', resources['metadata']['name']) | escape_html }}</title>
+{{ resources.include_css('reveal.css') }}
+{{ resources.include_css("static/index.css") }}
+{{ resources.include_css("static/theme-light.css") }}
+{{ resources.include_css('lecture.css') }}
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true},
+  svg: {fontCache: 'local'}, options: {enableMenu: false}
+};
+</script>
+{{ resources.include_js('tex-svg.js') }}
+</head>
+{%- endblock header -%}
+{%- block footer_js -%}
+{{ resources.include_js('reveal.js') }}
+{{ resources.include_js('notes.js') }}
+<script>
+Reveal.initialize({width: 1280, height: 720, margin: 0.04, center: false, hash: true,
+  slideNumber: 'c/t', transition: 'fade', plugins: [RevealNotes]});
+</script>
+{%- endblock footer_js -%}

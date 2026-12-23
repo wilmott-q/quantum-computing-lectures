@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 11: BB84 Hack &#8212; Quantum Computing &amp; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7f86c08d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notes/08-bb84-hack';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Lecture 12: Quantum Algorithms" href="09-quantum-algorithms.html" />
+    <link rel="prev" title="Lecture 10: Quantum Cryptography — setting the scene!" href="07-quantum-cryptography.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Quantum Computing & Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Quantum Computing & Cryptography (MATH44021)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-mathematical-overview.html">Lectures 1 and 2: A mathematical overview of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-quantum-mechanics.html">Lectures 3 and 4: Basic concepts of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-quantum-computing.html">Lectures 5 and 6: Quantum Computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-no-cloning.html">Lecture 7: The No-Cloning Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-teleportation.html">Lecture 8: Teleportation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-superdense-coding.html">Lecture 9: Superdense Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-quantum-cryptography.html">Lecture 10: Quantum Cryptography — setting the scene!</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 11: BB84 Hack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-quantum-algorithms.html">Lecture 12: Quantum Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-bloch-sphere-1.html">Lecture 13: Deriving the Bloch Sphere Representation of a Qubit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bloch-sphere-2.html">Lecture 14: Bloch Sphere II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-schrodinger-equation.html">Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-grover.html">Lectures 16 and 17: Grover’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-shor.html">Shor’s Algorithm</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notes/08-bb84-hack.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 11: BB84 Hack</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-11-bb84-hack">
+<h1>Lecture 11: BB84 Hack<a class="headerlink" href="#lecture-11-bb84-hack" title="Link to this heading">#</a></h1>
+<p><img alt="Alice, Bob and Eve, with the quantum and classical channels" src="../_images/bb84-channels.png" /></p>
+<p>Recall, Alice and Bob are connected by two public channels: a quantum channel and a classical channel. The quantum channel allows Alice to send a sequence of single qubits to Bob (encoded in the polarisation states of individual photons). Both channels can be observed by an eavesdropper Eve.</p>
+<p>Recall further, to begin the process of establishing a secret private key, Alice generates a random sequence of classical bit values. Alice then randomly encodes each bit of this sequence in the polarisation of a photon by randomly choosing for each bit one of two agreed-upon bases (the Rectilinear and Diagonal bases). Alice sends the sequence of photons to Bob through the quantum channel. Bob measures the state of each photon he receives by randomly picking either basis.</p>
+<p>Over the classical channel, Alice and Bob check that Bob received a photon for every one Alice had sent. Then they tell each other the bases they used for encoding and decoding (measurement) each qubit. When the choice of bases agree, Bob’s measured bit value agrees with the bit value of Alice. When they chose different bases, the chance that Bob’s bit matches Alice’s is only 50%. Alice and Bob discard all the bits on which their choice of bases differed. An average of 50% of all bits transmitted remain. Next Alice and Bob compare about half the remaining bits to check that no eavesdropping has occurred. These bits will also be discarded, and the remaining bits (<span class="math notranslate nohighlight">\(\frac{1}{4}\)</span> of the original string) will be used as a secret key.</p>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Alice’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0 <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Alice’s basis</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>R <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Bob’s basis</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Bob’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>0 <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math notranslate nohighlight">\(? = 0\)</span> or <span class="math notranslate nohighlight">\(1\)</span> with 50%. Alice and Bob will use a subset of <span class="math notranslate nohighlight">\(0\ 1\ 1\ 0\ 0\ \cdots\)</span> to check security and generate a secret key.</p>
+<p>We describe one sort of attack that Eve can make and how aspects of BB84 can guard against it.</p>
+<p>To gain information, Eve must intercept the photons transmitted by Alice through the quantum channel. Since Alice has not yet told Bob her sequence of bases, Eve does not know in which basis to measure each bit. If she randomly measures the bits, she will measure using the wrong basis half of the time. When she uses the wrong basis to measure, the measurement changes the polarisation of the photon before it is re-sent to Bob. This change in polarisation means that even if Bob measures in the same basis as Alice used to encode, he will get the correct bit value only half the time.</p>
+<p>Overall, for each of the qubits Alice and Bob retain, if the qubit was measured by Eve before she sent it to Bob, there will be a 25% chance Bob measures a different bit value than the one Alice sent. Thus, this attack on the quantum channel is bound to introduce a high error rate that Alice and Bob can detect by comparing a sufficient number of bits over the classical channel. So, not only is it likely that 25% of Eve’s version of the key is incorrect, but the fact that someone is eavesdropping can be detected by Alice and Bob.</p>
+</section>
+<section id="id1">
+<h2>Example<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Suppose Eve eavesdrops on Alice’s and Bob’s communication. She might find the following.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+<th class="head text-center"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Alice’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0 <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Alice’s basis</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>R <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Eve’s basis</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Eve’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>? <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Bob’s basis</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>D</p></td>
+<td class="text-center"><p>R <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Bob’s bit</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p>? <span class="math notranslate nohighlight">\(\cdots\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>NB</strong> The 5th and 12th bits that Bob obtains may not be the correct ones, even though he and Alice employ the same basis. Should they look and inspect these bits, they would realise an eavesdropper was lurking.</p>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>What Eve does to the error rate.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">100_000</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">prepared</span><span class="p">,</span> <span class="n">measured</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Same basis: the bit is read correctly. Different basis: the result is random."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">prepared</span> <span class="o">==</span> <span class="n">measured</span><span class="p">,</span> <span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bits</span><span class="p">)))</span>
+
+<span class="n">alice_bits</span><span class="p">,</span> <span class="n">alice_basis</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">bob_basis</span><span class="p">,</span> <span class="n">eve_basis</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">keep</span> <span class="o">=</span> <span class="n">alice_basis</span> <span class="o">==</span> <span class="n">bob_basis</span>
+
+<span class="n">bob</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">alice_bits</span><span class="p">,</span> <span class="n">alice_basis</span><span class="p">,</span> <span class="n">bob_basis</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"error rate without Eve:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bob</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">!=</span> <span class="n">alice_bits</span><span class="p">[</span><span class="n">keep</span><span class="p">]))</span>
+
+<span class="n">eve</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">alice_bits</span><span class="p">,</span> <span class="n">alice_basis</span><span class="p">,</span> <span class="n">eve_basis</span><span class="p">)</span>        <span class="c1"># Eve intercepts...</span>
+<span class="n">bob</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">eve</span><span class="p">,</span> <span class="n">eve_basis</span><span class="p">,</span> <span class="n">bob_basis</span><span class="p">)</span>                 <span class="c1"># ...and re-sends in her basis</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"error rate with Eve:   "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bob</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">!=</span> <span class="n">alice_bits</span><span class="p">[</span><span class="n">keep</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>error rate without Eve: 0.0
+error rate with Eve:    0.25230622730969904
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notes"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="07-quantum-cryptography.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 10: Quantum Cryptography — setting the scene!</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="09-quantum-algorithms.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lecture 12: Quantum Algorithms</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

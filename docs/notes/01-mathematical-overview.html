@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lectures 1 and 2: A mathematical overview of quantum mechanics &#8212; Quantum Computing &amp; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7f86c08d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notes/01-mathematical-overview';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Lectures 3 and 4: Basic concepts of quantum mechanics" href="02-quantum-mechanics.html" />
+    <link rel="prev" title="Quantum Computing &amp; Cryptography (MATH44021)" href="../intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Quantum Computing & Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Quantum Computing & Cryptography (MATH44021)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lectures 1 and 2: A mathematical overview of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-quantum-mechanics.html">Lectures 3 and 4: Basic concepts of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-quantum-computing.html">Lectures 5 and 6: Quantum Computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-no-cloning.html">Lecture 7: The No-Cloning Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-teleportation.html">Lecture 8: Teleportation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-superdense-coding.html">Lecture 9: Superdense Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-quantum-cryptography.html">Lecture 10: Quantum Cryptography — setting the scene!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bb84-hack.html">Lecture 11: BB84 Hack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-quantum-algorithms.html">Lecture 12: Quantum Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-bloch-sphere-1.html">Lecture 13: Deriving the Bloch Sphere Representation of a Qubit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bloch-sphere-2.html">Lecture 14: Bloch Sphere II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-schrodinger-equation.html">Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-grover.html">Lectures 16 and 17: Grover’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-shor.html">Shor’s Algorithm</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notes/01-mathematical-overview.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lectures 1 and 2: A mathematical overview of quantum mechanics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basics-of-vectors-and-matrices">Basics of vectors and matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-dependence-and-independence-of-vectors">Linear dependence and independence of vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-vector-spaces">Dual Vector Spaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basis-completeness-and-projectors">Basis, Completeness and Projectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-operators-matrices">Linear Operators &amp; Matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-product">Tensor Product</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lectures-1-and-2-a-mathematical-overview-of-quantum-mechanics">
+<h1>Lectures 1 and 2: A mathematical overview of quantum mechanics<a class="headerlink" href="#lectures-1-and-2-a-mathematical-overview-of-quantum-mechanics" title="Link to this heading">#</a></h1>
+<section id="basics-of-vectors-and-matrices">
+<h2>Basics of vectors and matrices<a class="headerlink" href="#basics-of-vectors-and-matrices" title="Link to this heading">#</a></h2>
+<p>The set of natural numbers <span class="math notranslate nohighlight">\(\{1,2,3,\dots\}\)</span> is denoted by <span class="math notranslate nohighlight">\(\mathbb{N}\)</span>. The set of integers</p>
+<div class="math notranslate nohighlight">
+\[
+\{\dots,-2,-1,0,1,2,\dots\}
+\]</div>
+<p>is denoted by <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>. <span class="math notranslate nohighlight">\(\mathbb{Q}\)</span> denotes the set of rational numbers. Finally, <span class="math notranslate nohighlight">\(\mathbb{R}\)</span> and <span class="math notranslate nohighlight">\(\mathbb{C}\)</span> denote the sets of real and complex numbers, respectively. Observe that <span class="math notranslate nohighlight">\(\mathbb{N}\subset \mathbb{Z}\subset \mathbb{Q}\subset \mathbb{R}\subset \mathbb{C}\)</span>.</p>
+<p>The vector spaces encountered in physics are mostly real and complex. Classical mechanics and electrodynamics are formulated in real vector spaces, while quantum mechanics (and hence these lectures) is founded on complex vector spaces. In this lecture, we briefly summarise vector spaces and matrices (linear maps), taking applications to quantum mechanics into account.</p>
+<p>A <em>vector space</em> is a set where the addition of two vectors and multiplication by an element (from e.g. <span class="math notranslate nohighlight">\(\mathbb{R}\)</span> or <span class="math notranslate nohighlight">\(\mathbb{C}\)</span>), a scalar, are defined. It is assumed that the reader is familiar with the definition of various properties of a vector space. In these lectures, we will be concerned mostly with vector spaces over the complex numbers, that is complex vector spaces, which are denoted <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span>.</p>
+<p>An element of <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span> will be denoted by <span class="math notranslate nohighlight">\(\vert x\rangle\)</span>, instead of the more familiar <span class="math notranslate nohighlight">\(\vec{x}\)</span> or <span class="math notranslate nohighlight">\(\tilde{x}\)</span>, which you may have encountered in other modules. <span class="math notranslate nohighlight">\(\vert x\rangle \in \mathbb{C}^n\)</span> is expressed as a column of <span class="math notranslate nohighlight">\(n\)</span> complex numbers <span class="math notranslate nohighlight">\(x_i\)</span> (<span class="math notranslate nohighlight">\(1\leq i \leq n\)</span>) as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert x\rangle := \begin{pmatrix}x_1 \\
+\vdots \\
+x_n\end{pmatrix}, \qquad x_i \in \mathbb{C}.
+\end{split}\]</div>
+<p>The integer <span class="math notranslate nohighlight">\(n\in\mathbb{N}\)</span> is called the dimension of the vector space.</p>
+<p>An element <span class="math notranslate nohighlight">\(\vert x\rangle \in \mathbb{C}^n\)</span> is also called a <em>ket vector</em>, or simply a ket. For <span class="math notranslate nohighlight">\(\vert x\rangle, \vert y\rangle \in \mathbb{C}^n\)</span>, and <span class="math notranslate nohighlight">\(\alpha \in \mathbb{C}\)</span>, vector addition and scalar multiplication are defined in the usual way;</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert x\rangle = \begin{pmatrix}x_1 \\
+x_2\\
+\vdots \\
+x_n\end{pmatrix}, \ \vert y\rangle = \begin{pmatrix}y_1 \\
+y_2\\
+\vdots \\
+y_n\end{pmatrix} \Longrightarrow \vert x+y\rangle = \begin{pmatrix}x_1+y_1 \\
+x_2+y_2\\
+\vdots \\
+x_n+y_n\end{pmatrix}, \ {\textrm{and}} \ \alpha\vert x\rangle = \begin{pmatrix}\alpha x_1 \\
+\alpha x_2\\
+\vdots \\
+\alpha x_n\end{pmatrix},
+\end{split}\]</div>
+<p>respectively.</p>
+<p>All the components of the zero vector are zero. The reader should verify that these definitions satisfy all the axioms of a vector space.</p>
+</section>
+<section id="linear-dependence-and-independence-of-vectors">
+<h2>Linear dependence and independence of vectors<a class="headerlink" href="#linear-dependence-and-independence-of-vectors" title="Link to this heading">#</a></h2>
+<p>Let us consider a set of <span class="math notranslate nohighlight">\(k\)</span> kets <span class="math notranslate nohighlight">\(\{ \vert x_1\rangle, \cdots,\vert x_k\rangle\}, \vert x_i\rangle \in \mathbb{C}^n\)</span>. This set is said to be <em>linearly dependent</em> if the equation</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{i=1}^{k}{\alpha_i\vert x_i\rangle} = 0
+\]</div>
+<p>has a solution <span class="math notranslate nohighlight">\(\alpha_1, \cdots,\alpha_k\)</span> at least one of which is non-vanishing. In other words, the vectors <span class="math notranslate nohighlight">\(\vert x_i\rangle\)</span> are linearly dependent if one of the vectors can be expressed as a linear combination of the others.</p>
+<p>If, in contrast, the trivial solution <span class="math notranslate nohighlight">\(\alpha_i = 0\)</span> (<span class="math notranslate nohighlight">\(1\leq i \leq k\)</span>) is the only solution of <span class="math notranslate nohighlight">\(\sum_{i=1}^{k}{\alpha_i\vert x_i\rangle} = 0\)</span>, then the set <span class="math notranslate nohighlight">\(\{ \vert x_1\rangle, \cdots,\vert x_k\rangle\}, \vert x_i\rangle \in \mathbb{C}^n\)</span> is said to be <em>linearly independent</em>.</p>
+<p><strong>Question.</strong> Determine the condition under which the kets <span class="math notranslate nohighlight">\(\vert v_1\rangle = \begin{pmatrix}x \\ y\\ 3\end{pmatrix}\)</span> and <span class="math notranslate nohighlight">\(\vert v_2\rangle = \begin{pmatrix}2 \\ x-y\\ 1\end{pmatrix} \in \mathbb{R}^3\)</span> are linearly independent. (Consider the case of linear dependence — one as a scalar multiple of the other.)</p>
+<p><strong>Theorem.</strong> If a set of <span class="math notranslate nohighlight">\(k\)</span> kets in <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span> is linearly independent, the number <span class="math notranslate nohighlight">\(k\)</span> satisfies <span class="math notranslate nohighlight">\(k\leq n\)</span>. The set is always linearly dependent if <span class="math notranslate nohighlight">\(k&gt;n.\)</span></p>
+<p>Suppose there are <span class="math notranslate nohighlight">\(n\)</span> linearly independent kets <span class="math notranslate nohighlight">\(\{ \vert x_1\rangle, \cdots,\vert x_n\rangle\}, \vert x_i\rangle \in \mathbb{C}^n\)</span>. Then any <span class="math notranslate nohighlight">\(\vert x\rangle \in \mathbb{C}^n\)</span> can be expressed uniquely as a linear combination of these <span class="math notranslate nohighlight">\(n\)</span> kets;</p>
+<div class="math notranslate nohighlight">
+\[
+\vert x\rangle = \sum_{i=1}^{n}{\alpha_i\vert x_i\rangle}.
+\]</div>
+<p>The set of <span class="math notranslate nohighlight">\(n\)</span> linearly independent kets is called a <em>basis</em> of <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span>. The vector space spanned by the basis <span class="math notranslate nohighlight">\(\{\vert x_i\rangle\}\)</span> is often denoted as Span(<span class="math notranslate nohighlight">\(\{\vert x_i\rangle\}\)</span>).</p>
+<p><strong>Question.</strong> Show that the set of vectors <span class="math notranslate nohighlight">\(\vert v_1\rangle = \begin{pmatrix}1 \\ 1\\ 1\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\vert v_2\rangle = \begin{pmatrix}1 \\ 0\\ 1\end{pmatrix}\)</span>, and <span class="math notranslate nohighlight">\(\vert v_3\rangle = \begin{pmatrix}1 \\ -1\\ -1\end{pmatrix}\)</span> is a basis for <span class="math notranslate nohighlight">\(\mathbb{C}^3\)</span>. (Consider the matrix determinant.)</p>
+</section>
+<section id="dual-vector-spaces">
+<h2>Dual Vector Spaces<a class="headerlink" href="#dual-vector-spaces" title="Link to this heading">#</a></h2>
+<p>A function <span class="math notranslate nohighlight">\(f : \mathbb{C}^n \mapsto \mathbb{C}\)</span> is called a <em>linear function</em> if it satisfies the linearity condition,</p>
+<div class="math notranslate nohighlight">
+\[
+f(\alpha \vert x\rangle + \beta \vert y\rangle) = \alpha f(\vert x\rangle)+\beta f(\vert y\rangle)
+\]</div>
+<p><span class="math notranslate nohighlight">\(\forall \vert x\rangle, \vert y\rangle \in \mathbb{C}^n\)</span> and <span class="math notranslate nohighlight">\(\forall \alpha, \beta \in \mathbb{C}\)</span>.</p>
+<p>To express <span class="math notranslate nohighlight">\(f\)</span> in component form, let us introduce the following. Let us consider a row vector <span class="math notranslate nohighlight">\(\langle y\vert = (y_1, y_2, \cdots, y_n)\)</span>, where <span class="math notranslate nohighlight">\(y_i \in \mathbb{C}\)</span>. The row vector <span class="math notranslate nohighlight">\(\langle y\vert\)</span> is called a <em>bra vector</em>. Next we define the <em>inner product</em> of <span class="math notranslate nohighlight">\(\langle y\vert\)</span> on <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> as</p>
+<div class="math notranslate nohighlight">
+\[
+\langle y\vert x\rangle = \sum_{i=1}^{n}{y_ix_i}.
+\]</div>
+<p>A bra vector with the inner product above induces a linear function</p>
+<div class="math notranslate nohighlight">
+\[
+\langle y\vert(\vert x\rangle) = \langle y\vert x\rangle.
+\]</div>
+<p>In fact, to see this is linear, observe that</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\langle y\vert(\alpha \vert x\rangle + \beta \vert z\rangle) &amp;= \sum_{i=1}^{n}{y_i(\alpha {x_i} + \beta {z_i})} \\
+&amp;= \alpha \sum_{i=1}^{n}{y_i {x_i}} + \beta \sum_{i=1}^{n}{y_iz_i} \\
+&amp;= \alpha\langle y\vert x\rangle + \beta\langle y\vert z\rangle.\end{aligned}
+\end{split}\]</div>
+<p>The vector space of linear functions (bra vectors) is called the <em>dual vector space</em>, or dual space, and is denoted <span class="math notranslate nohighlight">\((\mathbb{C}^n)^\perp\)</span> (or <span class="math notranslate nohighlight">\((\mathbb{C}^n)^*\)</span>). Thus, we identify the set of all bra vectors with</p>
+<div class="math notranslate nohighlight">
+\[
+(\mathbb{C}^n)^\perp = \{\langle y\vert = (y_1,y_2, \cdots,y_n) \ \vert \ y_i \in \mathbb{C}\}.
+\]</div>
+<p>An important linear function is the bra function obtained from a ket vector. Given <span class="math notranslate nohighlight">\(\vert x\rangle \in \mathbb{C}^n\)</span> we define the bra vector <span class="math notranslate nohighlight">\(\langle x\vert\)</span> associated to <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> by</p>
+<div class="math notranslate nohighlight">
+\[
+\vert x\rangle \in \mathbb{C}^n \mapsto \langle x\vert = (x_1^*,x_2^*, \cdots,x_n^*) \in (\mathbb{C}^n)^\perp.
+\]</div>
+<p>See that <span class="math notranslate nohighlight">\(\langle x\vert\)</span> is the complex-conjugated transpose of <span class="math notranslate nohighlight">\(\vert x\rangle\)</span>, typically written <span class="math notranslate nohighlight">\(\langle x\vert = (\vert x\rangle)^\dagger\)</span>.</p>
+<p>The <em>norm</em> (length) of a vector <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> is defined by</p>
+<div class="math notranslate nohighlight">
+\[
+\Vert \vert x\rangle \Vert = \sqrt{\langle {x}\vert {x}\rangle}.
+\]</div>
+<p>Given <span class="math notranslate nohighlight">\(\vert x\rangle, \vert y\rangle \in \mathbb{C}^n\)</span>, the inner product of <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> and <span class="math notranslate nohighlight">\(\vert y\rangle\)</span> is given by</p>
+<div class="math notranslate nohighlight">
+\[
+\langle x\vert y\rangle = \sum_{i=1}^{n}{x_i^*y_i}.
+\]</div>
+<p>Inspecting this a little more, let us consider an orthonormal basis of <span class="math notranslate nohighlight">\(n\)</span> vectors <span class="math notranslate nohighlight">\(\vert i\rangle\)</span>. Then the inner product between any two arbitrary vectors <span class="math notranslate nohighlight">\((\vert v\rangle, \vert w\rangle) \in \mathbb{C}^n\)</span> can be expressed</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\langle v\vert w\rangle &amp;= {\left(\sum_{i}{v_i\vert i\rangle}\right)^\dagger}{\left(\sum_{j}{w_j\vert j\rangle}\right)} \\
+&amp;= \sum_{ij}^{}{v_i^*w_j\langle i\vert j\rangle} \\
+&amp;= \sum_{ij}^{}{v_i^*w_j\delta_{ij}} \\
+&amp;= \sum_i{v_i^*w_i} \\
+&amp;= (v_1^* \dots v_n^*)\begin{pmatrix}w_1 \\
+\vdots \\
+w_n \end{pmatrix}.\end{aligned}
+\end{split}\]</div>
+<p><strong>Example.</strong> The inner product of a unit vector is 1. Let <span class="math notranslate nohighlight">\(\vert \psi\rangle = \sqrt{\frac{2}{3}}\vert 0\rangle+i\sqrt{\frac{1}{3}}\vert 1\rangle\)</span>. Then <span class="math notranslate nohighlight">\(\langle \psi\vert \psi\rangle = 2/3+ 1/3 = 1.\)</span></p>
+</section>
+<section id="basis-completeness-and-projectors">
+<h2>Basis, Completeness and Projectors<a class="headerlink" href="#basis-completeness-and-projectors" title="Link to this heading">#</a></h2>
+<p>Any set of <span class="math notranslate nohighlight">\(n\)</span> linearly independent kets <span class="math notranslate nohighlight">\(\{\vert x_i\rangle\} \in \mathbb{C}^n\)</span> is called a basis. An arbitrary ket <span class="math notranslate nohighlight">\(\vert x\rangle \in \mathbb{C}^n\)</span> is expressed uniquely as a linear combination of these basis elements,</p>
+<div class="math notranslate nohighlight">
+\[
+\vert x\rangle = \sum_{i=1}^{n}{\alpha_i \vert x_i\rangle}.
+\]</div>
+<p>The <span class="math notranslate nohighlight">\(n\)</span> complex numbers <span class="math notranslate nohighlight">\(\alpha_i\)</span> are called the <em>components</em> of <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> with respect to the basis <span class="math notranslate nohighlight">\(\{\vert x_i\rangle\} \in \mathbb{C}^n\)</span>.</p>
+<p>Any basis <span class="math notranslate nohighlight">\(\{\vert e_i\rangle\} \in \mathbb{C}^n\)</span> that satisfies</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\langle e_i\vert e_j\rangle = \delta_{ij} := \left\{
+\begin{array}{ll}
+1, &amp; \text{if } i = j; \\
+0, &amp; \text{otherwise.}
+\end{array}
+\right.
+\end{split}\]</div>
+<p>is called an <em>orthonormal basis</em>. It turns out that orthonormal bases are convenient for many purposes. For example, let <span class="math notranslate nohighlight">\(\vert x\rangle = \sum_{i=1}^{n}{\beta_i \vert e_i\rangle}\)</span>, the inner product of <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> and <span class="math notranslate nohighlight">\(\langle e_j\vert\)</span> yields</p>
+<div class="math notranslate nohighlight">
+\[
+\langle e_j\vert x\rangle = \sum_{i=1}^{n}{\beta_i \langle e_j\vert e_i\rangle} = \sum_{i=1}^{n}{\beta_i \delta_{ji}} = \beta_j.
+\]</div>
+<p>Therefore, <span class="math notranslate nohighlight">\(\beta_j = \langle e_j\vert x\rangle\)</span>. Substituting this result in the expansion of <span class="math notranslate nohighlight">\(\vert x\rangle\)</span>, we obtain</p>
+<div class="math notranslate nohighlight">
+\[
+\vert x\rangle = \sum_{i=1}^{n}{\langle e_i\vert x\rangle \vert e_i\rangle} = \sum_{i=1}^{n}{\vert e_i\rangle\langle e_i\vert x\rangle} = \left(\sum_{i=1}^{n}{\vert e_i\rangle\langle e_i\vert}\right)\vert x\rangle.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> is arbitrary, we obtain <em>the completeness relation</em></p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{i=1}^{n}{\vert e_i\rangle\langle e_i\vert} = \mathbb{I}_n,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbb{I}_n\)</span> is the <span class="math notranslate nohighlight">\(n\times n\)</span> identity matrix.</p>
+<p>The matrix <span class="math notranslate nohighlight">\(P_k = \vert e_k\rangle\langle e_k\vert\)</span> is called a <em>projector matrix</em>. The set <span class="math notranslate nohighlight">\(\{P_k, 1\leq k \leq n\}\)</span> satisfies the following conditions</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(P_k^2 = P_k\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(P_kP_j = 0 \ (k\ne j)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\sum_k{P_k} = \mathbb{I}_n\)</span> (completeness relation)</p></li>
+</ol>
+<p><strong>Example.</strong> Verify that the conditions above hold for the set</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+1 \end{pmatrix}\qquad \vert e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-1 \end{pmatrix}.
+\end{split}\]</div>
+</section>
+<section id="linear-operators-matrices">
+<h2>Linear Operators &amp; Matrices<a class="headerlink" href="#linear-operators-matrices" title="Link to this heading">#</a></h2>
+<p>Any <span class="math notranslate nohighlight">\(n\times n\)</span> complex matrix <span class="math notranslate nohighlight">\(A\)</span> with entries <span class="math notranslate nohighlight">\(A_{ij}\)</span> is a linear operator mapping vectors from the vector space <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span> to the vector space <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span></p>
+<div class="math notranslate nohighlight">
+\[
+A\left(\sum_{i=1}^{n}{}\alpha_i\vert v_i\rangle\right) = \sum_{i=1}^{n}{}\alpha_iA\vert v_i\rangle
+\]</div>
+<p>The following matrices are important linear operators in our study.</p>
+<p>The <strong>outer product</strong> is a linear operator from <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span> to <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span> given by <span class="math notranslate nohighlight">\(\vert w\rangle\langle v\vert.\)</span> What exactly is <span class="math notranslate nohighlight">\(\vert w\rangle\langle v\vert\)</span>? The outer product is a matrix operator and the following example can be taken as a constructive definition.</p>
+<p><strong>Definition.</strong> The outer product <span class="math notranslate nohighlight">\(\vert w\rangle\langle v\vert\)</span> of, for example, <span class="math notranslate nohighlight">\(\vert w\rangle \in \mathbb{C}^4\)</span> and <span class="math notranslate nohighlight">\(\vert v\rangle \in \mathbb{C}^3\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert w\rangle\langle v\vert := \begin{pmatrix}w_1 \\
+w_2 \\
+w_3 \\
+w_4 \end{pmatrix}\begin{pmatrix}v_1^* &amp; v_2^* &amp; v_3^* \end{pmatrix} = \begin{pmatrix}w_1v_1^* &amp; w_1v_2^* &amp; w_1v_3^* \\
+w_2v_1^* &amp; w_2v_2^* &amp; w_2v_3^* \\
+w_3v_1^* &amp; w_3v_2^* &amp; w_3v_3^* \\
+w_4v_1^* &amp; w_4v_2^* &amp; w_4v_3^* \end{pmatrix}.
+\end{split}\]</div>
+<p><strong>Example.</strong> Determine the outer products <span class="math notranslate nohighlight">\(\vert e_1\rangle\langle e_2\vert\)</span>, and <span class="math notranslate nohighlight">\(\vert e_2\rangle\langle e_1\vert\)</span> for</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+1 \end{pmatrix}\qquad \vert e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-1 \end{pmatrix}.
+\end{split}\]</div>
+<p><strong>Example.</strong> The <strong>identity matrix</strong> can be written as a sum of outer products. In particular,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum^{n}_{i=1}{\vert i\rangle\langle i\vert} = \mathbb{I}_n,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\vert i\rangle \in \mathbb{C}^n\)</span> denotes the <span class="math notranslate nohighlight">\(n\)</span>-dimensional orthonormal basis vector that has a 1 in position <span class="math notranslate nohighlight">\(i\)</span> and 0 elsewhere.</p>
+<p><strong>Example.</strong> Any vector <span class="math notranslate nohighlight">\(\vert v\rangle\)</span> can be written using an outer product representation. Taking the orthonormal basis <span class="math notranslate nohighlight">\(\{\vert i\rangle \in \mathbb{C}^n\}\)</span>, defined above, we have</p>
+<div class="math notranslate nohighlight">
+\[
+\vert v\rangle = \left(\sum_{i}{\vert i\rangle\langle i\vert}\right)\vert v\rangle = \sum_{i}{}\vert i\rangle \langle i\vert v\rangle = \sum_{i}{}\langle i\vert v\rangle \vert i\rangle = \sum_{i}{v_i\vert i\rangle}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(v_i = \langle i\vert v\rangle.\)</span></p>
+<p><strong>Example.</strong> <span class="math notranslate nohighlight">\(\vert v\rangle = \sqrt{2/3}\vert 0\rangle + i\sqrt{1/3}\vert 1\rangle\)</span> where <span class="math notranslate nohighlight">\(v_0 = \sqrt{2/3}\)</span> and <span class="math notranslate nohighlight">\(v_1 = i\sqrt{1/3}.\)</span></p>
+<p><strong>Example.</strong> Any linear operator <span class="math notranslate nohighlight">\(A\)</span> can be written with respect to an orthonormal basis as:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}A &amp;= \left(\sum_i{\vert i\rangle\langle i\vert}\right)A\left(\sum_j{\vert j\rangle\langle j\vert}\right) \\ &amp;= \sum_i\sum_j{\vert i\rangle\langle i\vert}A{\vert j\rangle\langle j\vert} \\ &amp;= \sum_{ij}{\vert i\rangle\langle j\vert A_{ij}}\end{aligned}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(A_{ij} = \langle i\vert A\vert j\rangle\)</span>. When viewed as a matrix, <span class="math notranslate nohighlight">\(i\)</span> is the row and <span class="math notranslate nohighlight">\(j\)</span> is the column.</p>
+<p><strong>Example.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+A=\begin{pmatrix}1 &amp; 1+i \\
+2 &amp; 3+2i \end{pmatrix} = \vert 0\rangle\langle 0\vert + (1+i)\vert 0\rangle\langle 1\vert +2\vert 1\rangle\langle 0\vert +(3+2i)\vert 1\rangle\langle 1\vert.
+\end{split}\]</div>
+<p>The <strong>Hermitian conjugate</strong> (or adjoint) <span class="math notranslate nohighlight">\(A^\dagger\)</span> of an operator <span class="math notranslate nohighlight">\(A\)</span> is defined as</p>
+<div class="math notranslate nohighlight">
+\[
+\langle u\vert Av\rangle = \langle A^\dagger u\vert v\rangle = \langle v\vert A^\dagger u\rangle^*.
+\]</div>
+<p>This basically means that the Hermitian conjugate <span class="math notranslate nohighlight">\(A^\dagger\)</span> is the complex conjugate transpose of <span class="math notranslate nohighlight">\(A\)</span>. Note that <span class="math notranslate nohighlight">\(\vert v\rangle^\dagger = \langle v\vert\)</span> and <span class="math notranslate nohighlight">\((A\vert v\rangle)^\dagger = \langle v\vert A^\dagger\)</span>, and <span class="math notranslate nohighlight">\((AB)^\dagger = B^\dagger A^\dagger\)</span>.</p>
+<p><strong>Example.</strong> Determine the Hermitian conjugate of <span class="math notranslate nohighlight">\(A = \begin{pmatrix}1 &amp; 1+i \\ 2 &amp; 3+2i \end{pmatrix}\)</span>.</p>
+<p>An operator <span class="math notranslate nohighlight">\(A\)</span> is said to be <strong>Hermitian</strong> (or self-adjoint) if <span class="math notranslate nohighlight">\(A^\dagger =A\)</span>. An important fact of Hermitian operators is that they possess real eigenvalues.</p>
+<p><strong>Example.</strong> The matrix given by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}1 &amp; 2+3i \\
+2-3i &amp; 5 \end{pmatrix}
+\end{split}\]</div>
+<p>is indeed Hermitian.</p>
+<p>An operator <span class="math notranslate nohighlight">\(U\)</span> is said to be <strong>unitary</strong> if <span class="math notranslate nohighlight">\(UU^\dagger = \mathbb{I}_n\)</span>. Unitary operators preserve the inner product of vectors, which translates as</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}\langle u\vert v\rangle
+&amp;= \langle u\vert U^\dagger U\vert v\rangle,\end{aligned}
+\]</div>
+<p>that is, the inner product between <span class="math notranslate nohighlight">\(\vert u\rangle\)</span> and <span class="math notranslate nohighlight">\(\vert v\rangle\)</span> is the same as the inner product between <span class="math notranslate nohighlight">\(U\vert u\rangle\)</span> and <span class="math notranslate nohighlight">\(U\vert v\rangle\)</span>.</p>
+<p>A basis for the set of <span class="math notranslate nohighlight">\(2\times 2\)</span> Hermitian matrices is given in terms of the famous <strong>Pauli matrices</strong>. The Pauli matrices are defined as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\sigma_x = \begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix} \qquad \sigma_z = \begin{pmatrix}1 &amp; 0 \\
+0 &amp; -1 \end{pmatrix} \qquad \sigma_y = \begin{pmatrix}0 &amp; -i \\
+i &amp; 0 \end{pmatrix}.
+\end{split}\]</div>
+<p>Their, respective, normalised eigenvectors are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\vert \nearrow\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+1 \end{pmatrix} \quad &amp; \quad \vert \searrow\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-1 \end{pmatrix} \\ \vert \uparrow\rangle = \begin{pmatrix}1 \\
+0 \end{pmatrix} \quad &amp; \quad \vert \downarrow\rangle = \begin{pmatrix}0 \\
+1 \end{pmatrix} \\
+\\
+\vert \otimes\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+i \end{pmatrix} \quad &amp; \quad \vert \odot\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-i \end{pmatrix}.\end{aligned}
+\end{split}\]</div>
+<p>We care about the Pauli matrices because along with the identity matrix, the set <span class="math notranslate nohighlight">\(\{\mathbb{I}, \sigma_x, \sigma_y, \sigma_z\}\)</span> forms an orthogonal basis of the <span class="math notranslate nohighlight">\(2\times 2\)</span> Hermitian matrices.</p>
+</section>
+<section id="tensor-product">
+<h2>Tensor Product<a class="headerlink" href="#tensor-product" title="Link to this heading">#</a></h2>
+<p>The tensor product is a way to join two (or more) vector spaces to form a larger vector space. It is crucial for understanding the quantum mechanics of composite quantum systems. Thus, if <span class="math notranslate nohighlight">\(\mathbb{C}^m\)</span> and <span class="math notranslate nohighlight">\(\mathbb{C}^n\)</span> are two vector spaces, the tensor product vector space <span class="math notranslate nohighlight">\(\mathbb{C}^m\otimes \mathbb{C}^n\)</span> has dimension <span class="math notranslate nohighlight">\(mn\)</span>.</p>
+<p><strong>Example.</strong> If <span class="math notranslate nohighlight">\(\vert v\rangle = \begin{pmatrix}v_0 \\ v_1 \end{pmatrix} \in \mathbb{C}^2\)</span> and <span class="math notranslate nohighlight">\(\vert w\rangle = \begin{pmatrix}w_0 \\ w_1 \end{pmatrix} \in \mathbb{C}^2\)</span>, then the tensor product of <span class="math notranslate nohighlight">\(\vert v\rangle\)</span> and <span class="math notranslate nohighlight">\(\vert w\rangle\)</span>, written <span class="math notranslate nohighlight">\(\vert v\rangle\otimes\vert w\rangle \in \mathbb{C}^2 \otimes \mathbb{C}^2 (\cong \mathbb{C}^4)\)</span>, is defined to be</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert v\rangle\otimes\vert w\rangle = \begin{pmatrix}v_0 \\
+v_1 \end{pmatrix} \otimes \begin{pmatrix}w_0 \\
+w_1 \end{pmatrix} = \begin{pmatrix}v_0.w_0 \\
+v_0.w_1 \\
+v_1.w_0 \\
+v_1.w_1 \end{pmatrix}.
+\end{split}\]</div>
+<p><strong>Example.</strong> Consider the computational basis <span class="math notranslate nohighlight">\(\{\vert 0\rangle, \vert 1\rangle\}\)</span> of <span class="math notranslate nohighlight">\(\mathbb{C}^2\)</span>, where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert 0\rangle = \begin{pmatrix}1 \\
+0 \end{pmatrix}
+\in \mathbb{C}^2 \ \textrm{and} \ \vert 1\rangle = \begin{pmatrix}0 \\
+1 \end{pmatrix}
+\in \mathbb{C}^2.
+\end{split}\]</div>
+<p>Write down a basis for <span class="math notranslate nohighlight">\(\mathbb{C}^2 \otimes \mathbb{C}^2\)</span>. We do this by taking the tensor product of all combinations of the basis <span class="math notranslate nohighlight">\(\{\vert 0\rangle, \vert 1\rangle\}\)</span>. This is given as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert 0\rangle \otimes \vert 0\rangle = \begin{pmatrix}1 \\
+0 \\
+0 \\
+0 \end{pmatrix} \qquad
+\vert 0\rangle \otimes \vert 1\rangle = \begin{pmatrix}0 \\
+1 \\
+0 \\
+0 \end{pmatrix} \qquad\vert 1\rangle \otimes \vert 0\rangle = \begin{pmatrix}0 \\
+0 \\
+1 \\
+0 \end{pmatrix} \qquad \vert 1\rangle \otimes \vert 1\rangle = \begin{pmatrix}0 \\
+0 \\
+0 \\
+1 \end{pmatrix}.
+\end{split}\]</div>
+<p>The tensor product obeys the following properties:</p>
+<p>1. <span class="math notranslate nohighlight">\(z(\vert v\rangle\otimes \vert w\rangle) = z(\vert v\rangle)\otimes \vert w\rangle = \vert v\rangle\otimes (z\vert w\rangle) \ (z\in \mathbb{C})\)</span></p>
+<p>2. <span class="math notranslate nohighlight">\((\vert v_1\rangle+ \vert v_2\rangle)\otimes \vert w\rangle = \vert v_1\rangle\otimes \vert w\rangle+ \vert v_2\rangle\otimes \vert w\rangle\)</span></p>
+<p>3. <span class="math notranslate nohighlight">\(\vert v\rangle\otimes (\vert w_1\rangle+ \vert w_2\rangle) = \vert v\rangle\otimes \vert w_1\rangle+ \vert v\rangle\otimes \vert w_2\rangle\)</span></p>
+<p>We denote a vector <span class="math notranslate nohighlight">\(\vert v\rangle\)</span> tensored with itself <span class="math notranslate nohighlight">\(k\)</span> times as <span class="math notranslate nohighlight">\(\vert v\rangle^{\otimes k}\)</span>.</p>
+<p>The matrix representation of the tensor product of operators is given as follows. Let <span class="math notranslate nohighlight">\(A_{ij}\)</span> be the matrix elements of <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B_{kl}\)</span> of the operator <span class="math notranslate nohighlight">\(B\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+A\otimes B = \begin{pmatrix}A_{11}B &amp; A_{12}B &amp; \dots &amp; A_{1n}B \\
+A_{21}B &amp; A_{22}B &amp; \dots &amp; A_{2n}B \\
+\vdots &amp; \vdots &amp; \dots &amp; \vdots \\
+A_{m1}B &amp; A_{m2}B &amp; \dots &amp; A_{mn}B \end{pmatrix}.
+\end{split}\]</div>
+<p><strong>Example.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}1 &amp; 2 \\
+0 &amp; 4 \end{pmatrix} \otimes \begin{pmatrix}2 &amp; 1 \\
+3 &amp; i \end{pmatrix} = \begin{pmatrix}1\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} &amp; 2\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} \\
+0\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} &amp; 4\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} \end{pmatrix}= \begin{pmatrix}2 &amp; 1 &amp; 4 &amp; 2 \\
+3 &amp; i &amp; 6 &amp; 2i \\
+0 &amp; 0 &amp; 8 &amp; 4 \\
+0 &amp; 0 &amp; 12 &amp; 4i \end{pmatrix}.
+\end{split}\]</div>
+<p>Finally, we observe that</p>
+<div class="math notranslate nohighlight">
+\[
+(A\otimes B)(\vert v\rangle\otimes \vert w\rangle) = A\vert v\rangle\otimes B\vert w\rangle.
+\]</div>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>Checking the projector conditions, and working with tensor products and Pauli matrices.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">e1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">e2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"&lt;e1|e1&gt; ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e1</span><span class="p">),</span> <span class="mi">10</span><span class="p">))</span>   <span class="c1"># vdot conjugates its first argument</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"&lt;e1|e2&gt; ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">),</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="n">P1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e1</span><span class="o">.</span><span class="n">conj</span><span class="p">())</span>                      <span class="c1"># projector |e1&gt;&lt;e1|</span>
+<span class="n">P2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">conj</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P1 squared is P1: "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">P1</span> <span class="o">@</span> <span class="n">P1</span><span class="p">,</span> <span class="n">P1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P1 P2 is zero:    "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">P1</span> <span class="o">@</span> <span class="n">P2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P1 + P2 is I:     "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">P1</span> <span class="o">+</span> <span class="n">P2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;e1|e1&gt; = 1.0
+&lt;e1|e2&gt; = -0.0
+P1 squared is P1:  True
+P1 P2 is zero:     True
+P1 + P2 is I:      True
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A tensor B =</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">))</span>
+
+<span class="n">sx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">sy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">sz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">sx</span><span class="p">),</span> <span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">sy</span><span class="p">),</span> <span class="p">(</span><span class="s2">"z"</span><span class="p">,</span> <span class="n">sz</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sigma_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: eigenvalues"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">s</span><span class="p">),</span>
+          <span class="s2">" Hermitian:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">),</span>
+          <span class="s2">" unitary:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s</span> <span class="o">@</span> <span class="n">s</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A tensor B =
+ [[ 2.+0.j  1.+0.j  4.+0.j  2.+0.j]
+ [ 3.+0.j  0.+1.j  6.+0.j  0.+2.j]
+ [ 0.+0.j  0.+0.j  8.+0.j  4.+0.j]
+ [ 0.+0.j  0.+0.j 12.+0.j  0.+4.j]]
+sigma_x: eigenvalues [-1.  1.]  Hermitian: True  unitary: True
+sigma_y: eigenvalues [-1.  1.]  Hermitian: True  unitary: True
+sigma_z: eigenvalues [-1.  1.]  Hermitian: True  unitary: True
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notes"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Quantum Computing &amp; Cryptography (MATH44021)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-quantum-mechanics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lectures 3 and 4: Basic concepts of quantum mechanics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basics-of-vectors-and-matrices">Basics of vectors and matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-dependence-and-independence-of-vectors">Linear dependence and independence of vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-vector-spaces">Dual Vector Spaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basis-completeness-and-projectors">Basis, Completeness and Projectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-operators-matrices">Linear Operators &amp; Matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-product">Tensor Product</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

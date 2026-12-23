@@ -1,0 +1,955 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lectures 16 and 17: Grover’s Algorithm &#8212; Quantum Computing &amp; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7f86c08d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notes/13-grover';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Shor’s Algorithm" href="14-shor.html" />
+    <link rel="prev" title="Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation" href="12-schrodinger-equation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Quantum Computing & Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Quantum Computing & Cryptography (MATH44021)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-mathematical-overview.html">Lectures 1 and 2: A mathematical overview of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-quantum-mechanics.html">Lectures 3 and 4: Basic concepts of quantum mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-quantum-computing.html">Lectures 5 and 6: Quantum Computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-no-cloning.html">Lecture 7: The No-Cloning Theorem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-teleportation.html">Lecture 8: Teleportation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-superdense-coding.html">Lecture 9: Superdense Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-quantum-cryptography.html">Lecture 10: Quantum Cryptography — setting the scene!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bb84-hack.html">Lecture 11: BB84 Hack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-quantum-algorithms.html">Lecture 12: Quantum Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-bloch-sphere-1.html">Lecture 13: Deriving the Bloch Sphere Representation of a Qubit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bloch-sphere-2.html">Lecture 14: Bloch Sphere II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-schrodinger-equation.html">Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lectures 16 and 17: Grover’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-shor.html">Shor’s Algorithm</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notes/13-grover.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lectures 16 and 17: Grover’s Algorithm</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-1-grovers-oracle">Background 1. Grover’s Oracle</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathcal-o-f-x-oracle-visualisation"><span class="math notranslate nohighlight">\(\mathcal{O}_{f(x)}\)</span> Oracle Visualisation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amplitude-amplification">Amplitude Amplification</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-n-4-2-qubit-case">Example: <span class="math notranslate nohighlight">\(N=4\)</span>, 2 qubit case</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-and-why-does-grovers-algorithm-work">How and Why Does Grover’s Algorithm Work?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grover-circuit">Grover Circuit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lectures-16-and-17-grovers-algorithm">
+<h1>Lectures 16 and 17: Grover’s Algorithm<a class="headerlink" href="#lectures-16-and-17-grovers-algorithm" title="Link to this heading">#</a></h1>
+<p>Suppose we are asked to find a name in an unordered list of names. Assuming that we have 100 names on the list, it may take 100 “queries” or operations to find the name. On average, however, it takes 50 queries. Thus, searching for an item in any unordered list of <span class="math notranslate nohighlight">\(N\)</span> items in this manner is on average on the order of <span class="math notranslate nohighlight">\(N/2\)</span> or <span class="math notranslate nohighlight">\(\mathcal{O}(N/2)\)</span>. A quantum algorithm known as Grover’s Algorithm speeds up such a search requiring only <span class="math notranslate nohighlight">\(\mathcal{O}(\sqrt{N})\)</span> queries. This algorithm relies on <em>quantum parallelism</em>.</p>
+<section id="background-1-grovers-oracle">
+<h2>Background 1. Grover’s Oracle<a class="headerlink" href="#background-1-grovers-oracle" title="Link to this heading">#</a></h2>
+<p>Assume we have an unordered database with <span class="math notranslate nohighlight">\(N = 2^n\)</span> items. Further, we have an “all knowing” function, the Oracle, which recognises the solution — the element we are searching for. Let this function be defined as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+f(x) = \begin{cases} 1 &amp; : \text{if the item of interest is } x_0 \\ 0 &amp; : \text{otherwise.} \end{cases}
+\end{split}\]</div>
+<p>We can build a unitary operator <span class="math notranslate nohighlight">\(\mathcal{O}_{f(x)}\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{O}_{f(x)}\bigl(\vert x\rangle \otimes \vert y\rangle\bigr) = \vert x\rangle \otimes \vert y \oplus f(x)\rangle.
+\]</div>
+<p>The state <span class="math notranslate nohighlight">\(\vert x\rangle\)</span> represents the index. Let <span class="math notranslate nohighlight">\(\vert x_0\rangle\)</span> be the index of interest. The state <span class="math notranslate nohighlight">\(\vert y\rangle\)</span> is known as the Oracle qubit. The Oracle qubit is flipped if <span class="math notranslate nohighlight">\(f(x)=1\)</span>.</p>
+<p>The Oracle qubit has the form <span class="math notranslate nohighlight">\(\vert y\rangle = \dfrac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\)</span>. Hence</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\mathcal{O}_{f(x)}\bigl(\vert x\rangle\vert y\rangle\bigr)
+&amp;= \mathcal{O}_{f(x)} \left(\frac{\vert x\rangle\vert 0\rangle - \vert x\rangle\vert 1\rangle}{\sqrt{2}}\right) \\[6pt]
+&amp;= \frac{\vert x\rangle\vert 0 \oplus f(x)\rangle - \vert x\rangle\vert 1 \oplus f(x)\rangle}{\sqrt{2}} \\[6pt]
+&amp;= \frac{\vert x\rangle\vert f(x)\rangle - \vert x\rangle\vert 1 \oplus f(x)\rangle}{\sqrt{2}}.\end{aligned}
+\end{split}\]</div>
+<p>Now, if <span class="math notranslate nohighlight">\(\vert x\rangle \neq \vert x_0\rangle\)</span>, then <span class="math notranslate nohighlight">\(f(x) = 0\)</span>, and so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\mathcal{O}_{f(x)}\bigl(\vert x\rangle\vert y\rangle\bigr)
+&amp;= \frac{\vert x\rangle\vert 0\rangle - \vert x\rangle\vert 1\rangle}{\sqrt{2}} \\[4pt]
+&amp;= \vert x\rangle \otimes \frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}} \\[4pt]
+&amp;= \vert x\rangle\vert y\rangle.\end{aligned}
+\end{split}\]</div>
+<p>If, instead, <span class="math notranslate nohighlight">\(\vert x\rangle = \vert x_0\rangle\)</span>, then <span class="math notranslate nohighlight">\(f(x)=1\)</span>, and so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\mathcal{O}_{f(x)}\bigl(\vert x\rangle\vert y\rangle\bigr)
+&amp;= \frac{\vert x_0\rangle\vert 1\rangle - \vert x_0\rangle\vert 0\rangle}{\sqrt{2}} \\[4pt]
+&amp;= -\vert x_0\rangle \otimes \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right) \\[4pt]
+&amp;= -\vert x_0\rangle\vert y\rangle.\end{aligned}
+\end{split}\]</div>
+<p>In both cases, we recover the Oracle qubit <span class="math notranslate nohighlight">\(\vert y\rangle\)</span>, and the Oracle marks the solution with a phase change.</p>
+<p>The Oracle <span class="math notranslate nohighlight">\(\mathcal{O}_{f(x)}\)</span> is a unitary operation whose matrix form is</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{O}_{f(x)} := I - 2\vert x_0\rangle\langle x_0\vert
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\vert x_0\rangle\)</span> is the marked item that we are searching for.</p>
+<p><strong>Question:</strong> Justify that <span class="math notranslate nohighlight">\(\mathcal{O}_{f(x)}\)</span> has the matrix form as defined above.</p>
+<p>Let <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> represent a superposition of <span class="math notranslate nohighlight">\(N = 2^n\)</span> basis states that are used to represent all the indices:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle = \frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n - 1}\vert x\rangle = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\vert x\rangle.
+\]</div>
+<p>More generally, we have it that</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{O}_{f(x)}\bigl(\vert \psi\rangle\vert y\rangle\bigr) = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}(-1)^{f(x)}\vert x\rangle\vert y\rangle.
+\]</div>
+<p>For example if <span class="math notranslate nohighlight">\(N=4\)</span>, the Oracle works on the superposition</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{O}_{f(x)}\bigl(\vert \psi\rangle\vert y\rangle\bigr) = \tfrac{1}{2}\bigl[(-1)^{f(0)}\vert 0\rangle + (-1)^{f(1)}\vert 1\rangle + \cdots + (-1)^{f(3)}\vert 3\rangle\bigr]\otimes\vert y\rangle.
+\]</div>
+<section id="mathcal-o-f-x-oracle-visualisation">
+<h3><span class="math notranslate nohighlight">\(\mathcal{O}_{f(x)}\)</span> Oracle Visualisation<a class="headerlink" href="#mathcal-o-f-x-oracle-visualisation" title="Link to this heading">#</a></h3>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}\vert x\rangle
+\quad\xrightarrow{\mathcal{O}_{f(x)}}\quad
+\mathcal{O}_{f(x)}\vert \psi\rangle = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1}(-1)^{f(x)}\vert x\rangle
+\]</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">amps</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">amps</span><span class="p">))</span>
+    <span class="n">colours</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#c2571a"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">marked</span> <span class="k">else</span> <span class="s2">"#1f5f99"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">amps</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">amps</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"basis state $|x</span><span class="se">\\</span><span class="s2">rangle$"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">),</span> <span class="n">xticks</span><span class="o">=</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">N</span><span class="p">,</span> <span class="n">marked</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span>
+<span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>               <span class="c1"># the uniform superposition</span>
+<span class="n">after_oracle</span> <span class="o">=</span> <span class="n">psi</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">after_oracle</span><span class="p">[</span><span class="n">marked</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>                  <span class="c1"># the Oracle flips the marked amplitude</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">psi</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"before the Oracle, $|\psi\rangle$"</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">after_oracle</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"after the Oracle"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"amplitude"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../_images/c38abb54a85d91497c5405aef7d20375fa53833637306a8a434d37b2c2ef6ba6.png" src="../_images/c38abb54a85d91497c5405aef7d20375fa53833637306a8a434d37b2c2ef6ba6.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="amplitude-amplification">
+<h2>Amplitude Amplification<a class="headerlink" href="#amplitude-amplification" title="Link to this heading">#</a></h2>
+<p>The next step in Grover’s Algorithm is called “inversion about the mean”, which transforms the amplitude of each state so that it is far away from the average. This process is represented by the unitary transformation <span class="math notranslate nohighlight">\(D\)</span> called the “diffusion transform”.</p>
+<div class="math notranslate nohighlight">
+\[
+D := 2\vert \psi\rangle\langle \psi\vert - I \qquad \text{where } \vert \psi\rangle = \frac{1}{\sqrt{N}}\sum_{i=0}^{N-1}\vert i\rangle.
+\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+= \frac{1}{N}\begin{pmatrix} 2 &amp; 2 &amp; \cdots &amp; 2 \\ 2 &amp; 2 &amp; \ddots &amp; 2 \\ \vdots &amp; &amp; \ddots &amp; \vdots \\ 2 &amp; 2 &amp; \cdots &amp; 2 \end{pmatrix} - I
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+= \begin{pmatrix} 2/N - 1 &amp; 2/N &amp; \cdots &amp; 2/N \\ 2/N &amp; 2/N-1 &amp; &amp; 2/N \\ \vdots &amp; &amp; \ddots &amp; \vdots \\ 2/N &amp; \cdots &amp; &amp; 2/N \quad 2/N-1 \end{pmatrix}
+\end{split}\]</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">amps</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">amps</span><span class="p">))</span>
+    <span class="n">colours</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#c2571a"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">marked</span> <span class="k">else</span> <span class="s2">"#1f5f99"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">amps</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">amps</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">colours</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"basis state $|x</span><span class="se">\\</span><span class="s2">rangle$"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">),</span> <span class="n">xticks</span><span class="o">=</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">N</span><span class="p">,</span> <span class="n">marked</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span>
+<span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">after_oracle</span> <span class="o">=</span> <span class="n">psi</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">after_oracle</span><span class="p">[</span><span class="n">marked</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+<span class="n">D</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">psi</span><span class="p">,</span> <span class="n">psi</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>      <span class="c1"># inversion about the mean</span>
+<span class="n">after_D</span> <span class="o">=</span> <span class="n">D</span> <span class="o">@</span> <span class="n">after_oracle</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">after_oracle</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="s2">"after the Oracle (dashed: the mean)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">after_oracle</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">show</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">after_D</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="s2">"after the diffusion transform $D$"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"amplitude"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../_images/2b0bf2b461654e230abc90025f85df905ddd45517b5141ca786c428cb655d302.png" src="../_images/2b0bf2b461654e230abc90025f85df905ddd45517b5141ca786c428cb655d302.png" />
+</div>
+</div>
+<p>We can write the Grover operator <span class="math notranslate nohighlight">\(G\)</span> as</p>
+<div class="math notranslate nohighlight">
+\[
+\bigl(2\vert \psi\rangle\langle \psi\vert - I\bigr)\mathcal{O}_{f(x)}.
+\]</div>
+<section id="example-n-4-2-qubit-case">
+<h3>Example: <span class="math notranslate nohighlight">\(N=4\)</span>, 2 qubit case<a class="headerlink" href="#example-n-4-2-qubit-case" title="Link to this heading">#</a></h3>
+<p>We have a list of 4 items to search through to find a particular marked item, the solution to some problem. This list can be mapped to the basis states of 2 qubits, <span class="math notranslate nohighlight">\(\{\vert 00\rangle, \vert 01\rangle, \vert 10\rangle, \vert 11\rangle\}\)</span>.</p>
+<p>Suppose that for some problem, the solution is recorded against <span class="math notranslate nohighlight">\(\vert 10\rangle\)</span>. We want to show how Grover’s Algorithm can be used to find this element.</p>
+<ol class="arabic simple">
+<li><p><strong>Initial state</strong> <span class="math notranslate nohighlight">\(\vert 0\rangle^{\otimes 2} = \vert 0\rangle\otimes\vert 0\rangle\)</span>.</p></li>
+<li><p><strong>Prepare a superposition of all possible basis states</strong>, i.e.,</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle = H^{\otimes 2}\bigl(\vert 0\rangle^{\otimes 2}\bigr) = \tfrac{1}{2}\bigl(\vert 00\rangle+\vert 01\rangle+\vert 10\rangle+\vert 11\rangle\bigr).
+\]</div>
+<p><em>NB</em> <span class="math notranslate nohighlight">\(\vert 10\rangle\)</span> is the state we are searching.</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>Oracle.</strong> <span class="math notranslate nohighlight">\(\vert x_0\rangle = \vert 10\rangle\)</span>. Thus,</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathcal{O}_{f(x)} = I - 2\vert x_0\rangle\langle x_0\vert =
+\begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;-1&amp;0 \\ 0&amp;0&amp;0&amp;1 \end{pmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathcal{O}_{f(x)}\vert \psi\rangle =
+\begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;-1&amp;0 \\ 0&amp;0&amp;0&amp;1 \end{pmatrix}
+\cdot \frac{1}{2}\begin{pmatrix}1\\1\\1\\1\end{pmatrix}
+= \frac{1}{2}\begin{pmatrix}1\\1\\-1\\1\end{pmatrix}
+\end{split}\]</div>
+<ol class="arabic simple" start="4">
+<li><p><strong>Apply <span class="math notranslate nohighlight">\(D\)</span>.</strong></p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+D \cdot \mathcal{O}_{f(x)}\vert \psi\rangle =
+\begin{pmatrix}
+-\tfrac{1}{2} &amp; \tfrac{1}{2} &amp; \tfrac{1}{2} &amp; \tfrac{1}{2} \\
+\tfrac{1}{2} &amp; -\tfrac{1}{2} &amp; \tfrac{1}{2} &amp; \tfrac{1}{2} \\
+\tfrac{1}{2} &amp; \tfrac{1}{2} &amp; -\tfrac{1}{2} &amp; \tfrac{1}{2} \\
+\tfrac{1}{2} &amp; \tfrac{1}{2} &amp; \tfrac{1}{2} &amp; -\tfrac{1}{2}
+\end{pmatrix}
+\cdot \frac{1}{2}\begin{pmatrix}1\\1\\-1\\1\end{pmatrix}
+= \frac{1}{4}\begin{pmatrix}0\\0\\4\\0\end{pmatrix}
+= \begin{pmatrix}0\\0\\1\\0\end{pmatrix}
+\end{split}\]</div>
+<ol class="arabic simple" start="5">
+<li><p><strong>Measurement</strong> of the state <span class="math notranslate nohighlight">\(D\cdot\mathcal{O}_{f(x)}\vert \psi\rangle\)</span>, i.e., <span class="math notranslate nohighlight">\(\vert 10\rangle\)</span> yields <span class="math notranslate nohighlight">\(10\)</span> (in the computational basis), and so we have found the marked item!</p></li>
+</ol>
+</section>
+</section>
+<section id="how-and-why-does-grovers-algorithm-work">
+<h2>How and Why Does Grover’s Algorithm Work?<a class="headerlink" href="#how-and-why-does-grovers-algorithm-work" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(\vert \mathcal{E}\rangle\)</span> be a linear combination of all states except for the marked state <span class="math notranslate nohighlight">\(\vert x_0\rangle\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \mathcal{E}\rangle = \frac{\sqrt{N}}{\sqrt{N-1}}\vert \psi\rangle - \frac{1}{\sqrt{N-1}}\vert x_0\rangle \tag{$*$}
+\]</div>
+<p>Writing <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> in terms of <span class="math notranslate nohighlight">\(\vert \mathcal{E}\rangle\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle = \frac{\sqrt{N-1}}{\sqrt{N}}\vert \mathcal{E}\rangle + \frac{1}{\sqrt{N}}\vert x_0\rangle. \tag{$\#$}
+\]</div>
+<p>The Oracle is a reflection about <span class="math notranslate nohighlight">\(\vert \mathcal{E}\rangle\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\vert \psi_1\rangle = \mathcal{O}_{f(x)}\vert \psi\rangle
+&amp;= \frac{\sqrt{N-1}}{\sqrt{N}}\vert \mathcal{E}\rangle - \frac{1}{\sqrt{N}}\vert x_0\rangle \\[4pt]
+&amp;= \vert \psi\rangle - \frac{2}{\sqrt{N}}\vert x_0\rangle \quad \text{by } (\#).\end{aligned}
+\end{split}\]</div>
+<p>Next we apply the diffusion operator to <span class="math notranslate nohighlight">\(\vert \psi_1\rangle\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\vert \psi_2\rangle = D\vert \psi_1\rangle
+&amp;= \bigl(2\vert \psi\rangle\langle \psi\vert - I\bigr)\vert \psi_1\rangle \\
+&amp;= 2\vert \psi\rangle\langle \psi\vert \psi\rangle - \frac{4}{\sqrt{N}}\vert \psi\rangle\langle \psi\vert x_0\rangle - \vert \psi\rangle + \frac{2}{\sqrt{N}}\vert x_0\rangle \\
+&amp;= \left(1 - \frac{4}{N}\right)\vert \psi\rangle + \frac{2}{\sqrt{N}}\vert x_0\rangle \\[6pt]
+&amp;= \left(1-\frac{4}{N}\right) \left(\frac{\sqrt{N-1}}{\sqrt{N}}\vert \mathcal{E}\rangle + \frac{1}{\sqrt{N}}\vert x_0\rangle\right) + \frac{2}{\sqrt{N}}\vert x_0\rangle \quad \text{by } (\#) \\[4pt]
+&amp;= \frac{(N-4)\sqrt{N-1}}{N\sqrt{N}}\,\vert \mathcal{E}\rangle + \frac{3N-4}{N\sqrt{N}}\,\vert x_0\rangle.\end{aligned}
+\end{split}\]</div>
+<p>At this point, we have the following:</p>
+<p>If <span class="math notranslate nohighlight">\(N=4\)</span>, i.e. <span class="math notranslate nohighlight">\(n=2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi_2\rangle = \vert x_0\rangle \implies \text{we need just 1 iteration of Grover to obtain the solution.}
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(N=8\)</span>, i.e. <span class="math notranslate nohighlight">\(n=3\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi_2\rangle = \frac{\sqrt{7}}{4\sqrt{2}}\,\vert \mathcal{E}\rangle + \frac{5}{4\sqrt{2}}\,\vert x_0\rangle
+\implies \text{probability of obtaining } x_0 \text{ on measurement is } \left\|\frac{5}{4\sqrt{2}}\right\|^2 = 78\%.
+\]</div>
+<p><strong>Question:</strong> How many iterations will yield <span class="math notranslate nohighlight">\(x_0\)</span> with high probability?</p>
+<p>Let’s consider this question.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}\langle x_0\vert \mathcal{E}\rangle
+&amp;= \langle x_0\vert \left(\frac{\sqrt{N}}{\sqrt{N-1}}\vert \psi\rangle - \frac{1}{\sqrt{N-1}}\vert x_0\rangle\right) \\
+&amp;= \frac{\sqrt{N}}{\sqrt{N-1}}\langle x_0\vert \psi\rangle - \frac{1}{\sqrt{N-1}}\langle x_0\vert x_0\rangle \\
+&amp;= \frac{1}{\sqrt{N-1}} - \frac{1}{\sqrt{N-1}} \\
+&amp;= 0,\end{aligned}
+\end{split}\]</div>
+<p>i.e. <span class="math notranslate nohighlight">\(\vert x_0\rangle\)</span> and <span class="math notranslate nohighlight">\(\vert \mathcal{E}\rangle\)</span> are orthogonal.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>           <span class="c1"># N = 16</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.6</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">colour</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#1f5f99"</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#5b8db8"</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"#c2571a"</span><span class="p">)]:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">theta</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"$|\psi\rangle$"</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">rf</span><span class="s2">"$G^</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">|\psi\rangle$"</span> <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">r</span><span class="s2">"$G|\psi\rangle$"</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.04</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="mf">1.04</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mf">0.45</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="mf">0.45</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.48</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$\theta$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.15</span><span class="p">),</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">"equal"</span><span class="p">,</span> <span class="n">xticks</span><span class="o">=</span><span class="p">[],</span> <span class="n">yticks</span><span class="o">=</span><span class="p">[])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$|\mathcal</span><span class="si">{E}</span><span class="s2">\rangle$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$|x_0\rangle$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<img alt="../_images/ff1e75ad08b6c6691d8d3eae58ed6f551d7bec626a50da604dd5213fd36b767f.png" src="../_images/ff1e75ad08b6c6691d8d3eae58ed6f551d7bec626a50da604dd5213fd36b767f.png" />
+</div>
+</div>
+<p>Let’s write the diffusion operator <span class="math notranslate nohighlight">\(2\vert \psi\rangle\langle \psi\vert - I\)</span> in terms of cosine and sine:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}2\vert \psi\rangle\langle \psi\vert - I
+&amp;= \begin{pmatrix} 2\sin^2 \theta &amp; 2\cos\theta\sin\theta \\ 2\cos\theta\sin\theta &amp; 2\cos^2\theta \end{pmatrix}
+- \begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\end{aligned}
+\end{split}\]</div>
+<p>Using <span class="math notranslate nohighlight">\(\sin 2\theta = 2\sin\theta\cos\theta\)</span>, <span class="math notranslate nohighlight">\(\sin^2\theta = \tfrac{1}{2}(1-\cos 2\theta)\)</span> and <span class="math notranslate nohighlight">\(\cos^2\theta = \tfrac{1}{2}(1+\cos 2\theta)\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+2\vert \psi\rangle\langle \psi\vert - I =
+\begin{pmatrix} -\cos 2\theta &amp; \sin 2\theta \\ \sin 2\theta &amp; \cos 2\theta \end{pmatrix}.
+\end{split}\]</div>
+<p>Thus, the Grover iteration <span class="math notranslate nohighlight">\(D\cdot\mathcal{O}_{f(x)} = \begin{pmatrix} -\cos 2\theta &amp; \sin 2\theta \\ \sin 2\theta &amp; \cos 2\theta \end{pmatrix}\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix}\)</span></p>
+<p><em>NB</em> 2 Reflections yield <span class="math notranslate nohighlight">\(\Longrightarrow\)</span> a Rotation!</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+= \begin{pmatrix} \cos 2\theta &amp; \sin 2\theta \\ -\sin 2\theta &amp; \cos 2\theta \end{pmatrix}
+\end{split}\]</div>
+<p>Applying, we have the Grover iteration to <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}D\cdot\mathcal{O}_{f(x)}\vert \psi\rangle
+&amp;= \begin{pmatrix} \cos 2\theta &amp; \sin 2\theta \\ -\sin 2\theta &amp; \cos 2\theta \end{pmatrix}
+\begin{pmatrix} \sin\theta \\ \cos\theta \end{pmatrix} \\[6pt]
+&amp;= \begin{pmatrix} \sin 3\theta \\ \cos 3\theta \end{pmatrix}
+= \sin 3\theta\,\vert x_0\rangle + \cos 3\theta\,\vert \mathcal{E}\rangle.\end{aligned}
+\end{split}\]</div>
+<p>To predict the effect after <span class="math notranslate nohighlight">\(k\)</span> iterations of Grover, we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}G^k = \bigl(D\cdot\mathcal{O}_{f(x)}\bigr)^k
+&amp;= \begin{pmatrix} \cos 2\theta &amp; \sin 2\theta \\ -\sin 2\theta &amp; \cos 2\theta \end{pmatrix}^k \\[6pt]
+&amp;= \begin{pmatrix} \cos 2k\theta &amp; \sin 2k\theta \\ -\sin 2k\theta &amp; \cos 2k\theta \end{pmatrix}\end{aligned}
+\end{split}\]</div>
+<p>and so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}G^k\vert \psi\rangle
+&amp;= G^k\bigl(\sin\theta\,\vert x_0\rangle + \cos\theta\,\vert \mathcal{E}\rangle\bigr) \\
+&amp;= \sin(2k+1)\theta\,\vert x_0\rangle + \cos(2k+1)\theta\,\vert \mathcal{E}\rangle.\end{aligned}
+\end{split}\]</div>
+<p>We want to find the smallest <span class="math notranslate nohighlight">\(k\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+\sin(2k+1)\theta \approx 1
+\implies (2k+1)\theta \approx \frac{\pi}{2}.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(\sin\theta = 1/\sqrt{N}\)</span>, we have <span class="math notranslate nohighlight">\(\theta \approx 1/\sqrt{N}\)</span> for large <span class="math notranslate nohighlight">\(N\)</span>, and so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}2k+1 &amp;\approx \frac{\pi}{2\theta} \\
+\implies k &amp;\approx \left(\frac{\pi}{2\theta} - 1\right)\bigg/2 \\
+&amp;\approx \frac{\pi}{4\theta} - \frac{1}{2} \\
+&amp;\approx \frac{\pi}{4}\sqrt{N} - \frac{1}{2}.\end{aligned}
+\end{split}\]</div>
+<p>Thus <span class="math notranslate nohighlight">\(k \approx \mathcal{O} \left(\tfrac{\pi}{4}\sqrt{N}\right)\)</span> trials/queries are needed to give a good probability of success.</p>
+</section>
+<section id="grover-circuit">
+<h2>Grover Circuit<a class="headerlink" href="#grover-circuit" title="Link to this heading">#</a></h2>
+<p><img alt="One iteration of Grover's algorithm" src="../_images/grover-circuit.png" /></p>
+<p><strong>Grover (Single Iteration):</strong></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(2n\)</span> Hadamards (plus two on the last qubit, either side of the <span class="math notranslate nohighlight">\(C^{(n-1)}X\)</span> gate)</p></li>
+<li><p>1 Oracle query</p></li>
+<li><p><span class="math notranslate nohighlight">\(C^{(n-1)}X\)</span> gate that has complexity <span class="math notranslate nohighlight">\(\mathcal{O}(n^2)\)</span></p></li>
+</ul>
+<p>Overall complexity is then</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{O} \left(\underbrace{\sqrt{N}}_{\#\text{ of iterations}} \cdot \underbrace{n^2}_{\text{cost per iteration}}\right) = \mathcal{O} \left(\sqrt{N}\,(\log N)^2\right), \qquad n = \log_2 N.
+\]</div>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>How the success probability depends on the number of iterations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">success</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">marked</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Probability of reading the marked item after k Grover iterations."""</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+        <span class="n">state</span><span class="p">[</span><span class="n">marked</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>                  <span class="c1"># Oracle</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">state</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">state</span>     <span class="c1"># inversion about the mean</span>
+    <span class="k">return</span> <span class="n">state</span><span class="p">[</span><span class="n">marked</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N = 4, one iteration:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">success</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N = 8, one iteration:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">success</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span>
+<span class="n">best</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[</span><span class="n">success</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">))</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">k</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1f5f99"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#c2571a"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">best</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="sa">rf</span><span class="s2">"$\frac</span><span class="se">{{</span><span class="s2">\pi</span><span class="se">}}{{</span><span class="s2">4</span><span class="se">}}</span><span class="s2">\sqrt</span><span class="se">{{</span><span class="s2">N</span><span class="se">}}</span><span class="s2">-\frac</span><span class="se">{{</span><span class="s2">1</span><span class="se">}}{{</span><span class="s2">2</span><span class="se">}}</span><span class="s2">\approx</span><span class="si">{</span><span class="n">best</span><span class="si">}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#c2571a"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"iterations $k$"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"probability of success"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"$N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N = 4, one iteration: 1.0
+N = 8, one iteration: 0.7812
+</pre></div>
+</div>
+<img alt="../_images/2bacb80f892592a2a2e5ce7aa0b553304052885df9717afb940cd4baa9e0a3a4.png" src="../_images/2bacb80f892592a2a2e5ce7aa0b553304052885df9717afb940cd4baa9e0a3a4.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notes"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="12-schrodinger-equation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 15: Evolving a Quantum Memory Register — Schrödinger’s Equation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="14-shor.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Shor’s Algorithm</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-1-grovers-oracle">Background 1. Grover’s Oracle</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathcal-o-f-x-oracle-visualisation"><span class="math notranslate nohighlight">\(\mathcal{O}_{f(x)}\)</span> Oracle Visualisation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amplitude-amplification">Amplitude Amplification</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-n-4-2-qubit-case">Example: <span class="math notranslate nohighlight">\(N=4\)</span>, 2 qubit case</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-and-why-does-grovers-algorithm-work">How and Why Does Grover’s Algorithm Work?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grover-circuit">Grover Circuit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

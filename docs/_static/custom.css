@@ -1,0 +1,3 @@
+/* A wider column and slightly smaller code, so that long lines fit. */
+.bd-main .bd-content .bd-article-container { max-width: 56rem; }
+div.cell pre { font-size: 0.8rem; }

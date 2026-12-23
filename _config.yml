@@ -1,0 +1,14 @@
+title: Quantum Computing & Cryptography
+author: Dr Colin Wilmott
+copyright: "2026"
+only_build_toc_files: true
+execute:
+  execute_notebooks: "off"      # the notebooks are saved with their results
+sphinx:
+  config:
+    # Use our own copy of the maths renderer, so the pages work offline.
+    mathjax_path: tex-svg.js
+    html_static_path: [_static]
+html:
+  use_issues_button: false
+  use_repository_button: false

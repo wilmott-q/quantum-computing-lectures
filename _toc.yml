@@ -1,0 +1,17 @@
+format: jb-book
+root: intro
+chapters:
+  - file: notes/01-mathematical-overview
+  - file: notes/02-quantum-mechanics
+  - file: notes/03-quantum-computing
+  - file: notes/04-no-cloning
+  - file: notes/05-teleportation
+  - file: notes/06-superdense-coding
+  - file: notes/07-quantum-cryptography
+  - file: notes/08-bb84-hack
+  - file: notes/09-quantum-algorithms
+  - file: notes/10-bloch-sphere-1
+  - file: notes/11-bloch-sphere-2
+  - file: notes/12-schrodinger-equation
+  - file: notes/13-grover
+  - file: notes/14-shor
